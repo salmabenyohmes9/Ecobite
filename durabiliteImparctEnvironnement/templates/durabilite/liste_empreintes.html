@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Empreinte Carbone - EcoBites{% endblock %}
+
+{% block header_title %}Gestion de l'Empreinte Carbone{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Empreinte Carbone des Aliments</h2>
+    <div>
+        <a href="{% url 'durabilite:ajouter_empreinte' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Nouvelle Empreinte
+        </a>
+        <a href="{% url 'durabilite:liste_saisonnalites' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-calendar me-2"></i>Voir la Saisonnalité
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if empreintes %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Aliment</th>
+                        <th>Catégorie</th>
+                        <th>Empreinte Carbone</th>
+                        <th>Impact Environnemental</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for empreinte in empreintes %}
+                    <tr>
+                        <td>{{ empreinte.id }}</td>
+                        <td>
+                            <strong>{{ empreinte.aliment.nom }}</strong>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ empreinte.aliment.get_categorie_display }}</span>
+                        </td>
+                        <td>
+                            <span class="h5 {% if empreinte.valeur < 2 %}text-success{% elif empreinte.valeur < 5 %}text-warning{% else %}text-danger{% endif %}">
+                                {{ empreinte.valeur }} kg CO₂/kg
+                            </span>
+                        </td>
+                        <td>
+                            {% if empreinte.valeur < 2 %}
+                                <span class="badge bg-success">Faible</span>
+                            {% elif empreinte.valeur < 5 %}
+                                <span class="badge bg-warning">Modéré</span>
+                            {% else %}
+                                <span class="badge bg-danger">Élevé</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'admin:durabiliteImparctEnvironnement_empreintecarbone_change' empreinte.id %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-leaf fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Aucune empreinte carbone enregistrée pour le moment.</p>
+            <a href="{% url 'durabilite:ajouter_empreinte' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Ajouter la première empreinte
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Statistiques -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-success">{{ stats.faible_impact }}</h3>
+                <p class="text-muted mb-0">Faible Impact</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-warning">{{ stats.moderate_impact }}</h3>
+                <p class="text-muted mb-0">Impact Modéré</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-danger">{{ stats.high_impact }}</h3>
+                <p class="text-muted mb-0">Impact Élevé</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-primary">{{ stats.total }}</h3>
+                <p class="text-muted mb-0">Total</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

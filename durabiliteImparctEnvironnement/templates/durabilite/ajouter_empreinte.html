@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvelle Empreinte Carbone - EcoBites{% endblock %}
+
+{% block header_title %}Ajouter une Empreinte Carbone{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.aliment.label_tag }}
+                        {{ form.aliment }}
+                        {% if form.aliment.errors %}
+                            <div class="text-danger">{{ form.aliment.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.valeur.label_tag }}
+                        <div class="input-group">
+                            {{ form.valeur }}
+                            <span class="input-group-text">kg CO₂/kg</span>
+                        </div>
+                        {% if form.valeur.errors %}
+                            <div class="text-danger">{{ form.valeur.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Valeur en kilogrammes de CO₂ équivalent par kilogramme d'aliment
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.description.label_tag }}
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="text-danger">{{ form.description.errors }}</div>
+                {% endif %}
+                <small class="form-text text-muted">
+                    Description détaillée de l'impact environnemental
+                </small>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'durabilite:liste_empreintes' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Enregistrer l'Empreinte
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

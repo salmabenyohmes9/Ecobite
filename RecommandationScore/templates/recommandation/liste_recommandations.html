@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommandations - EcoBites{% endblock %}
+
+{% block header_title %}Recommandations Personnalisées{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Recommandations Hybrides</h2>
+    <a href="{% url 'recommandation:ajouter_recommandation' %}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Nouvelle Recommandation
+    </a>
+</div>
+
+<div class="row">
+    {% for recommandation in recommandations %}
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-gradient-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{{ recommandation.individu.nom }}</h5>
+                    <span class="badge bg-light text-dark">Priorité: {{ recommandation.priorite }}/10</span>
+                </div>
+                <small>Recommandation du {{ recommandation.date_recommandation|date:"d/m/Y" }}</small>
+            </div>
+            <div class="card-body">
+                <!-- Plan d'Exercice -->
+                <div class="mb-3">
+                    <h6 class="text-primary">
+                        <i class="fas fa-running me-2"></i>Plan d'Exercice
+                    </h6>
+                    <p class="mb-1"><strong>{{ recommandation.plan_exercice.nom }}</strong></p>
+                    <small class="text-muted">
+                        Durée: {{ recommandation.plan_exercice.duree_semaine }} semaines | 
+                        Niveau: {{ recommandation.plan_exercice.niveau_physique_recommandé }}
+                    </small>
+                </div>
+
+                <!-- Plan Nutritionnel -->
+                <div class="mb-3">
+                    <h6 class="text-success">
+                        <i class="fas fa-utensils me-2"></i>Plan Nutritionnel
+                    </h6>
+                    <p class="mb-1"><strong>{{ recommandation.plan_nutritionnel.nom }}</strong></p>
+                    <small class="text-muted">
+                        Objectif: {{ recommandation.plan_nutritionnel.objectif }} | 
+                        Calories: {{ recommandation.plan_nutritionnel.apport_calorique_journalier }} kcal/jour
+                    </small>
+                </div>
+
+                <!-- Plan Durable -->
+                <div class="mb-3">
+                    <h6 class="text-info">
+                        <i class="fas fa-leaf me-2"></i>Plan Durable
+                    </h6>
+                    <p class="mb-1"><strong>{{ recommandation.plan_durable.nom }}</strong></p>
+                    <small class="text-muted">
+                        Réduction empreinte: {{ recommandation.plan_durable.reduction_empreinte }}%
+                    </small>
+                </div>
+
+                <!-- Équilibre Nutritif -->
+                <div class="mb-2">
+                    <h6 class="text-warning">
+                        <i class="fas fa-balance-scale me-2"></i>Équilibre Nutritif
+                    </h6>
+                    <small class="text-muted">
+                        Apport énergétique: {{ recommandation.equilibre_nutritif.apport_energetique }} kcal
+                    </small>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        {{ recommandation.date_recommandation|timesince }}
+                    </small>
+                    <a href="{% url 'admin:RecommandationScore_recommandationhybride_change' recommandation.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-edit me-1"></i>Modifier
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="text-center py-4">
+            <i class="fas fa-star fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Aucune recommandation générée pour le moment.</p>
+            <a href="{% url 'recommandation:ajouter_recommandation' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Créer la première recommandation
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Statistiques -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-primary">{{ stats.total_recommandations }}</h3>
+                <p class="text-muted mb-0">Total Recommandations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-success">{{ stats.high_priority }}</h3>
+                <p class="text-muted mb-0">Haute Priorité</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-warning">{{ stats.avg_priority|floatformat:1 }}</h3>
+                <p class="text-muted mb-0">Priorité Moyenne</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-info">{{ stats.recent_count }}</h3>
+                <p class="text-muted mb-0">7 derniers jours</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

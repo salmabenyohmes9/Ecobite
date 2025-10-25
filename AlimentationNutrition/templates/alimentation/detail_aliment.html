@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Aliment - EcoBites{% endblock %}
+
+{% block header_title %}Détail de l'Aliment{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informations Générales</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Nom:</th>
+                        <td>{{ aliment.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Catégorie:</th>
+                        <td>
+                            <span class="badge bg-info">{{ aliment.get_categorie_display }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Calories:</th>
+                        <td>
+                            <span class="h5 text-primary">{{ aliment.calories_aliment }} kcal/100g</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Valeurs Nutritionnelles</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Protéines:</th>
+                        <td>{{ aliment.proteines }}g</td>
+                    </tr>
+                    <tr>
+                        <th>Glucides:</th>
+                        <td>{{ aliment.glucides }}g</td>
+                    </tr>
+                    <tr>
+                        <th>Lipides:</th>
+                        <td>{{ aliment.lipides }}g</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-vial me-2"></i>Nutriments Essentiels</h5>
+            </div>
+            <div class="card-body">
+                {% if aliment.nutriments.all %}
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for nutriment in aliment.nutriments.all %}
+                            <span class="badge bg-light text-dark border p-2">
+                                <i class="fas fa-vial me-1"></i>
+                                {{ nutriment.nom }} ({{ nutriment.get_type_nutriment_display }})
+                            </span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">Aucun nutriment associé à cet aliment.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'alimentation:liste_aliments' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+    </a>
+    <a href="{% url 'admin:AlimentationNutrition_aliment_change' aliment.id %}" class="btn btn-primary">
+        <i class="fas fa-edit me-2"></i>Modifier
+    </a>
+</div>
+{% endblock %}

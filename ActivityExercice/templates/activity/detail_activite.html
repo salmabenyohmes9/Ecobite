@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Activité - EcoBites{% endblock %}
+
+{% block header_title %}Détail de l'Activité Physique{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informations de l'Activité</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Individu:</th>
+                        <td>{{ activite.individu.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Type d'Exercice:</th>
+                        <td>{{ activite.type_exercice.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Catégorie:</th>
+                        <td>
+                            <span class="badge bg-info">{{ activite.type_exercice.get_type_exercice_display }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Durée:</th>
+                        <td>{{ activite.duree_exercice }} minutes</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Intensité:</th>
+                        <td>
+                            <span class="badge 
+                                {% if activite.intensite_exercice == 'faible' %}bg-success
+                                {% elif activite.intensite_exercice == 'moderee' %}bg-warning
+                                {% else %}bg-danger{% endif %}">
+                                {{ activite.get_intensite_exercice_display }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Calories Brûlées:</th>
+                        <td>
+                            <span class="h5 text-primary">{{ activite.calories_brulées }} kcal</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Date:</th>
+                        <td>{{ activite.date|date:"d/m/Y à H:i" }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'activity:liste_activites' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+    </a>
+    <a href="{% url 'admin:ActivityExercice_activiteexercice_change' activite.id %}" class="btn btn-primary">
+        <i class="fas fa-edit me-2"></i>Modifier
+    </a>
+</div>
+{% endblock %}

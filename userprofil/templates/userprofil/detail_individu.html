@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de {{ individu.nom }} - EcoBites{% endblock %}
+
+{% block header_title %}Détail de l'Utilisateur{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Informations Personnelles</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Nom:</th>
+                        <td>{{ individu.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Âge:</th>
+                        <td>{{ individu.age }} ans</td>
+                    </tr>
+                    <tr>
+                        <th>Sexe:</th>
+                        <td>
+                            <span class="badge {% if individu.sexe == 'homme' %}bg-primary{% else %}bg-danger{% endif %}">
+                                {{ individu.get_sexe_display }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Poids:</th>
+                        <td>{{ individu.poids }} kg</td>
+                    </tr>
+                    <tr>
+                        <th>Taille:</th>
+                        <td>{{ individu.taille }} cm</td>
+                    </tr>
+                    <tr>
+                        <th>IMC:</th>
+                        <td>
+                            <strong>{{ individu.imc|floatformat:1 }}</strong>
+                            {% if individu.categorie_imc == 'Maigreur' %}
+                                <span class="badge bg-warning">{{ individu.categorie_imc }}</span>
+                            {% elif individu.categorie_imc == 'Normal' %}
+                                <span class="badge bg-success">{{ individu.categorie_imc }}</span>
+                            {% elif individu.categorie_imc == 'Surpoids' %}
+                                <span class="badge bg-warning">{{ individu.categorie_imc }}</span>
+                            {% else %}
+                                <span class="badge bg-danger">{{ individu.categorie_imc }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Score Bien-être:</th>
+                        <td>
+                            <strong>{{ individu.score_bien_etre_global|floatformat:1 }}/100</strong>
+                            <div class="progress mt-2" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar"
+                                     style="width: {{ individu.score_bien_etre_global }}%">
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-bullseye me-2"></i>Objectifs et Préférences</h5>
+            </div>
+            <div class="card-body">
+                <h6>Objectif de Santé:</h6>
+                <p class="border p-3 rounded bg-light">{{ individu.objectif_sante }}</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Niveau Physique:</h6>
+                        <span class="badge bg-info fs-6">{{ individu.niveau_physique.get_niveau_display }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Routine Quotidienne:</h6>
+                        <span class="badge bg-warning fs-6">{{ individu.routine_quotidienne.get_frequence_display }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'userprofil:liste_individus' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+    </a>
+    <a href="{% url 'userprofil:modifier_individu' individu.id %}" class="btn btn-primary">
+        <i class="fas fa-edit me-2"></i>Modifier
+    </a>
+</div>
+{% endblock %}

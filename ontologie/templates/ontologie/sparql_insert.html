@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+
+{% block title %}SPARQL INSERT - EcoBites{% endblock %}
+
+{% block header_title %}Insertion SPARQL dans l'Ontologie{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Insertion SPARQL (Style Java Jena)</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-info-circle me-2"></i>Fonctionnalité SPARQL INSERT</h6>
+                    <p class="mb-2">Cette interface permet d'ajouter des données dans l'ontologie RDF en utilisant des requêtes SPARQL INSERT, similaire au code Java fourni.</p>
+                    <p class="mb-0">Les données sont automatiquement sauvegardées dans le fichier RDF principal.</p>
+                </div>
+
+                <!-- Formulaire d'ajout d'aliment -->
+                <div class="card border-primary mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0"><i class="fas fa-utensils me-2"></i>Ajouter un Aliment</h6>
+                    </div>
+                    <div class="card-body">
+                        <form id="add-aliment-form" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="data_type" value="aliment">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="aliment-nom" class="form-label">Nom de l'aliment</label>
+                                        <input type="text" class="form-control" id="aliment-nom" name="nom" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="aliment-categorie" class="form-label">Catégorie</label>
+                                        <select class="form-control" id="aliment-categorie" name="categorie" required>
+                                            <option value="">Sélectionner...</option>
+                                            <option value="fruit">Fruit</option>
+                                            <option value="legume">Légume</option>
+                                            <option value="cereale">Céréale</option>
+                                            <option value="viande">Viande</option>
+                                            <option value="laitier">Laitier</option>
+                                            <option value="boisson">Boisson</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="aliment-calories" class="form-label">Calories</label>
+                                        <input type="number" class="form-control" id="aliment-calories" name="calories_aliment" step="0.1" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="aliment-proteines" class="form-label">Protéines (g)</label>
+                                        <input type="number" class="form-control" id="aliment-proteines" name="proteines" step="0.1" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="aliment-glucides" class="form-label">Glucides (g)</label>
+                                        <input type="number" class="form-control" id="aliment-glucides" name="glucides" step="0.1" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="aliment-lipides" class="form-label">Lipides (g)</label>
+                                        <input type="number" class="form-control" id="aliment-lipides" name="lipides" step="0.1" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus me-2"></i>Ajouter l'Aliment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Formulaire d'ajout d'activité -->
+                <div class="card border-info mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0"><i class="fas fa-running me-2"></i>Ajouter une Activité</h6>
+                    </div>
+                    <div class="card-body">
+                        <form id="add-activity-form" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="data_type" value="activity">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="activity-individu" class="form-label">Individu</label>
+                                        <select class="form-control" id="activity-individu" name="individu_id" required>
+                                            <option value="">Sélectionner...</option>
+                                            {% for individu in individus %}
+                                            <option value="{{ individu.id }}">{{ individu.nom }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="activity-intensite" class="form-label">Intensité</label>
+                                        <select class="form-control" id="activity-intensite" name="intensite_exercice" required>
+                                            <option value="">Sélectionner...</option>
+                                            <option value="faible">Faible</option>
+                                            <option value="modérée">Modérée</option>
+                                            <option value="intense">Intense</option>
+                                            <option value="très intense">Très intense</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="activity-duree" class="form-label">Durée (minutes)</label>
+                                        <input type="number" class="form-control" id="activity-duree" name="duree_exercice" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="activity-calories" class="form-label">Calories brûlées</label>
+                                        <input type="number" class="form-control" id="activity-calories" name="calories_brulées" step="0.1" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-info">
+                                <i class="fas fa-plus me-2"></i>Ajouter l'Activité
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Formulaire d'ajout de score -->
+                <div class="card border-warning mb-4">
+                    <div class="card-header bg-warning">
+                        <h6 class="mb-0"><i class="fas fa-chart-line me-2"></i>Ajouter un Score</h6>
+                    </div>
+                    <div class="card-body">
+                        <form id="add-score-form" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="data_type" value="score">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="score-individu" class="form-label">Individu</label>
+                                        <select class="form-control" id="score-individu" name="individu_id" required>
+                                            <option value="">Sélectionner...</option>
+                                            {% for individu in individus %}
+                                            <option value="{{ individu.id }}">{{ individu.nom }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="score-physique" class="form-label">Score Physique (%)</label>
+                                        <input type="number" class="form-control" id="score-physique" name="score_physique" min="0" max="100" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="score-nutritionnel" class="form-label">Score Nutritionnel (%)</label>
+                                        <input type="number" class="form-control" id="score-nutritionnel" name="score_nutritionnel" min="0" max="100" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-plus me-2"></i>Ajouter le Score
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Synchronisation complète -->
+                <div class="card border-secondary">
+                    <div class="card-header bg-secondary text-white">
+                        <h6 class="mb-0"><i class="fas fa-sync-alt me-2"></i>Synchronisation Complète</h6>
+                    </div>
+                    <div class="card-body">
+                        <form id="sync-all-form" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="data_type" value="sync_all">
+
+                            <p>Synchronise toutes les données Django (individus, aliments, activités, scores) vers le RDF.</p>
+
+                            <button type="submit" class="btn btn-secondary">
+                                <i class="fas fa-sync me-2"></i>Synchroniser Tout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Résultats -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div id="results-container" class="card" style="display: none;">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Résultats</h6>
+            </div>
+            <div class="card-body">
+                <div id="results-content"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gestionnaire pour le formulaire d'aliment
+    document.getElementById('add-aliment-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm(this, 'Aliment ajouté avec succès!');
+    });
+
+    // Gestionnaire pour le formulaire d'activité
+    document.getElementById('add-activity-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm(this, 'Activité ajoutée avec succès!');
+    });
+
+    // Gestionnaire pour le formulaire de score
+    document.getElementById('add-score-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm(this, 'Score ajouté avec succès!');
+    });
+
+    // Gestionnaire pour la synchronisation complète
+    document.getElementById('sync-all-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm(this, 'Synchronisation complète terminée!');
+    });
+
+    function submitForm(form, successMessage) {
+        const formData = new FormData(form);
+
+        fetch('{% url "ontologie:sparql_insert" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            showResults(data, successMessage);
+        })
+        .catch(error => {
+            showResults({
+                success: false,
+                message: 'Erreur: ' + error.message
+            }, successMessage);
+        });
+    }
+
+    function showResults(data, defaultMessage) {
+        const container = document.getElementById('results-container');
+        const content = document.getElementById('results-content');
+
+        if (data.success) {
+            content.innerHTML = `
+                <div class="alert alert-success">
+                    <h6><i class="fas fa-check-circle me-2"></i>Succès!</h6>
+                    <p>${data.message}</p>
+                    ${data.uri ? `<p><strong>URI créée:</strong> <code>${data.uri}</code></p>` : ''}
+                    ${data.triples ? `<p><strong>Triples RDF:</strong> ${data.triples}</p>` : ''}
+                </div>
+            `;
+        } else {
+            content.innerHTML = `
+                <div class="alert alert-danger">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Erreur</h6>
+                    <p>${data.message}</p>
+                    ${data.error ? `<p><strong>Détails:</strong> <code>${data.error}</code></p>` : ''}
+                </div>
+            `;
+        }
+
+        container.style.display = 'block';
+    }
+});
+</script>
+
+{% endblock %}

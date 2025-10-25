@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvel Aliment - EcoBites{% endblock %}
+
+{% block header_title %}Ajouter un Nouvel Aliment{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.nom.label_tag }}
+                        {{ form.nom }}
+                        {% if form.nom.errors %}
+                            <div class="text-danger">{{ form.nom.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.categorie.label_tag }}
+                        {{ form.categorie }}
+                        {% if form.categorie.errors %}
+                            <div class="text-danger">{{ form.categorie.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        {{ form.calories_aliment.label_tag }}
+                        {{ form.calories_aliment }}
+                        {% if form.calories_aliment.errors %}
+                            <div class="text-danger">{{ form.calories_aliment.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        {{ form.proteines.label_tag }}
+                        {{ form.proteines }}
+                        {% if form.proteines.errors %}
+                            <div class="text-danger">{{ form.proteines.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        {{ form.glucides.label_tag }}
+                        {{ form.glucides }}
+                        {% if form.glucides.errors %}
+                            <div class="text-danger">{{ form.glucides.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        {{ form.lipides.label_tag }}
+                        {{ form.lipides }}
+                        {% if form.lipides.errors %}
+                            <div class="text-danger">{{ form.lipides.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.nutriments.label_tag }}
+                {{ form.nutriments }}
+                {% if form.nutriments.errors %}
+                    <div class="text-danger">{{ form.nutriments.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'alimentation:liste_aliments' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Enregistrer l'Aliment
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+        
+        // Style spécial pour les cases à cocher
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            checkbox.classList.remove('form-control');
+            checkbox.classList.add('form-check-input');
+        });
+    });
+</script>
+{% endblock %}

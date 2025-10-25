@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de Bord - EcoBites{% endblock %}
+
+{% block header_title %}Tableau de Bord EcoBites{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Cartes statistiques -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-8">
+                        <h5 class="card-title">Utilisateurs</h5>
+                        <h2 class="mb-0">{{ stats.individus_count }}</h2>
+                    </div>
+                    <div class="col-4 text-end">
+                        <i class="fas fa-users fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-8">
+                        <h5 class="card-title">Activités</h5>
+                        <h2 class="mb-0">{{ stats.activites_count }}</h2>
+                    </div>
+                    <div class="col-4 text-end">
+                        <i class="fas fa-running fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-8">
+                        <h5 class="card-title">Aliments</h5>
+                        <h2 class="mb-0">{{ stats.aliments_count }}</h2>
+                    </div>
+                    <div class="col-4 text-end">
+                        <i class="fas fa-utensils fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-8">
+                        <h5 class="card-title">Recommandations</h5>
+                        <h2 class="mb-0">{{ stats.recommandations_count }}</h2>
+                    </div>
+                    <div class="col-4 text-end">
+                        <i class="fas fa-chart-line fa-2x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Actions rapides -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'userprofil:ajouter_individu' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-user-plus me-2"></i>Ajouter un Utilisateur
+                    </a>
+                    <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-outline-success">
+                        <i class="fas fa-plus me-2"></i>Nouvelle Activité
+                    </a>
+                    <a href="{% url 'alimentation:ajouter_aliment' %}" class="btn btn-outline-info">
+                        <i class="fas fa-utensils me-2"></i>Ajouter un Aliment
+                    </a>
+                    <a href="{% url 'recommandation:ajouter_recommandation' %}" class="btn btn-outline-warning">
+                        <i class="fas fa-star me-2"></i>Nouvelle Recommandation
+                    </a>
+                    <a href="{% url 'rdf_export' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-download me-2"></i>Export RDF
+                    </a>
+                    <a href="{% url 'ontologie:sparql_interface' %}" class="btn btn-outline-success">
+                        <i class="fas fa-search me-2"></i>Requêtes SPARQL
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dernières activités -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Activités Récentes</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_activities %}
+                    {% for activity in recent_activities %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <strong>{{ activity.individu.nom }}</strong>
+                            <small class="text-muted d-block">{{ activity.type_exercice.nom }}</small>
+                        </div>
+                        <span class="badge bg-primary">{{ activity.duree_exercice }}min</span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">Aucune activité récente</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Statistiques de bien-être -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Statistiques de Bien-être</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h3 class="text-primary">{{ stats.avg_score_physique|floatformat:1 }}</h3>
+                        <p class="text-muted">Score Physique Moyen</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3 class="text-success">{{ stats.avg_score_nutritionnel|floatformat:1 }}</h3>
+                        <p class="text-muted">Score Nutritionnel Moyen</p>
+                    </div>
+                    <div class="col-md-2">
+                        <h3 class="text-info">{{ stats.avg_imc|floatformat:1 }}</h3>
+                        <p class="text-muted">IMC Moyen</p>
+                    </div>
+                    <div class="col-md-2">
+                        <h3 class="text-warning">{{ stats.avg_score_bien_etre_global|floatformat:1 }}</h3>
+                        <p class="text-muted">Score Bien-être Global</p>
+                    </div>
+                    <div class="col-md-2">
+                        <h3 class="text-danger">{{ stats.avg_empreinte_carbone|floatformat:2 }}</h3>
+                        <p class="text-muted">Empreinte Carbone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

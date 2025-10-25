@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Activités Physiques - EcoBites{% endblock %}
+
+{% block header_title %}Gestion des Activités Physiques{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Liste des Activités</h2>
+    <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Nouvelle Activité
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if activites %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Individu</th>
+                        <th>Type d'Exercice</th>
+                        <th>Durée</th>
+                        <th>Intensité</th>
+                        <th>Calories Brûlées</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for activite in activites %}
+                    <tr>
+                        <td>{{ activite.id }}</td>
+                        <td>
+                            <strong>{{ activite.individu.nom }}</strong>
+                        </td>
+                        <td>{{ activite.type_exercice.nom }}</td>
+                        <td>{{ activite.duree_exercice }} min</td>
+                        <td>
+                            <span class="badge 
+                                {% if activite.intensite_exercice == 'faible' %}bg-success
+                                {% elif activite.intensite_exercice == 'moderee' %}bg-warning
+                                {% else %}bg-danger{% endif %}">
+                                {{ activite.get_intensite_exercice_display }}
+                            </span>
+                        </td>
+                        <td>{{ activite.calories_brulées }} kcal</td>
+                        <td>{{ activite.date|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'activity:detail_activite' activite.id %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="{% url 'admin:ActivityExercice_activiteexercice_change' activite.id %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-running fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Aucune activité enregistrée pour le moment.</p>
+            <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Ajouter la première activité
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

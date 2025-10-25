@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Export RDF/XML - EcoBites{% endblock %}
+
+{% block header_title %}Export RDF/XML Principal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-download me-2"></i>Export RDF/XML des Données</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <h6><i class="fas fa-info-circle me-2"></i>Export des données au format RDF/XML</h6>
+            <p>Cette page génère automatiquement un export RDF/XML de toutes les données de l'application EcoBites selon l'ontologie de la vie durable.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h6>📊 Statistiques de l'Export</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-users text-primary me-2"></i>{{ individus_count }} individus exportés</li>
+                    <li><i class="fas fa-utensils text-success me-2"></i>{{ aliments_count }} aliments exportés</li>
+                    <li><i class="fas fa-running text-info me-2"></i>{{ activites_count }} activités exportées</li>
+                    <li><i class="fas fa-chart-line text-warning me-2"></i>{{ scores_count }} scores de bien-être exportés</li>
+                    <li><i class="fas fa-leaf text-success me-2"></i>{{ empreintes_count }} empreintes carbone exportées</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6>🔗 Formats d'Export Disponibles</h6>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'rdf_download' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-download me-2"></i>Télécharger RDF/XML
+                    </a>
+                    <a href="{% url 'ontologie:rdf_turtle_export' %}" class="btn btn-outline-success">
+                        <i class="fas fa-file-code me-2"></i>Format Turtle
+                    </a>
+                    <a href="{% url 'ontologie:rdf_jsonld_export' %}" class="btn btn-outline-info">
+                        <i class="fas fa-code me-2"></i>Format JSON-LD
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <h6>📋 Aperçu du Contenu RDF</h6>
+            <div class="border rounded p-3 bg-light" style="max-height: 400px; overflow-y: auto;">
+                <pre><code class="language-xml">{{ rdf_preview|linebreaks }}</code></pre>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <div class="alert alert-warning">
+                <h6><i class="fas fa-exclamation-triangle me-2"></i>Utilisation des Données RDF</h6>
+                <p class="mb-0">
+                    Les données exportées sont conformes aux standards du W3C (RDF/XML) et peuvent être
+                    utilisées avec des outils de traitement RDF, des triplestores comme Blazegraph ou Jena,
+                    ou intégrées dans d'autres applications du Web sémantique.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

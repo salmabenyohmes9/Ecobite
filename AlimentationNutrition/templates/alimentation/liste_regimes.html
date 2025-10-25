@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Régimes Alimentaires - EcoBites{% endblock %}
+
+{% block header_title %}Gestion des Régimes Alimentaires{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Liste des Régimes</h2>
+    <div>
+        <a href="{% url 'alimentation:ajouter_regime' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Nouveau Régime
+        </a>
+        <a href="{% url 'alimentation:liste_aliments' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-utensils me-2"></i>Voir les Aliments
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    {% for regime in regimes %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header 
+                {% if regime.type_regime == 'vegan' %}bg-success
+                {% elif regime.type_regime == 'vegetarien' %}bg-info
+                {% elif regime.type_regime == 'hyperproteine' %}bg-warning
+                {% else %}bg-primary{% endif %} text-white">
+                <h5 class="mb-0">{{ regime.nom }}</h5>
+                <small>{{ regime.get_type_regime_display }}</small>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ regime.description|truncatewords:20 }}</p>
+                
+                <h6>Aliments Recommandés:</h6>
+                {% if regime.aliments_recommandes.all %}
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        {% for aliment in regime.aliments_recommandes.all|slice:":5" %}
+                            <span class="badge bg-light text-dark">{{ aliment.nom }}</span>
+                        {% endfor %}
+                        {% if regime.aliments_recommandes.count > 5 %}
+                            <span class="badge bg-secondary">+{{ regime.aliments_recommandes.count|add:"-5" }} autres</span>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p class="text-muted small">Aucun aliment recommandé défini</p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'admin:AlimentationNutrition_regimealimentaire_change' regime.id %}" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-edit me-1"></i>Modifier
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="text-center py-4">
+            <i class="fas fa-list-alt fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Aucun régime alimentaire enregistré pour le moment.</p>
+            <a href="{% url 'alimentation:ajouter_regime' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Créer le premier régime
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
