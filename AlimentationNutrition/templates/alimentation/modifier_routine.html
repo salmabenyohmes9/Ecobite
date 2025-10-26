@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier Routine - EcoBites{% endblock %}
+
+{% block header_title %}Modifier Routine{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex align-items-center mb-4">
+            <a href="{% url 'alimentationnutrition:detail_routine' routine.id %}" class="btn btn-outline-secondary me-3">
+                <i class="fas fa-arrow-left me-2"></i>Retour au détail
+            </a>
+            <h2 class="h4 mb-0">Modifier: {{ routine.nom }}</h2>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-edit me-2"></i>Modifier la Routine
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.nom.label_tag }}
+                            {{ form.nom }}
+                            {% if form.nom.errors %}
+                                <div class="text-danger">
+                                    {{ form.nom.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            {{ form.durabilite.label_tag }}
+                            {{ form.durabilite }}
+                            {% if form.durabilite.errors %}
+                                <div class="text-danger">
+                                    {{ form.durabilite.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form.frequence.label_tag }}
+                            {{ form.frequence }}
+                            {% if form.frequence.errors %}
+                                <div class="text-danger">
+                                    {{ form.frequence.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            {{ form.jour_semaine.label_tag }}
+                            {{ form.jour_semaine }}
+                            {% if form.jour_semaine.errors %}
+                                <div class="text-danger">
+                                    {{ form.jour_semaine.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            {{ form.duree.label_tag }}
+                            {{ form.duree }}
+                            {% if form.duree.errors %}
+                                <div class="text-danger">
+                                    {{ form.duree.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.description.label_tag }}
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <div class="text-danger">
+                                {{ form.description.errors.0 }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Description détaillée de la routine quotidienne.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            {{ form.actif }}
+                            {{ form.actif.label_tag }}
+                            {% if form.actif.errors %}
+                                <div class="text-danger">
+                                    {{ form.actif.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="form-text">
+                            Cochez pour activer cette routine.
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'alimentationnutrition:detail_routine' routine.id %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour au détail
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

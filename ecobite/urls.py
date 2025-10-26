@@ -23,11 +23,11 @@ from ontologie.views import rdf_export
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.dashboard, name='home'),
-    path('userprofil/', include('userprofil.urls')),
-    path('activity/', include('ActivityExercice.urls')),
-    path('alimentation/', include('AlimentationNutrition.urls')),
-    path('durabilite/', include('durabiliteImparctEnvironnement.urls')),
-    path('recommandation/', include('RecommandationScore.urls')),
+    path('userprofil/', include('userprofil.urls', namespace='userprofil')),
+    path('activity/', include('ActivityExercice.urls', namespace='activity')),
+    path('alimentation/', include('AlimentationNutrition.urls', namespace='alimentationnutrition')),
+    path('durabilite/', include('AlimentationNutrition.urls', namespace='durabilite')),  # ← Redirige vers AlimentationNutrition
+    path('recommandation/', include('RecommandationScore.urls', namespace='recommandation')),
     path('ontologie/', include('ontologie.urls')),
     path('rdf/', views.rdf_export, name='rdf_export'),
     path('rdf/download/', views.rdf_download, name='rdf_download'),
@@ -35,12 +35,13 @@ urlpatterns = [
     # URLs d'authentification personnalisées
     path('accounts/login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('accounts/logout/', views.custom_logout, name='logout'),  # ← Utilise notre vue personnalisée
+    path('accounts/register/', views.register, name='register'),  # ← URL d'inscription
     
     path('api/', include([
-        path('individus/', include('userprofil.urls')),
-        path('activites/', include('ActivityExercice.urls')),
-        path('aliments/', include('AlimentationNutrition.urls')),
-        path('durabilite/', include('durabiliteImparctEnvironnement.urls')),
-        path('recommandations/', include('RecommandationScore.urls')),
+        path('individus/', include('userprofil.urls', namespace='api_userprofil')),
+        path('activites/', include('ActivityExercice.urls', namespace='api_activity')),
+        path('aliments/', include('AlimentationNutrition.urls', namespace='api_alimentationnutrition')),
+        path('durabilite/', include('AlimentationNutrition.urls', namespace='api_durabilite')),  # ← Redirige vers AlimentationNutrition
+        path('recommandations/', include('RecommandationScore.urls', namespace='api_recommandation')),
     ])),
 ]

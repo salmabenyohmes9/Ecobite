@@ -9,4 +9,5 @@ urlpatterns = [
     path('<int:id>/modifier/', views.modifier_individu, name='modifier_individu'),
     path('ajouter/', views.ajouter_individu, name='ajouter_individu'),
     path('api/individus/', views.api_individus, name='api_individus'),
+    path('supprimer_individus/<int:id>/', views.supprimer_individus, name='supprimer_individus'),
 ]

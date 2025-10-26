@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}Aspects de Durabilité - EcoBites{% endblock %}
+
+{% block header_title %}Gestion de la Durabilité Lifestyle{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Aspects de Durabilité</h2>
+    <div>
+        <a href="{% url 'alimentationnutrition:ajouter_durabilite' %}" class="btn btn-primary me-2">
+            <i class="fas fa-plus me-2"></i>Nouvelle Durabilité
+        </a>
+        <a href="{% url 'alimentationnutrition:liste_routines' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-list me-2"></i>Voir les Routines
+        </a>
+    </div>
+</div>
+
+<!-- Messages Django -->
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row">
+    {% for durabilite in durabilites %}
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-gradient-info text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{{ durabilite.nom }}</h5>
+                    <span class="badge
+                        {% if durabilite.type_durabilite == 'aliments_saison' %}bg-success
+                        {% elif durabilite.type_durabilite == 'faible_empreinte' %}bg-info
+                        {% elif durabilite.type_durabilite == 'local' %}bg-warning
+                        {% elif durabilite.type_durabilite == 'bio' %}bg-success
+                        {% elif durabilite.type_durabilite == 'transport_ecolo' %}bg-primary
+                        {% else %}bg-secondary{% endif %}">
+                        {{ durabilite.get_type_durabilite_display }}
+                    </span>
+                </div>
+                <small>{{ durabilite.empreinte_carbone }} kg CO2 - {{ durabilite.get_saisonnalite_display }}</small>
+            </div>
+            <div class="card-body">
+                {% if durabilite.description %}
+                <div class="mb-3">
+                    <h6 class="text-primary">
+                        <i class="fas fa-info-circle me-2"></i>Description
+                    </h6>
+                    <p class="mb-1">{{ durabilite.description|truncatechars:100 }}</p>
+                </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <h6 class="text-success">
+                        <i class="fas fa-globe me-2"></i>Impact Environnemental
+                    </h6>
+                    <div class="row">
+                        <div class="col-6">
+                            <small class="text-muted">
+                                <i class="fas fa-leaf me-1"></i>Empreinte: {{ durabilite.empreinte_carbone }} kg CO2
+                            </small>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>{{ durabilite.routines.count }} routine(s)
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <h6 class="text-warning">
+                        <i class="fas fa-bolt me-2"></i>Classification
+                    </h6>
+                    <div class="d-flex gap-2">
+                        <span class="badge
+                            {% if durabilite.empreinte_carbone < 1 %}bg-success
+                            {% elif durabilite.empreinte_carbone < 5 %}bg-warning
+                            {% else %}bg-danger{% endif %}">
+                            {% if durabilite.empreinte_carbone < 1 %}Faible Impact
+                            {% elif durabilite.empreinte_carbone < 5 %}Impact Moyen
+                            {% else %}Impact Élevé{% endif %}
+                        </span>
+                        <span class="badge bg-light">{{ durabilite.get_saisonnalite_display }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        Aspect de durabilité
+                    </small>
+                    <div>
+                        <a href="{% url 'alimentationnutrition:detail_durabilite' durabilite.id %}" class="btn btn-sm btn-outline-info me-1">
+                            <i class="fas fa-eye me-1"></i>Voir
+                        </a>
+                        <a href="{% url 'alimentationnutrition:modifier_durabilite' durabilite.id %}" class="btn btn-sm btn-outline-primary me-1">
+                            <i class="fas fa-edit me-1"></i>Modifier
+                        </a>
+                        {% if durabilite.routines.count == 0 %}
+                        <form method="post" action="{% url 'alimentationnutrition:supprimer_durabilite' durabilite.id %}" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet aspect de durabilité ?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash me-1"></i>Supprimer
+                            </button>
+                        </form>
+                        {% else %}
+                        <button class="btn btn-sm btn-outline-danger" disabled title="Impossible de supprimer: {{ durabilite.routines.count }} routine(s) utilisent cette durabilité">
+                            <i class="fas fa-trash me-1"></i>Supprimer
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="text-center py-4">
+            <i class="fas fa-leaf fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Aucun aspect de durabilité enregistré pour le moment.</p>
+            <a href="{% url 'alimentationnutrition:ajouter_durabilite' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Ajouter le premier aspect de durabilité
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Statistiques -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-primary">{{ durabilites|length }}</h3>
+                <p class="text-muted mb-0">Total Aspects</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-success">
+                    {% if durabilites %}
+                        {{ durabilites|length }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </h3>
+                <p class="text-muted mb-0">Aspects Actifs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-info">
+                    {% if durabilites %}
+                        {{ durabilites|length }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </h3>
+                <p class="text-muted mb-0">Routines Liées</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-warning">
+                    {% if durabilites %}
+                        {{ durabilites|length }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </h3>
+                <p class="text-muted mb-0">Types Différents</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

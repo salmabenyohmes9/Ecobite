@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Régime - EcoBites{% endblock %}
+
+{% block header_title %}Détail du Régime{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <a href="{% url 'alimentationnutrition:liste_regimes' %}" class="btn btn-outline-secondary me-3">
+        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+    </a>
+    <h2 class="h4 mb-0">Détail: {{ regime.nom }}</h2>
+</div>
+
+<!-- Messages Django -->
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Informations du Régime
+                </h5>
+                <div>
+                    <a href="{% url 'alimentationnutrition:modifier_regime' regime.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-edit me-1"></i>Modifier
+                    </a>
+                    {% if alimentations_count == 0 %}
+                    <a href="{% url 'alimentationnutrition:supprimer_regime' regime.id %}"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer le régime {{ regime.nom }} ? Cette action est irréversible.')">
+                        <i class="fas fa-trash me-1"></i>Supprimer
+                    </a>
+                    {% else %}
+                    <button class="btn btn-sm btn-outline-danger" disabled title="Impossible de supprimer: {{ alimentations_count }} individu(s) suivent ce régime">
+                        <i class="fas fa-trash me-1"></i>Supprimer
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Nom:</th>
+                        <td>{{ regime.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Type:</th>
+                        <td>
+                            <span class="badge
+                                {% if regime.type_regime == 'vegan' %}bg-success
+                                {% elif regime.type_regime == 'vegetarien' %}bg-info
+                                {% elif regime.type_regime == 'hyperproteine' %}bg-warning
+                                {% else %}bg-primary{% endif %}">
+                                {{ regime.get_type_regime_display }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Participants:</th>
+                        <td>
+                            <span class="badge bg-info">
+                                <i class="fas fa-users me-1"></i>
+                                {{ alimentations_count }} individu(s)
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Aliments recommandés:</th>
+                        <td>
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-utensils me-1"></i>
+                                {{ regime.aliments_recommandes.count }} aliment(s)
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+
+                {% if regime.description %}
+                <div class="mt-3">
+                    <h6>Description</h6>
+                    <p class="text-muted">{{ regime.description }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-bolt me-2"></i>Actions
+                </h6>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'alimentationnutrition:liste_regimes' %}" class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="fas fa-list me-2"></i>Retour à la liste
+                </a>
+                <a href="{% url 'alimentationnutrition:ajouter_regime' %}" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="fas fa-plus me-2"></i>Nouveau régime
+                </a>
+                <a href="{% url 'alimentationnutrition:liste_aliments' %}" class="btn btn-outline-info w-100">
+                    <i class="fas fa-utensils me-2"></i>Voir les aliments
+                </a>
+            </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Statistiques
+                </h6>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <h4 class="text-primary">{{ alimentations_count }}</h4>
+                    <p class="text-muted mb-0">Participants</p>
+                </div>
+
+                {% if alimentations_count > 0 %}
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" role="progressbar"
+                             style="width: 75%"
+                             aria-valuenow="{{ alimentations_count }}" aria-valuemin="0" aria-valuemax="20">
+                            {{ alimentations_count }} / 20
+                        </div>
+                    </div>
+                    <small class="text-muted">Participants max: 20</small>
+                {% else %}
+                    <div class="text-muted">
+                        <i class="fas fa-minus-circle fa-2x mb-2"></i>
+                        <p>Aucun participant</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Aliments recommandés -->
+{% if regime.aliments_recommandes.all %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-utensils me-2"></i>Aliments Recommandés</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for aliment in regime.aliments_recommandes.all %}
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ aliment.nom }}</h6>
+                                <p class="card-text small text-muted">
+                                    {{ aliment.calories_aliment }} kcal - {{ aliment.get_categorie_display }}
+                                </p>
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">Prot: {{ aliment.proteines }}g</small>
+                                    <small class="text-muted">Gluc: {{ aliment.glucides }}g</small>
+                                    <small class="text-muted">Lip: {{ aliment.lipides }}g</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

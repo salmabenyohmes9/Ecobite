@@ -7,10 +7,63 @@
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="h4 mb-0">Liste des Activités</h2>
-    <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-primary">
-        <i class="fas fa-plus me-2"></i>Nouvelle Activité
-    </a>
+    <div>
+        <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-primary me-2">
+            <i class="fas fa-plus me-2"></i>Nouvelle Activité
+        </a>
+        <a href="{% url 'activity:liste_types_exercice' %}" class="btn btn-outline-info">
+            <i class="fas fa-cog me-2"></i>Gérer les Types
+        </a>
+    </div>
 </div>
+
+<!-- Formulaire de recherche -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Rechercher par individu, type d'exercice, intensité..."
+                           value="{{ search_query }}">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i class="fas fa-search"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <select name="sort" class="form-select">
+                    <option value="date" {% if sort_by == 'date' %}selected{% endif %}>Date</option>
+                    <option value="individu" {% if sort_by == 'individu' %}selected{% endif %}>Individu</option>
+                    <option value="type" {% if sort_by == 'type' %}selected{% endif %}>Type</option>
+                    <option value="duree" {% if sort_by == 'duree' %}selected{% endif %}>Durée</option>
+                    <option value="intensite" {% if sort_by == 'intensite' %}selected{% endif %}>Intensité</option>
+                    <option value="calories" {% if sort_by == 'calories' %}selected{% endif %}>Calories</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="order" class="form-select">
+                    <option value="desc" {% if sort_order == 'desc' %}selected{% endif %}>Décroissant</option>
+                    <option value="asc" {% if sort_order == 'asc' %}selected{% endif %}>Croissant</option>
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Messages Django -->
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
 
 <div class="card">
     <div class="card-body">
@@ -19,27 +72,56 @@
             <table class="table table-hover">
                 <thead class="table-light">
                     <tr>
-                        <th>ID</th>
-                        <th>Individu</th>
-                        <th>Type d'Exercice</th>
-                        <th>Durée</th>
-                        <th>Intensité</th>
-                        <th>Calories Brûlées</th>
-                        <th>Date</th>
+                        <th>
+                            <a href="?sort=date&order={% if sort_by == 'date' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Date {% if sort_by == 'date' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=individu&order={% if sort_by == 'individu' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Individu {% if sort_by == 'individu' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=type&order={% if sort_by == 'type' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Type d'Exercice {% if sort_by == 'type' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=duree&order={% if sort_by == 'duree' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Durée {% if sort_by == 'duree' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=intensite&order={% if sort_by == 'intensite' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Intensité {% if sort_by == 'intensite' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=calories&order={% if sort_by == 'calories' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Calories {% if sort_by == 'calories' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for activite in activites %}
                     <tr>
-                        <td>{{ activite.id }}</td>
+                        <td>{{ activite.date|date:"d/m/Y H:i" }}</td>
                         <td>
                             <strong>{{ activite.individu.nom }}</strong>
                         </td>
                         <td>{{ activite.type_exercice.nom }}</td>
                         <td>{{ activite.duree_exercice }} min</td>
                         <td>
-                            <span class="badge 
+                            <span class="badge
                                 {% if activite.intensite_exercice == 'faible' %}bg-success
                                 {% elif activite.intensite_exercice == 'moderee' %}bg-warning
                                 {% else %}bg-danger{% endif %}">
@@ -47,13 +129,17 @@
                             </span>
                         </td>
                         <td>{{ activite.calories_brulées }} kcal</td>
-                        <td>{{ activite.date|date:"d/m/Y H:i" }}</td>
                         <td>
                             <a href="{% url 'activity:detail_activite' activite.id %}" class="btn btn-sm btn-outline-primary">
                                 <i class="fas fa-eye"></i>
                             </a>
-                            <a href="{% url 'admin:ActivityExercice_activiteexercice_change' activite.id %}" class="btn btn-sm btn-outline-secondary">
+                            <a href="{% url 'activity:modifier_activite' activite.id %}" class="btn btn-sm btn-outline-secondary">
                                 <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'activity:supprimer_activite' activite.id %}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette activité ? Cette action est irréversible.')">
+                                <i class="fas fa-trash"></i>
                             </a>
                         </td>
                     </tr>
@@ -61,15 +147,100 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Pagination des activités" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">
+                        <i class="fas fa-chevron-left"></i> Précédent
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">
+                        Suivant <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
         {% else %}
         <div class="text-center py-4">
             <i class="fas fa-running fa-3x text-muted mb-3"></i>
-            <p class="text-muted">Aucune activité enregistrée pour le moment.</p>
-            <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-primary">
-                <i class="fas fa-plus me-2"></i>Ajouter la première activité
-            </a>
+            <p class="text-muted">
+                {% if search_query %}
+                Aucune activité trouvée pour "{{ search_query }}".
+                {% else %}
+                Aucune activité enregistrée pour le moment.
+                {% endif %}
+            </p>
+            <div class="mt-3">
+                <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-primary me-2">
+                    <i class="fas fa-plus me-2"></i>Ajouter la première activité
+                </a>
+                <a href="{% url 'activity:liste_types_exercice' %}" class="btn btn-outline-info">
+                    <i class="fas fa-cog me-2"></i>Gérer les types d'exercices
+                </a>
+            </div>
         </div>
         {% endif %}
     </div>
 </div>
+
+<!-- Statistiques -->
+{% if activites %}
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ page_obj.paginator.count }}</h3>
+                <p class="card-text">Activités totales</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ types_count }}</h3>
+                <p class="card-text">Types d'exercices</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ individus_count }}</h3>
+                <p class="card-text">Participants</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ total_calories|floatformat:0 }}</h3>
+                <p class="card-text">Calories brûlées</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
 {% endblock %}

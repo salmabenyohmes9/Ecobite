@@ -1,0 +1,738 @@
+@prefix : <http://example.org/ontologie_vie_durable#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/ontologie_vie_durable#> .
+
+
+<http://example.org/ontologie_vie_durable> rdf:type owl:Ontology ;
+                                           rdfs:comment "Ontologie modélisant les liens entre l'alimentation, les habitudes de vie, l'activité physique et la durabilité environnementale" ;
+                                           rdfs:label "Ontologie Vie Durable" .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+
+###  http://example.org/ontologie_vie_durable#appartient_à
+:appartient_à rdf:type owl:ObjectProperty ;
+              rdfs:domain :Aliment ;
+              rdfs:range :Alimentation ;
+              rdfs:comment "Relation indiquant qu'un aliment appartient à un type d'alimentation" ;
+              rdfs:label "appartient à" .
+
+
+
+###  http://example.org/ontologie_vie_durable#combine
+:combine rdf:type owl:ObjectProperty ;
+         rdfs:domain :RecommandationHybride ;
+         rdfs:range :DurabilitéLifestyle ,
+                    :ÉquilibreNutritif ;
+         rdfs:comment "Relation indiquant qu'une recommandation combine la durabilité" ,
+                      "Relation indiquant qu'une recommandation combine un équilibre nutritif" ;
+         rdfs:label "combine" .
+
+
+
+###  http://example.org/ontologie_vie_durable#contient
+:contient rdf:type owl:ObjectProperty ;
+          rdfs:domain :Aliment ;
+          rdfs:range :NutrimentEssentiel ;
+          rdfs:comment "Relation indiquant qu'un aliment contient des nutriments" ;
+          rdfs:label "contient" .
+
+
+
+###  http://example.org/ontologie_vie_durable#effectue
+:effectue rdf:type owl:ObjectProperty ;
+          rdfs:domain :Individu ;
+          rdfs:range :TypeExercice ;
+          rdfs:comment "Relation indiquant qu'un individu effectue une activité d'exercice" ;
+          rdfs:label "effectue" .
+
+
+
+###  http://example.org/ontologie_vie_durable#prend_en_compte
+:prend_en_compte rdf:type owl:ObjectProperty ;
+                 rdfs:domain :DurabilitéLifestyle ;
+                 rdfs:range :Saisonnalité ;
+                 rdfs:comment "Relation indiquant que la durabilité prend en compte l'empreinte carbone" ,
+                              "Relation indiquant que la durabilité prend en compte la saisonnalité" ;
+                 rdfs:label "prend en compte" .
+
+
+
+###  http://example.org/ontologie_vie_durable#reçoit
+:reçoit rdf:type owl:ObjectProperty ;
+        rdfs:domain :Individu ;
+        rdfs:range :RecommandationHybride ;
+        rdfs:comment "Relation indiquant qu'un individu reçoit des recommandations" ;
+        rdfs:label "reçoit" .
+
+
+
+###  http://example.org/ontologie_vie_durable#suit
+:suit rdf:type owl:ObjectProperty ;
+      rdfs:domain :Individu ;
+      rdfs:range :Alimentation ;
+      rdfs:comment "Relation indiquant qu'un individu suit un type d'alimentation" ;
+      rdfs:label "suit" .
+
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+
+###  http://example.org/ontologie_vie_durable#apportQuotidienRecommandé
+:apportQuotidienRecommandé rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :ÉquilibreNutritif ;
+                           rdfs:range xsd:float ;
+                           rdfs:comment "Apport quotidien recommandé en grammes ou unités" ;
+                           rdfs:label "apport quotidien recommandé" .
+
+
+
+###  http://example.org/ontologie_vie_durable#caloriesAliment
+:caloriesAliment rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Aliment ;
+                 rdfs:range xsd:float ;
+                 rdfs:comment "Nombre de calories par 100g d'aliment" ;
+                 rdfs:label "calories aliment" .
+
+
+
+###  http://example.org/ontologie_vie_durable#caloriesBrûlées
+:caloriesBrûlées rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :TypeExercice ;
+                 rdfs:range xsd:float ;
+                 rdfs:comment "Nombre de calories brûlées pendant l'exercice" ;
+                 rdfs:label "calories brûlées" .
+
+
+
+###  http://example.org/ontologie_vie_durable#duréeExercice
+:duréeExercice rdf:type owl:DatatypeProperty ;
+               rdfs:domain :TypeExercice ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "Durée de l'exercice en minutes" ;
+               rdfs:label "durée exercice" .
+
+
+
+###  http://example.org/ontologie_vie_durable#empreinteCarbone
+:empreinteCarbone rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :DurabilitéLifestyle ;
+                  rdfs:range xsd:float ;
+                  rdfs:comment "Empreinte carbone en kg CO2 équivalent" ;
+                  rdfs:label "empreinte carbone" .
+
+
+
+###  http://example.org/ontologie_vie_durable#glucides
+:glucides rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Aliment ;
+          rdfs:range xsd:float ;
+          rdfs:comment "Teneur en glucides par 100g d'aliment" ;
+          rdfs:label "glucides" .
+
+
+
+###  http://example.org/ontologie_vie_durable#intensitéExercice
+:intensitéExercice rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :TypeExercice ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "Intensité de l'exercice (faible, modérée, élevée)" ;
+                   rdfs:label "intensité exercice" .
+
+
+
+###  http://example.org/ontologie_vie_durable#lipides
+:lipides rdf:type owl:DatatypeProperty ;
+         rdfs:domain :Aliment ;
+         rdfs:range xsd:float ;
+         rdfs:comment "Teneur en lipides par 100g d'aliment" ;
+         rdfs:label "lipides" .
+
+
+
+###  http://example.org/ontologie_vie_durable#objectifSanté
+:objectifSanté rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Individu ;
+               rdfs:range xsd:string ;
+               rdfs:comment "Objectif de santé de l'individu" ;
+               rdfs:label "objectif santé" .
+
+
+
+###  http://example.org/ontologie_vie_durable#poids
+:poids rdf:type owl:DatatypeProperty ;
+       rdfs:domain :Individu ;
+       rdfs:range xsd:float ;
+       rdfs:comment "Poids de l'individu en kilogrammes" ;
+       rdfs:label "poids" .
+
+
+
+###  http://example.org/ontologie_vie_durable#protéines
+:protéines rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Aliment ;
+           rdfs:range xsd:float ;
+           rdfs:comment "Teneur en protéines par 100g d'aliment" ;
+           rdfs:label "protéines" .
+
+
+
+###  http://example.org/ontologie_vie_durable#saisonnalité
+:saisonnalité rdf:type owl:DatatypeProperty ;
+              rdfs:domain :DurabilitéLifestyle ;
+              rdfs:range xsd:string ;
+              rdfs:comment "Saison de disponibilité de l'aliment" ;
+              rdfs:label "saisonnalité" .
+
+
+
+###  http://example.org/ontologie_vie_durable#scoreNutritionnel
+:scoreNutritionnel rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :ScoreBienÊtre ;
+                   rdfs:range xsd:float ;
+                   rdfs:comment "Score de bien-être nutritionnel sur 10" ;
+                   rdfs:label "score nutritionnel" .
+
+
+
+###  http://example.org/ontologie_vie_durable#scorePhysique
+:scorePhysique rdf:type owl:DatatypeProperty ;
+               rdfs:domain :ScoreBienÊtre ;
+               rdfs:range xsd:float ;
+               rdfs:comment "Score de bien-être physique sur 10" ;
+               rdfs:label "score physique" .
+
+
+
+###  http://example.org/ontologie_vie_durable#sexe
+:sexe rdf:type owl:DatatypeProperty ;
+      rdfs:domain :Individu ;
+      rdfs:range xsd:string ;
+      rdfs:comment "Sexe de l'individu" ;
+      rdfs:label "sexe" .
+
+
+
+###  http://example.org/ontologie_vie_durable#taille
+:taille rdf:type owl:DatatypeProperty ;
+        rdfs:domain :Individu ;
+        rdfs:range xsd:float ;
+        rdfs:comment "Taille de l'individu en centimètres" ;
+        rdfs:label "taille" .
+
+
+
+###  http://example.org/ontologie_vie_durable#vitamineC
+:vitamineC rdf:type owl:DatatypeProperty ;
+           rdfs:domain :NutrimentEssentiel ;
+           rdfs:range xsd:float ;
+           rdfs:comment "Teneur en vitamine C en mg" ;
+           rdfs:label "vitamine C" .
+
+
+
+###  http://example.org/ontologie_vie_durable#âge
+:âge rdf:type owl:DatatypeProperty ;
+     rdfs:domain :Individu ;
+     rdfs:range xsd:integer ;
+     rdfs:comment "Âge de l'individu en années" ;
+     rdfs:label "âge" .
+
+
+
+#################################################################
+#    Classes
+#################################################################
+
+
+###  http://example.org/ontologie_vie_durable#Aliment
+:Aliment rdf:type owl:Class ;
+         rdfs:comment "Classe représentant les différents types d'aliments" ;
+         rdfs:label "Aliment" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Alimentation
+:Alimentation rdf:type owl:Class ;
+              rdfs:comment "Classe représentant les différents types de régimes alimentaires" ;
+              rdfs:label "Alimentation" .
+
+
+
+###  http://example.org/ontologie_vie_durable#AlimentsDeSaison
+:AlimentsDeSaison rdf:type owl:Class ;
+                  rdfs:subClassOf :DurabilitéLifestyle ;
+                  rdfs:comment "Consommation d'aliments de saison" ;
+                  rdfs:label "Aliments de Saison" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ApportMicroNutriments
+:ApportMicroNutriments rdf:type owl:Class ;
+                       rdfs:subClassOf :ÉquilibreNutritif ;
+                       rdfs:comment "Apport en micro-nutriments" ;
+                       rdfs:label "Apport Micro-Nutriments" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ApportÉnergétique
+:ApportÉnergétique rdf:type owl:Class ;
+                   rdfs:subClassOf :ÉquilibreNutritif ;
+                   rdfs:comment "Apport énergétique quotidien" ;
+                   rdfs:label "Apport Énergétique" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Céréale
+:Céréale rdf:type owl:Class ;
+         rdfs:subClassOf :Aliment ;
+         rdfs:comment "Aliment de type céréale" ;
+         rdfs:label "Céréale" .
+
+
+
+###  http://example.org/ontologie_vie_durable#DurabilitéLifestyle
+:DurabilitéLifestyle rdf:type owl:Class ;
+                     rdfs:comment "Classe représentant l'impact environnemental des habitudes de vie" ;
+                     rdfs:label "Durabilité Lifestyle" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Extérieur
+:Extérieur rdf:type owl:Class ;
+           rdfs:subClassOf :TypeExercice ;
+           rdfs:comment "Exercice pratiqué en extérieur" ;
+           rdfs:label "Extérieur" .
+
+
+
+###  http://example.org/ontologie_vie_durable#FaibleEmpreinteCarbone
+:FaibleEmpreinteCarbone rdf:type owl:Class ;
+                        rdfs:subClassOf :DurabilitéLifestyle ;
+                        rdfs:comment "Habitudes de vie à empreinte carbone" ;
+                        rdfs:label "Empreinte Carbone" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Femme
+:Femme rdf:type owl:Class ;
+       rdfs:subClassOf :Individu ;
+       rdfs:comment "Sous-classe d'Individu représentant une femme" ;
+       rdfs:label "Femme" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Fruit
+:Fruit rdf:type owl:Class ;
+       rdfs:subClassOf :Aliment ;
+       rdfs:comment "Aliment de type fruit" ;
+       rdfs:label "Fruit" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Glucide
+:Glucide rdf:type owl:Class ;
+         rdfs:subClassOf :NutrimentEssentiel ;
+         rdfs:comment "Nutriment essentiel de type glucide" ;
+         rdfs:label "Glucide" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Homme
+:Homme rdf:type owl:Class ;
+       rdfs:subClassOf :Individu ;
+       rdfs:comment "Sous-classe d'Individu représentant un homme" ;
+       rdfs:label "Homme" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Individu
+:Individu rdf:type owl:Class ;
+          rdfs:comment "Classe représentant un individu avec ses caractéristiques personnelles et ses habitudes de vie" ;
+          rdfs:label "Individu" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Intérieur
+:Intérieur rdf:type owl:Class ;
+           rdfs:subClassOf :TypeExercice ;
+           rdfs:comment "Exercice pratiqué en intérieur" ;
+           rdfs:label "Intérieur" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Lipide
+:Lipide rdf:type owl:Class ;
+        rdfs:subClassOf :NutrimentEssentiel ;
+        rdfs:comment "Nutriment essentiel de type lipide" ;
+        rdfs:label "Lipide" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Légume
+:Légume rdf:type owl:Class ;
+        rdfs:subClassOf :Aliment ;
+        rdfs:comment "Aliment de type légume" ;
+        rdfs:label "Légume" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Minéral
+:Minéral rdf:type owl:Class ;
+         rdfs:subClassOf :NutrimentEssentiel ;
+         rdfs:comment "Nutriment essentiel de type minéral" ;
+         rdfs:label "Minéral" .
+
+
+
+###  http://example.org/ontologie_vie_durable#NutrimentEssentiel
+:NutrimentEssentiel rdf:type owl:Class ;
+                    rdfs:comment "Classe représentant les nutriments essentiels pour la santé" ;
+                    rdfs:label "Nutriment Essentiel" .
+
+
+
+###  http://example.org/ontologie_vie_durable#PlanDurable
+:PlanDurable rdf:type owl:Class ;
+             rdfs:subClassOf :RecommandationHybride ;
+             rdfs:comment "Plan de recommandations durables" ;
+             rdfs:label "Plan Durable" .
+
+
+
+###  http://example.org/ontologie_vie_durable#PlanExercice
+:PlanExercice rdf:type owl:Class ;
+              rdfs:subClassOf :RecommandationHybride ;
+              rdfs:comment "Plan de recommandations d'exercice" ;
+              rdfs:label "Plan d'Exercice" .
+
+
+
+###  http://example.org/ontologie_vie_durable#PlanNutritionnel
+:PlanNutritionnel rdf:type owl:Class ;
+                  rdfs:subClassOf :RecommandationHybride ;
+                  rdfs:comment "Plan de recommandations nutritionnelles" ;
+                  rdfs:label "Plan Nutritionnel" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ProduitLaitier
+:ProduitLaitier rdf:type owl:Class ;
+                rdfs:subClassOf :Aliment ;
+                rdfs:comment "Aliment de type produit laitier" ;
+                rdfs:label "Produit Laitier" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Protéine
+:Protéine rdf:type owl:Class ;
+          rdfs:subClassOf :NutrimentEssentiel ;
+          rdfs:comment "Nutriment essentiel de type protéine" ;
+          rdfs:label "Protéine" .
+
+
+
+###  http://example.org/ontologie_vie_durable#RecommandationHybride
+:RecommandationHybride rdf:type owl:Class ;
+                       rdfs:comment "Classe représentant les recommandations personnalisées" ;
+                       rdfs:label "Recommandation" ;
+                       owl:backwardCompatibleWith "Recommandation" .
+
+
+
+###  http://example.org/ontologie_vie_durable#RégimeHyperprotéiné
+:RégimeHyperprotéiné rdf:type owl:Class ;
+                     rdfs:subClassOf :Alimentation ;
+                     rdfs:comment "Régime alimentaire riche en protéines" ;
+                     rdfs:label "Régime Hyperprotéiné" .
+
+
+
+###  http://example.org/ontologie_vie_durable#RégimeVegan
+:RégimeVegan rdf:type owl:Class ;
+             rdfs:subClassOf :Alimentation ;
+             rdfs:comment "Régime alimentaire vegan" ;
+             rdfs:label "Régime Vegan" .
+
+
+
+###  http://example.org/ontologie_vie_durable#RégimeVégétarien
+:RégimeVégétarien rdf:type owl:Class ;
+                  rdfs:subClassOf :Alimentation .
+
+
+
+###  http://example.org/ontologie_vie_durable#RégimeÉquilibré
+:RégimeÉquilibré rdf:type owl:Class ;
+                 rdfs:subClassOf :Alimentation .
+
+
+
+###  http://example.org/ontologie_vie_durable#Saisonnalité
+:Saisonnalité rdf:type owl:Class ;
+              rdfs:comment "Classe représentant la saisonnalité des aliments" ;
+              rdfs:label "Saisonnalité" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ScoreBienÊtre
+:ScoreBienÊtre rdf:type owl:Class ;
+               rdfs:comment "Classe représentant les scores de bien-être d'un individu" ;
+               rdfs:label "Score de Bien-Être" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ScoreNutritionnel
+:ScoreNutritionnel rdf:type owl:Class ;
+                   rdfs:subClassOf :ScoreBienÊtre ;
+                   rdfs:comment "Score de bien-être nutritionnel" ;
+                   rdfs:label "Score Nutritionnel" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ScorePhysique
+:ScorePhysique rdf:type owl:Class ;
+               rdfs:subClassOf :ScoreBienÊtre ;
+               rdfs:comment "Score de bien-être physique" ;
+               rdfs:label "Score Physique" .
+
+
+
+###  http://example.org/ontologie_vie_durable#TypeExercice
+:TypeExercice rdf:type owl:Class ;
+              rdfs:comment "Classe représentant le lieu de pratique de l'exercice" ;
+              rdfs:label "Exercice" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ViandePoisson
+:ViandePoisson rdf:type owl:Class ;
+               rdfs:subClassOf :Aliment ;
+               rdfs:comment "Aliment de type viande ou poisson" ;
+               rdfs:label "Viande et Poisson" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Vitamine
+:Vitamine rdf:type owl:Class ;
+          rdfs:subClassOf :NutrimentEssentiel ;
+          rdfs:comment "Nutriment essentiel de type vitamine" ;
+          rdfs:label "Vitamine" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ÉquilibreNutritif
+:ÉquilibreNutritif rdf:type owl:Class ;
+                   rdfs:comment "Classe représentant l'équilibre nutritionnel" ;
+                   rdfs:label "Équilibre Nutritif" .
+
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+
+###  http://example.org/ontologie_vie_durable#AlimentsSaisonSophie
+:AlimentsSaisonSophie rdf:type owl:NamedIndividual ,
+                               :AlimentsDeSaison ;
+                      :empreinteCarbone 1.8 ;
+                      :saisonnalité "printemps-été" .
+
+
+
+###  http://example.org/ontologie_vie_durable#ApportMicroNutrimentsSophie
+:ApportMicroNutrimentsSophie rdf:type owl:NamedIndividual ,
+                                      :ApportMicroNutriments ;
+                             :apportQuotidienRecommandé 800.0 .
+
+
+
+###  http://example.org/ontologie_vie_durable#ApportÉnergétiqueMustapha
+:ApportÉnergétiqueMustapha rdf:type owl:NamedIndividual ,
+                                    :ApportÉnergétique ;
+                           :apportQuotidienRecommandé 2500.0 .
+
+
+
+###  http://example.org/ontologie_vie_durable#Brocoli
+:Brocoli rdf:type owl:NamedIndividual ,
+                  :Légume ;
+         :appartient_à :RégimeVégétarien ;
+         :contient :VitamineCBrocoli ;
+         :caloriesAliment 34.0 ;
+         :glucides 7.0 ;
+         :lipides 0.4 ;
+         :protéines 2.8 .
+
+
+
+###  http://example.org/ontologie_vie_durable#CourseÀPied
+:CourseÀPied rdf:type owl:NamedIndividual ,
+                      :Extérieur ;
+             :caloriesBrûlées 350.0 ;
+             :duréeExercice 45 ;
+             :intensitéExercice "modérée" .
+
+
+
+###  http://example.org/ontologie_vie_durable#FaibleEmpreinteMustapha
+:FaibleEmpreinteMustapha rdf:type owl:NamedIndividual ,
+                                  :FaibleEmpreinteCarbone ;
+                         :empreinteCarbone 2.5 ;
+                         :saisonnalité "toute l'année" .
+
+
+
+###  http://example.org/ontologie_vie_durable#Mustapha
+:Mustapha rdf:type owl:NamedIndividual ,
+                   :Homme ;
+          :effectue :CourseÀPied ;
+          :reçoit :PlanPersonnaliséMustapha ;
+          :suit :RégimeÉquilibré ;
+          :objectifSanté "perte de poids" ;
+          :poids 75.5 ;
+          :sexe "masculin" ;
+          :taille 180.0 ;
+          :âge 28 .
+
+
+
+###  http://example.org/ontologie_vie_durable#PlanPersonnaliséMustapha
+:PlanPersonnaliséMustapha rdf:type owl:NamedIndividual ,
+                                   :PlanNutritionnel ;
+                          :combine :ApportÉnergétiqueMustapha ,
+                                   :FaibleEmpreinteMustapha .
+
+
+
+###  http://example.org/ontologie_vie_durable#PlanPersonnaliséSophie
+:PlanPersonnaliséSophie rdf:type owl:NamedIndividual ,
+                                 :PlanExercice ;
+                        :combine :AlimentsSaisonSophie ,
+                                 :ApportMicroNutrimentsSophie .
+
+
+
+###  http://example.org/ontologie_vie_durable#Pomme
+:Pomme rdf:type owl:NamedIndividual ,
+                :Fruit ;
+       :appartient_à :RégimeÉquilibré ;
+       :contient :VitamineCPomme ;
+       :caloriesAliment 52.0 ;
+       :glucides 14.0 ;
+       :lipides 0.2 ;
+       :protéines 0.3 .
+
+
+
+###  http://example.org/ontologie_vie_durable#RégimeVégétarien
+:RégimeVégétarien rdf:type owl:NamedIndividual ,
+                           :RégimeVégétarien .
+
+
+
+###  http://example.org/ontologie_vie_durable#RégimeÉquilibré
+:RégimeÉquilibré rdf:type owl:NamedIndividual ,
+                          :RégimeÉquilibré .
+
+
+
+###  http://example.org/ontologie_vie_durable#Saumon
+:Saumon rdf:type owl:NamedIndividual ,
+                 :ViandePoisson ;
+        :appartient_à :RégimeÉquilibré ;
+        :caloriesAliment 208.0 ;
+        :glucides 0.0 ;
+        :lipides 12.0 ;
+        :protéines 25.0 .
+
+
+
+###  http://example.org/ontologie_vie_durable#ScoreNutritionnelMustapha
+:ScoreNutritionnelMustapha rdf:type owl:NamedIndividual ,
+                                    :ScoreNutritionnel ;
+                           :scoreNutritionnel 6.8 .
+
+
+
+###  http://example.org/ontologie_vie_durable#ScoreNutritionnelSophie
+:ScoreNutritionnelSophie rdf:type owl:NamedIndividual ,
+                                  :ScoreNutritionnel ;
+                         :scoreNutritionnel 8.5 .
+
+
+
+###  http://example.org/ontologie_vie_durable#ScorePhysiqueMustapha
+:ScorePhysiqueMustapha rdf:type owl:NamedIndividual ,
+                                :ScorePhysique ;
+                       :scorePhysique 7.5 .
+
+
+
+###  http://example.org/ontologie_vie_durable#ScorePhysiqueSophie
+:ScorePhysiqueSophie rdf:type owl:NamedIndividual ,
+                              :ScorePhysique ;
+                     :scorePhysique 8.2 .
+
+
+
+###  http://example.org/ontologie_vie_durable#Sophie
+:Sophie rdf:type owl:NamedIndividual ,
+                 :Femme ;
+        :effectue :YogaSophie ;
+        :reçoit :PlanPersonnaliséSophie ;
+        :suit :RégimeVégétarien ;
+        :objectifSanté "maintien forme" ;
+        :poids 62.0 ;
+        :sexe "féminin" ;
+        :taille 165.0 ;
+        :âge 32 .
+
+
+
+###  http://example.org/ontologie_vie_durable#VitamineCBrocoli
+:VitamineCBrocoli rdf:type owl:NamedIndividual ,
+                           :Vitamine ;
+                  :vitamineC 89.2 .
+
+
+
+###  http://example.org/ontologie_vie_durable#VitamineCPomme
+:VitamineCPomme rdf:type owl:NamedIndividual ,
+                         :Vitamine ;
+                :vitamineC 4.6 .
+
+
+
+###  http://example.org/ontologie_vie_durable#YogaSophie
+:YogaSophie rdf:type owl:NamedIndividual ,
+                     :Intérieur ;
+            :caloriesBrûlées 150.0 ;
+            :duréeExercice 60 ;
+            :intensitéExercice "faible" .
+
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+
+:RégimeVégétarien rdfs:comment "Régime alimentaire végétarien" ;
+                 rdfs:label "Régime Végétarien" .
+
+
+
+:RégimeÉquilibré rdfs:comment "Régime alimentaire équilibré" ;
+                rdfs:label "Régime Équilibré" .

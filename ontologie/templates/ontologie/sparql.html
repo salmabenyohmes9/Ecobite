@@ -90,10 +90,10 @@ ORDER BY ?nom</textarea>
                         <div class="card bg-light">
                             <div class="card-body">
                                 <div class="alert alert-info small">
-                                    <h6><i class="fas fa-info-circle me-2"></i>LIMITATION SPARQL</h6>
-                                    <p class="mb-2"><strong>Les expressions BIND et FILTER ne sont pas supportées par ce parser SPARQL.</strong></p>
-                                    <p class="mb-1">✅ <strong>Solution :</strong> Utilisez "Analyse des IMC avec catégories" pour calculer et filtrer l'IMC côté client.</p>
-                                    <p class="mb-0">📊 Cette requête affiche automatiquement les individus avec IMC > 25 (surpoids et obésité).</p>
+                                    <h6><i class="fas fa-info-circle me-2"></i>Guide SPARQL</h6>
+                                    <p class="mb-2"><strong>Format requis:</strong> Commencez par <code>PREFIX ecobite: &lt;http://example.org/ontologie_vie_durable#&gt;</code></p>
+                                    <p class="mb-1">✅ <strong>Exemples:</strong> Utilisez les "Requêtes Prédéfinies" pour des requêtes correctes.</p>
+                                    <p class="mb-0">📊 L'interface calcule automatiquement l'IMC et les catégories quand les données poids/taille sont présentes.</p>
                                 </div>
 
                                 <h6>Namespaces disponibles :</h6>
@@ -129,24 +129,7 @@ WHERE {
                                 </div>
 
                                 <div class="mt-3">
-                                    <button type="button" class="btn btn-outline-primary btn-sm me-2" onclick="loadExampleQuery('individus_reels')">
-                                        <i class="fas fa-users me-1"></i>Individus
-                                    </button>
-                                    <button type="button" class="btn btn-outline-success btn-sm me-2" onclick="loadExampleQuery('aliments_reels')">
-                                        <i class="fas fa-utensils me-1"></i>Aliments
-                                    </button>
-                                    <button type="button" class="btn btn-outline-info btn-sm me-2" onclick="loadExampleQuery('activites_reelles')">
-                                        <i class="fas fa-running me-1"></i>Activités
-                                    </button>
-                                    <button type="button" class="btn btn-outline-warning btn-sm me-2" onclick="loadExampleQuery('scores_reels')">
-                                        <i class="fas fa-chart-line me-1"></i>Scores
-                                    </button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm me-2" onclick="loadExampleQuery('individus_imc_avec_calcul')">
-                                        <i class="fas fa-calculator me-1"></i>IMC Filtrés
-                                    </button>
-                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="loadExampleQuery('aliments_par_categorie')">
-                                        <i class="fas fa-seedling me-1"></i>Nutrition
-                                    </button>
+                                    <p class="small text-muted mb-2"><strong>💡 Astuce:</strong> Utilisez les "Requêtes Prédéfinies" ci-dessus pour des exemples de requêtes prêtes à l'emploi !</p>
                                 </div>
                             </div>
                         </div>
@@ -179,6 +162,24 @@ WHERE {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/sql-hint.min.js"></script>
 
 <script>
+// Fonctions globales disponibles avant le chargement du DOM
+function loadDefaultQuery() {
+    // Cette fonction sera redéfinie dans DOMContentLoaded
+    console.log('loadDefaultQuery called before DOM ready');
+}
+
+function loadExampleQuery(type) {
+    // Cette fonction sera redéfinie dans DOMContentLoaded
+    console.log('loadExampleQuery called before DOM ready:', type);
+}
+
+function getIMCCategory(imc) {
+    if (imc < 18.5) return { class: 'info', name: 'Maigreur' };
+    if (imc < 25) return { class: 'success', name: 'Normal' };
+    if (imc < 30) return { class: 'warning', name: 'Surpoids' };
+    return { class: 'danger', name: 'Obésité' };
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // Initialiser l'éditeur CodeMirror
     const editor = CodeMirror.fromTextArea(document.getElementById('sparql-editor'), {
@@ -298,51 +299,36 @@ document.addEventListener('DOMContentLoaded', function() {
     function validateSparqlSyntax(query) {
         // Validation basique : vérifier les préfixes requis
         const hasPrefixDeclaration = query.includes('PREFIX ecobite:');
-        const usesCorrectType = query.includes('rdf:type ecobite:');
 
         if (!hasPrefixDeclaration) {
-            showError('❌ ERREUR DE SYNTAXE: La requête doit commencer par "PREFIX ecobite: <http://example.org/ontologie_vie_durable#>"');
+            showError('ERREUR DE SYNTAXE: La requête doit commencer par "PREFIX ecobite: <http://example.org/ontologie_vie_durable#>"');
             return false;
         }
 
-        // Vérifier les caractères spéciaux invisibles (←, →, etc.)
+        // Vérifier les caractères spéciaux invisibles
         const invisibleChars = /[\u2190-\u2199\u219A-\u21FF\u2300-\u23FF]/g;
         if (invisibleChars.test(query)) {
-            showError('❌ ERREUR: Votre requête contient des caractères spéciaux invisibles (←, →, etc.).\n\n' +
-                      '💡 SOLUTION: Utilisez les boutons "Requêtes Prédéfinies" pour charger des requêtes propres, ou tapez manuellement sans copier-coller.');
+            showError('ERREUR: Votre requête contient des caractères spéciaux invisibles.\n\nSOLUTION: Utilisez les boutons "Requêtes Prédéfinies" pour charger des requêtes propres.');
             return false;
         }
 
-        // Vérifier les expressions BIND et FILTER non supportées
+        // Vérifier les expressions non supportées
         if (query.toUpperCase().includes('BIND') || query.toUpperCase().includes('FILTER')) {
-            showError('❌ ERREUR: Les expressions BIND et FILTER ne sont pas supportées par ce parser SPARQL.\n\n' +
-                      '💡 SOLUTION ALTERNATIVE: Utilisez "Analyse des IMC avec catégories" dans les requêtes prédéfinies.\n' +
-                      'Cette requête récupère les données et calcule l\'IMC côté client avec filtrage automatique.');
+            showError('ERREUR: Les expressions BIND et FILTER ne sont pas supportées.\n\nSOLUTION: Utilisez les requêtes prédéfinies pour l\'analyse IMC.');
             return false;
         }
 
-        // Vérifier l'utilisation de la syntaxe incorrecte
+        // Vérifier la syntaxe des propriétés
         if (query.includes('rdf:type :') || query.includes(':Individu') || query.includes(':ScoreBienÊtre') ||
-            query.includes(':Aliment') || query.includes(':poids') || query.includes(':taille') ||
-            query.includes(':âge') || query.includes(':sexe') || query.includes(':individu') ||
-            query.includes(':scorePhysique') || query.includes(':scoreNutritionnel') ||
-            query.includes(':caloriesAliment') || query.includes(':protéines') ||
-            query.includes(':TypeExercice') || query.includes(':caloriesBrûlées') ||
-            query.includes(':duréeExercice') || query.includes(':intensitéExercice') ||
-            query.includes(':effectue') || query.includes(':suit') || query.includes(':reçoit')) {
+            query.includes(':Aliment') || query.includes(':poids') || query.includes(':taille')) {
 
-            showError('❌ ERREUR DE SYNTAXE: Utilisez "ecobite:Individu" au lieu de ":Individu", "ecobite:caloriesBrûlées" au lieu de ":caloriesBrûlées", etc.\n\n' +
-                      '📝 EXEMPLES CORRECTS:\n' +
-                      '✅ ecobite:Individu, ecobite:poids, ecobite:taille\n' +
-                      '✅ ecobite:TypeExercice, ecobite:caloriesBrûlées\n' +
-                      '✅ ecobite:ScoreBienÊtre, ecobite:scorePhysique\n' +
-                      '❌ :Individu, :TypeExercice, :caloriesBrûlées');
+            showError('ERREUR DE SYNTAXE: Utilisez "ecobite:Individu" au lieu de ":Individu", etc.\n\nEXEMPLES CORRECTS:\necobite:Individu, ecobite:poids, ecobite:taille');
             return false;
         }
 
-        // Vérifier que la requête contient au moins une clause WHERE
+        // Vérifier la clause WHERE
         if (!query.toUpperCase().includes('WHERE')) {
-            showError('❌ ERREUR DE SYNTAXE: La requête SPARQL doit contenir une clause WHERE');
+            showError('ERREUR DE SYNTAXE: La requête SPARQL doit contenir une clause WHERE');
             return false;
         }
 
@@ -368,7 +354,7 @@ document.addEventListener('DOMContentLoaded', function() {
             html += `<th>${variable}</th>`;
         });
 
-        // Ajouter une colonne IMC si les données contiennent poids et taille
+        // Ajouter une colonne IMC si applicable
         if (data.variables.includes('poids') && data.variables.includes('taille')) {
             html += '<th>IMC Calculé</th><th>Catégorie</th>';
         }
@@ -378,7 +364,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Corps du tableau
         html += '<tbody>';
 
-        // Filtrer et afficher les résultats avec IMC > 25
+        // Filtrer et afficher les résultats
         const filteredResults = data.results.filter(row => {
             if (data.variables.includes('poids') && data.variables.includes('taille')) {
                 const poids = parseFloat(row['poids']);
@@ -389,7 +375,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 return false;
             }
-            return true; // Si pas de calcul IMC, afficher tous
+            return true;
         });
 
         filteredResults.forEach(row => {
@@ -406,9 +392,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (poids && taille) {
                     const imc = (poids / Math.pow(taille / 100, 2)).toFixed(1);
                     const category = getIMCCategory(imc);
-                    const categoryName = getIMCCategoryName(imc);
                     html += `<td><span class="badge bg-${category.class}">${imc}</span></td>`;
-                    html += `<td><span class="badge bg-${category.class}">${categoryName}</span></td>`;
+                    html += `<td><span class="badge bg-${category.class}">${category.name}</span></td>`;
                 } else {
                     html += '<td>-</td><td>-</td>';
                 }
@@ -417,14 +402,12 @@ document.addEventListener('DOMContentLoaded', function() {
             html += '</tr>';
         });
         html += '</tbody>';
-
         html += '</table>';
         html += '</div>';
 
         // Informations sur les résultats
         html += `<div class="mt-2 text-muted small">${filteredResults.length} résultat(s) trouvé(s)`;
 
-        // Si filtrage IMC, mentionner le critère
         if (data.variables.includes('poids') && data.variables.includes('taille')) {
             html += ' (IMC > 25 uniquement)';
         }
@@ -434,8 +417,8 @@ document.addEventListener('DOMContentLoaded', function() {
         container.innerHTML = html;
     }
 
-    function loadDefaultQuery() {
-        // Recharger la requête par défaut propre
+    // Redéfinir la fonction globale avec l'accès à l'éditeur
+    loadDefaultQuery = function() {
         const defaultQuery = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -443,10 +426,10 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 # Requête simple : Lister les individus avec IMC
 SELECT ?individu ?nom ?poids ?taille
 WHERE {
-    ?individu rdf:type <http://example.org/ontologie_vie_durable#Individu> .
+    ?individu rdf:type ecobite:Individu .
     ?individu rdfs:label ?nom .
-    ?individu <http://example.org/ontologie_vie_durable#poids> ?poids .
-    ?individu <http://example.org/ontologie_vie_durable#taille> ?taille .
+    ?individu ecobite:poids ?poids .
+    ?individu ecobite:taille ?taille .
 }
 ORDER BY ?nom`;
 
@@ -460,14 +443,87 @@ ORDER BY ?nom`;
         setTimeout(() => {
             executeSparqlQuery();
         }, 100);
-    }
+    };
 
-    function getIMCCategoryName(imc) {
-        if (imc < 18.5) return 'Maigreur';
-        if (imc < 25) return 'Normal';
-        if (imc < 30) return 'Surpoids';
-        return 'Obésité';
-    }
+    // Fonction pour charger des exemples de requêtes
+    loadExampleQuery = function(type) {
+        let query = '';
+
+        switch(type) {
+            case 'individus_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?individu ?nom ?age ?poids ?taille ?sexe
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    OPTIONAL { ?individu ecobite:âge ?age . }
+    OPTIONAL { ?individu ecobite:poids ?poids . }
+    OPTIONAL { ?individu ecobite:taille ?taille . }
+    OPTIONAL { ?individu ecobite:sexe ?sexe . }
+}
+ORDER BY ?nom`;
+                break;
+
+            case 'aliments_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?aliment ?nom ?calories ?proteines ?glucides ?lipides
+WHERE {
+    ?aliment rdf:type ecobite:Aliment .
+    ?aliment rdfs:label ?nom .
+    OPTIONAL { ?aliment ecobite:caloriesAliment ?calories . }
+    OPTIONAL { ?aliment ecobite:protéines ?proteines . }
+    OPTIONAL { ?aliment ecobite:glucides ?glucides . }
+    OPTIONAL { ?aliment ecobite:lipides ?lipides . }
+}
+ORDER BY DESC(?calories)`;
+                break;
+
+            case 'activites_reelles':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exercice ?nom ?duree ?calories ?intensite
+WHERE {
+    ?exercice rdf:type ecobite:TypeExercice .
+    ?exercice rdfs:label ?nom .
+    OPTIONAL { ?exercice ecobite:duréeExercice ?duree . }
+    OPTIONAL { ?exercice ecobite:caloriesBrûlées ?calories . }
+    OPTIONAL { ?exercice ecobite:intensitéExercice ?intensite . }
+}
+ORDER BY DESC(?calories)`;
+                break;
+
+            case 'scores_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?individu ?nom ?scorePhysique ?scoreNutritionnel ?scoreBienEtre
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    OPTIONAL { ?individu ecobite:scorePhysique ?scorePhysique . }
+    OPTIONAL { ?individu ecobite:scoreNutritionnel ?scoreNutritionnel . }
+    OPTIONAL { ?individu ecobite:scoreBienEtre ?scoreBienEtre . }
+}
+ORDER BY ?nom`;
+                break;
+
+            default:
+                query = defaultQuery;
+        }
+
+        editor.setValue(query);
+        editor.focus();
+        document.getElementById('error-container').style.display = 'none';
+    };
 
     function showError(message) {
         const container = document.getElementById('error-container');

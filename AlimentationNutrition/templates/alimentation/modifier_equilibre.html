@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier Équilibre Nutritif - EcoBites{% endblock %}
+
+{% block header_title %}Modifier l'Équilibre Nutritif{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Modifier: {{ equilibre.alimentation.individu.nom }}</h5>
+        <small class="text-muted">Régime: {{ equilibre.alimentation.regime.nom }}</small>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.alimentation.label_tag }}
+                        {{ form.alimentation }}
+                        {% if form.alimentation.errors %}
+                            <div class="text-danger">{{ form.alimentation.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Alimentation à laquelle associer cet équilibre</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.apport_energetique.label_tag }}
+                        {{ form.apport_energetique }}
+                        {% if form.apport_energetique.errors %}
+                            <div class="text-danger">{{ form.apport_energetique.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Apport énergétique quotidien en kcal</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.apport_quotidien_recommandé.label_tag }}
+                {{ form.apport_quotidien_recommandé }}
+                {% if form.apport_quotidien_recommandé.errors %}
+                    <div class="text-danger">{{ form.apport_quotidien_recommandé.errors }}</div>
+                {% endif %}
+                <small class="form-text text-muted">Recommandations nutritionnelles détaillées pour la journée</small>
+            </div>
+
+            <div class="mb-3">
+                {{ form.apport_micro_nutriments.label_tag }}
+                {{ form.apport_micro_nutriments }}
+                {% if form.apport_micro_nutriments.errors %}
+                    <div class="text-danger">{{ form.apport_micro_nutriments.errors }}</div>
+                {% endif %}
+                <small class="form-text text-muted">Apports en micronutriments (vitamines, minéraux, etc.)</small>
+            </div>
+
+            <div class="alert alert-info">
+                <h6><i class="fas fa-lightbulb me-2"></i>Conseil</h6>
+                <p class="mb-0">
+                    Modifiez les paramètres de cet équilibre nutritif pour l'adapter aux besoins changeants
+                    de l'individu ou corriger des informations nutritionnelles.
+                </p>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'alimentationnutrition:liste_equilibres' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Enregistrer les Modifications
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

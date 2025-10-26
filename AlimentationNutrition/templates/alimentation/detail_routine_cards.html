@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Routine - EcoBites{% endblock %}
+
+{% block header_title %}Détail de la Routine{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">{{ routine.nom }}</h5>
+        <small>{{ routine.durabilite.nom }} - {{ routine.get_frequence_display }}</small>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <h6 class="text-primary">
+                        <i class="fas fa-calendar-alt me-2"></i>Informations de la Routine
+                    </h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card bg-info bg-opacity-10">
+                                <div class="card-body text-center">
+                                    <h4 class="text-info">{{ routine.get_frequence_display }}</h4>
+                                    <p class="mb-0">Fréquence</p>
+                                    <small class="text-muted">Répétition</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-success bg-opacity-10">
+                                <div class="card-body text-center">
+                                    <h4 class="text-success">{{ routine.duree }}</h4>
+                                    <p class="mb-0">Minutes</p>
+                                    <small class="text-muted">Durée</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if routine.description %}
+                <div class="mb-3">
+                    <h6 class="text-success">
+                        <i class="fas fa-align-left me-2"></i>Description
+                    </h6>
+                    <div class="bg-light p-3 rounded">
+                        {{ routine.description|linebreaks }}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if routine.jour_semaine %}
+                <div class="mb-3">
+                    <h6 class="text-warning">
+                        <i class="fas fa-calendar-day me-2"></i>Jour de la semaine
+                    </h6>
+                    <span class="badge bg-warning">{{ routine.get_jour_semaine_display }}</span>
+                </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <h6 class="text-info">
+                        <i class="fas fa-toggle-on me-2"></i>Statut
+                    </h6>
+                    {% if routine.actif %}
+                        <span class="badge bg-success">Routine Active</span>
+                    {% else %}
+                        <span class="badge bg-danger">Routine Inactive</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-warning bg-opacity-10 mb-3">
+                    <div class="card-header">
+                        <h6 class="card-title mb-0">
+                            <i class="fas fa-leaf me-2"></i>Durabilité Associée
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <h6>{{ routine.durabilite.nom }}</h6>
+                        <p class="text-muted small">{{ routine.durabilite.get_type_durabilite_display }}</p>
+                        <div class="d-flex align-items-center">
+                            <span class="me-2">Empreinte:</span>
+                            <span class="badge bg-{% if routine.durabilite.empreinte_carbone < 1 %}success{% elif routine.durabilite.empreinte_carbone < 5 %}warning{% else %}danger{% endif %}">
+                                {{ routine.durabilite.empreinte_carbone }} kg CO2
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-light">
+                    <div class="card-header">
+                        <h6 class="card-title mb-0">
+                            <i class="fas fa-bolt me-2"></i>Actions
+                        </h6>
+                    </div>
+                    <div class="card-body d-grid gap-2">
+                        <a href="{% url 'alimentationnutrition:liste_routines' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                        </a>
+                        <a href="{% url 'alimentationnutrition:ajouter_routine' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-plus me-2"></i>Nouvelle routine
+                        </a>
+                        <a href="{% url 'alimentationnutrition:liste_durabilite' %}" class="btn btn-outline-info">
+                            <i class="fas fa-leaf me-2"></i>Voir la durabilité
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="d-flex justify-content-between">
+            <div>
+                <a href="{% url 'alimentationnutrition:modifier_routine' routine.id %}" class="btn btn-primary me-2">
+                    <i class="fas fa-edit me-2"></i>Modifier
+                </a>
+            </div>
+            <div>
+                <a href="{% url 'alimentationnutrition:supprimer_routine' routine.id %}"
+                   class="btn btn-danger"
+                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer la routine {{ routine.nom }} ? Cette action est irréversible.')">
+                    <i class="fas fa-trash me-2"></i>Supprimer
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

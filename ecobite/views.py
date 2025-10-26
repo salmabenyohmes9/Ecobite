@@ -1,15 +1,63 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 from django.views.decorators.http import require_http_methods
 from django.http import HttpResponse
 from django.db.models import Avg, Count
-from userprofil.models import Individu
+from django.contrib import messages
+from django import forms
+from userprofil.models import Individu, RoutineQuotidienne
 from ActivityExercice.models import ActiviteExercice
-from AlimentationNutrition.models import Aliment
+from AlimentationNutrition.models import Aliment, RegimeAlimentaire, Alimentation, EquilibreNutritif
 from RecommandationScore.models import RecommandationHybride, ScoreBienEtre
-from durabiliteImparctEnvironnement.models import EmpreinteCarbone
+from durabiliteImparctEnvironnement.models import EmpreinteCarbone, DurabiliteLifestyle
 from django.db.models import Avg, Count, Sum, Max, Min
+
+class CustomUserCreationForm(UserCreationForm):
+    """Formulaire d'inscription personnalisé avec first_name, last_name et email"""
+    first_name = forms.CharField(
+        max_length=30,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Votre prénom'
+        })
+    )
+    last_name = forms.CharField(
+        max_length=30,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Votre nom'
+        })
+    )
+    email = forms.EmailField(
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'votre.email@exemple.com'
+        })
+    )
+
+    class Meta:
+        model = User
+        fields = ("first_name", "last_name", "username", "email", "password1", "password2")
+
+def register(request):
+    """Vue d'inscription des nouveaux utilisateurs"""
+    if request.method == 'POST':
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+
+            # Rediriger vers la page de login sans message pour éviter les problèmes de middleware
+            return redirect('login')
+    else:
+        form = CustomUserCreationForm()
+
+    return render(request, 'registration/register.html', {'form': form})
 
 @require_http_methods(["GET", "POST"])
 @login_required
@@ -128,34 +176,88 @@ def generate_rdf_xml():
 
 @login_required
 def dashboard(request):
-    try:
-        # Statistiques avec gestion des valeurs nulles
-        individus = Individu.objects.all()
-        imc_values = [individu.imc for individu in individus if individu.imc > 0]
+    """Vue dashboard adaptative selon le profil utilisateur"""
+    user = request.user
 
+    # Vérifier si l'utilisateur a un profil individu
+    try:
+        individu = Individu.objects.get(user=user)
+        has_profile = True
+    except Individu.DoesNotExist:
+        has_profile = False
+        individu = None
+
+    # Si l'utilisateur n'a pas de profil, afficher le dashboard admin
+    if not has_profile:
+        return dashboard_admin(request)
+
+    # Si l'utilisateur a un profil, afficher le dashboard personnel
+    return dashboard_user(request, individu)
+
+
+def dashboard_admin(request):
+    """Vue dashboard admin pour les utilisateurs sans profil"""
+    user = request.user
+
+    try:
+        # Statistiques de base
         stats = {
             'individus_count': Individu.objects.count(),
             'activites_count': ActiviteExercice.objects.count(),
             'aliments_count': Aliment.objects.count(),
             'recommandations_count': RecommandationHybride.objects.count(),
-            'avg_score_physique': ScoreBienEtre.objects.aggregate(avg=Avg('score_physique'))['avg'] or 0,
-            'avg_score_nutritionnel': ScoreBienEtre.objects.aggregate(avg=Avg('score_nutritionnel'))['avg'] or 0,
-            'avg_calories_brulées': ActiviteExercice.objects.aggregate(avg=Avg('calories_brulées'))['avg'] or 0,
-            'avg_empreinte_carbone': EmpreinteCarbone.objects.aggregate(avg=Avg('valeur'))['avg'] or 0,
-            'avg_imc': sum(imc_values) / len(imc_values) if imc_values else 0,
-            'avg_score_bien_etre_global': ScoreBienEtre.objects.aggregate(avg_total=(Avg('score_physique') + Avg('score_nutritionnel'))/2)['avg_total'] or 0,
         }
-        
+
+        # Calcul des moyennes pour les statistiques de bien-être
+        try:
+            # Scores physiques et nutritionnels moyens
+            scores_bien_etre = ScoreBienEtre.objects.all()
+            if scores_bien_etre.exists():
+                stats['avg_score_physique'] = scores_bien_etre.aggregate(Avg('score_physique'))['score_physique__avg'] or 0
+                stats['avg_score_nutritionnel'] = scores_bien_etre.aggregate(Avg('score_nutritionnel'))['score_nutritionnel__avg'] or 0
+                stats['avg_score_bien_etre_global'] = scores_bien_etre.aggregate(Avg('score_total'))['score_total__avg'] or 0
+            else:
+                stats['avg_score_physique'] = 0
+                stats['avg_score_nutritionnel'] = 0
+                stats['avg_score_bien_etre_global'] = 0
+        except Exception:
+            stats['avg_score_physique'] = 0
+            stats['avg_score_nutritionnel'] = 0
+            stats['avg_score_bien_etre_global'] = 0
+
+        try:
+            # IMC moyen
+            individus = Individu.objects.all()
+            if individus.exists():
+                imc_values = [individu.imc for individu in individus if individu.imc > 0]
+                stats['avg_imc'] = sum(imc_values) / len(imc_values) if imc_values else 0
+            else:
+                stats['avg_imc'] = 0
+        except Exception:
+            stats['avg_imc'] = 0
+
+        try:
+            # Empreinte carbone moyenne
+            empreintes = EmpreinteCarbone.objects.all()
+            if empreintes.exists():
+                stats['avg_empreinte_carbone'] = empreintes.aggregate(Avg('valeur'))['valeur__avg'] or 0
+            else:
+                stats['avg_empreinte_carbone'] = 0
+        except Exception:
+            stats['avg_empreinte_carbone'] = 0
+
         # Activités récentes
         recent_activities = ActiviteExercice.objects.select_related('individu', 'type_exercice').order_by('-date')[:5]
-        
+
         context = {
             'stats': stats,
             'recent_activities': recent_activities,
+            'user': user,
+            'dashboard_type': 'admin'
         }
-        
+
     except Exception as e:
-        # En cas d'erreur (tables non créées, etc.)
+        # Version d'urgence en cas d'erreur
         context = {
             'stats': {
                 'individus_count': 0,
@@ -164,13 +266,190 @@ def dashboard(request):
                 'recommandations_count': 0,
                 'avg_score_physique': 0,
                 'avg_score_nutritionnel': 0,
-                'avg_calories_brulées': 0,
-                'avg_empreinte_carbone': 0,
                 'avg_imc': 0,
                 'avg_score_bien_etre_global': 0,
+                'avg_empreinte_carbone': 0,
             },
             'recent_activities': [],
+            'user': user,
+            'dashboard_type': 'admin',
             'error': str(e)
         }
-    
+
     return render(request, 'dashboard/index.html', context)
+
+
+def dashboard_user(request, individu):
+    """Vue dashboard personnel pour les utilisateurs avec profil"""
+    user = request.user
+
+    try:
+        # Données personnelles de l'utilisateur
+        user_data = {
+            'individu': individu,
+            'photo_url': None,  # Peut être ajouté plus tard si upload de photos
+            'age': individu.age,
+            'sexe': individu.get_sexe_display(),
+            'poids': individu.poids,
+            'taille': individu.taille,
+            'imc': individu.imc,
+            'categorie_imc': individu.categorie_imc,
+            'objectif_sante': individu.objectif_sante,
+            'niveau_physique': individu.niveau_physique.get_niveau_display() if individu.niveau_physique else 'Non défini',
+        }
+
+        # Score de bien-être global
+        try:
+            score_bien_etre = ScoreBienEtre.objects.get(individu=individu)
+            user_data['score_physique'] = score_bien_etre.score_physique
+            user_data['score_nutritionnel'] = score_bien_etre.score_nutritionnel
+            user_data['score_bien_etre_global'] = score_bien_etre.score_total
+        except ScoreBienEtre.DoesNotExist:
+            user_data['score_physique'] = 0
+            user_data['score_nutritionnel'] = 0
+            user_data['score_bien_etre_global'] = 0
+
+        # GESTION 2: EXERCICES & ACTIVITÉS
+        activities_data = {}
+        # Dernières activités (5 dernières)
+        recent_activities = ActiviteExercice.objects.filter(individu=individu).select_related('type_exercice').order_by('-date')[:5]
+        activities_data['recent_activities'] = recent_activities
+
+        # Type d'exercice préféré
+        preferred_exercise = ActiviteExercice.objects.filter(individu=individu).values('type_exercice__type_exercice').annotate(count=Count('id')).order_by('-count').first()
+        activities_data['preferred_exercise_type'] = preferred_exercise['type_exercice__type_exercice'] if preferred_exercise else 'Non défini'
+
+        # Calories brûlées cette semaine
+        from datetime import datetime, timedelta
+        week_ago = datetime.now() - timedelta(days=7)
+        weekly_calories = ActiviteExercice.objects.filter(individu=individu, date__gte=week_ago).aggregate(Sum('calories_brulées'))['calories_brulées__sum'] or 0
+        activities_data['weekly_calories'] = weekly_calories
+
+        # Durée totale d'entraînement cette semaine (en minutes)
+        weekly_duration = ActiviteExercice.objects.filter(individu=individu, date__gte=week_ago).aggregate(Sum('duree_exercice'))['duree_exercice__sum'] or 0
+        activities_data['weekly_duration'] = weekly_duration
+
+        # Prochain entraînement programmé (simplifié - pourrait être amélioré)
+        activities_data['next_workout'] = 'Planifiez votre prochain entraînement'
+
+        # Historique des performances (dernières 10 activités)
+        performance_history = ActiviteExercice.objects.filter(individu=individu).order_by('-date')[:10]
+        activities_data['performance_history'] = performance_history
+
+        # GESTION 3: ALIMENTATION & ALIMENTS
+        nutrition_data = {}
+        try:
+            # Récupérer l'alimentation active
+            alimentation = individu.alimentation_set.first()
+            if alimentation:
+                nutrition_data['regime_type'] = alimentation.regime.get_type_regime_display()
+                nutrition_data['apport_calorique'] = alimentation.equilibrenutritif_set.first().apport_energetique if alimentation.equilibrenutritif_set.exists() else 0
+
+                # Aliments consommés récemment (via régime)
+                recent_foods = alimentation.regime.aliments_recommandes.all()[:5]
+                nutrition_data['recent_foods'] = recent_foods
+
+                # Équilibre nutritionnel
+                if alimentation.regime.aliments_recommandes.exists():
+                    total_proteines = sum(food.proteines for food in alimentation.regime.aliments_recommandes.all())
+                    total_glucides = sum(food.glucides for food in alimentation.regime.aliments_recommandes.all())
+                    total_lipides = sum(food.lipides for food in alimentation.regime.aliments_recommandes.all())
+                    total_aliments = alimentation.regime.aliments_recommandes.count()
+
+                    if total_aliments > 0:
+                        nutrition_data['avg_proteines'] = total_proteines / total_aliments
+                        nutrition_data['avg_glucides'] = total_glucides / total_aliments
+                        nutrition_data['avg_lipides'] = total_lipides / total_aliments
+
+                # Recommandations d'aliments (aliments avec meilleur score nutritionnel)
+                recommendations = Aliment.objects.order_by('-score_nutritionnel')[:5]
+                nutrition_data['food_recommendations'] = recommendations
+
+                # Alertes nutritionnelles (carences potentielles)
+                carences = alimentation.get_carences_nutritionnelles()
+                nutrition_data['nutrition_alerts'] = carences
+            else:
+                nutrition_data['regime_type'] = 'Non défini'
+                nutrition_data['apport_calorique'] = 0
+                nutrition_data['recent_foods'] = []
+                nutrition_data['avg_proteines'] = 0
+                nutrition_data['avg_glucides'] = 0
+                nutrition_data['avg_lipides'] = 0
+                nutrition_data['food_recommendations'] = []
+                nutrition_data['nutrition_alerts'] = []
+        except Exception:
+            nutrition_data['regime_type'] = 'Non défini'
+            nutrition_data['apport_calorique'] = 0
+            nutrition_data['recent_foods'] = []
+            nutrition_data['avg_proteines'] = 0
+            nutrition_data['avg_glucides'] = 0
+            nutrition_data['avg_lipides'] = 0
+            nutrition_data['food_recommendations'] = []
+            nutrition_data['nutrition_alerts'] = []
+
+        # GESTION 4: DURABILITÉ & ROUTINES
+        sustainability_data = {}
+        try:
+            # Empreinte carbone personnelle (moyenne des empreintes des aliments du régime)
+            if 'recent_foods' in nutrition_data and nutrition_data['recent_foods']:
+                empreintes = []
+                for food in nutrition_data['recent_foods']:
+                    try:
+                        empreinte = EmpreinteCarbone.objects.get(aliment=food)
+                        empreintes.append(empreinte.valeur)
+                    except EmpreinteCarbone.DoesNotExist:
+                        continue
+                sustainability_data['personal_carbon_footprint'] = sum(empreintes) / len(empreintes) if empreintes else 0
+            else:
+                sustainability_data['personal_carbon_footprint'] = 0
+
+            # Routines quotidiennes actives
+            routines_actives = individu.routine_quotidienne
+            sustainability_data['active_routines'] = routines_actives
+
+            # Impact environnemental des habitudes (simplifié)
+            sustainability_data['environmental_impact'] = 'Moyen' if sustainability_data['personal_carbon_footprint'] > 5 else 'Faible'
+
+            # Objectifs de durabilité
+            sustainability_data['sustainability_goals'] = 'Réduire l\'empreinte carbone de 20%'
+
+            # Progrès vers un mode de vie écologique
+            sustainability_data['eco_progress'] = min(100, 100 - (sustainability_data['personal_carbon_footprint'] * 10))
+
+            # Suggestions d'amélioration
+            sustainability_data['improvement_suggestions'] = [
+                'Privilégier les aliments de saison',
+                'Réduire la consommation de viande',
+                'Utiliser des transports écologiques'
+            ]
+
+        except Exception:
+            sustainability_data['personal_carbon_footprint'] = 0
+            sustainability_data['active_routines'] = None
+            sustainability_data['environmental_impact'] = 'Non calculé'
+            sustainability_data['sustainability_goals'] = 'Définir des objectifs'
+            sustainability_data['eco_progress'] = 0
+            sustainability_data['improvement_suggestions'] = []
+
+        context = {
+            'user_data': user_data,
+            'activities_data': activities_data,
+            'nutrition_data': nutrition_data,
+            'sustainability_data': sustainability_data,
+            'user': user,
+            'dashboard_type': 'user'
+        }
+
+    except Exception as e:
+        # Version d'urgence en cas d'erreur
+        context = {
+            'user_data': {'individu': individu, 'error': 'Erreur lors du chargement des données'},
+            'activities_data': {'recent_activities': [], 'error': str(e)},
+            'nutrition_data': {'error': str(e)},
+            'sustainability_data': {'error': str(e)},
+            'user': user,
+            'dashboard_type': 'user',
+            'error': str(e)
+        }
+
+    return render(request, 'dashboard/user_dashboard.html', context)

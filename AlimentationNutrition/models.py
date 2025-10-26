@@ -17,6 +17,7 @@ class NutrimentEssentiel(models.Model):
     def __str__(self):
         return f"{self.nom} ({self.get_type_nutriment_display()})"
 
+
 class Aliment(models.Model):
     CATEGORIE_CHOICES = [
         ('cereale', 'Céréale'),
@@ -84,6 +85,7 @@ class Aliment(models.Model):
 
         return max(0, min(100, score * 5))  # Conversion en score sur 100
 
+
 class RegimeAlimentaire(models.Model):
     TYPE_REGIME = [
         ('hyperproteine', 'Régime Hyperprotéiné'),
@@ -99,6 +101,7 @@ class RegimeAlimentaire(models.Model):
     
     def __str__(self):
         return self.nom
+
 
 class Alimentation(models.Model):
     individu = models.ForeignKey(Individu, on_delete=models.CASCADE)
@@ -135,6 +138,7 @@ class Alimentation(models.Model):
 
         return carences
 
+
 class EquilibreNutritif(models.Model):
     alimentation = models.OneToOneField(Alimentation, on_delete=models.CASCADE)
     apport_quotidien_recommandé = models.TextField(help_text="Recommandations nutritionnelles quotidiennes")
@@ -143,3 +147,109 @@ class EquilibreNutritif(models.Model):
     
     def __str__(self):
         return f"Équilibre nutritif - {self.alimentation.individu.nom}"
+
+
+# ===== NOUVEAUX MODELES POUR LA DURABILITE =====
+
+class DurabilitéLifestyle(models.Model):
+    """Modèle pour gérer les aspects de durabilité lifestyle"""
+    TYPE_DURABILITE = [
+        ('aliments_saison', 'Aliments de Saison'),
+        ('faible_empreinte', 'Faible Empreinte Carbone'),
+        ('local', 'Produits Locaux'),
+        ('bio', 'Produits Bio'),
+        ('transport_ecolo', 'Transport Écologique'),
+        ('energie_renouvelable', 'Énergie Renouvelable'),
+    ]
+    
+    SAISON_CHOICES = [
+        ('printemps', 'Printemps'),
+        ('ete', 'Été'),
+        ('automne', 'Automne'),
+        ('hiver', 'Hiver'),
+        ('toute_annee', 'Toute l\'année'),
+    ]
+    
+    nom = models.CharField(max_length=100, verbose_name="Nom")
+    type_durabilite = models.CharField(
+        max_length=25, 
+        choices=TYPE_DURABILITE,
+        verbose_name="Type de durabilité"
+    )
+    empreinte_carbone = models.FloatField(
+        help_text="En kg CO2 équivalent",
+        verbose_name="Empreinte carbone"
+    )
+    saisonnalite = models.CharField(
+        max_length=20, 
+        choices=SAISON_CHOICES,
+        verbose_name="Saisonnalité"
+    )
+    description = models.TextField(blank=True, verbose_name="Description")
+    date_creation = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return f"{self.nom} ({self.get_type_durabilite_display()})"
+    
+    class Meta:
+        verbose_name = "Durabilité Lifestyle"
+        verbose_name_plural = "Durabilités Lifestyle"
+        ordering = ['nom']
+
+
+class RoutineQuotidienne(models.Model):
+    """Modèle pour gérer les routines quotidiennes de durabilité"""
+    FREQUENCE_CHOICES = [
+        ('quotidienne', 'Quotidienne'),
+        ('hebdomadaire', 'Hebdomadaire'),
+        ('occasionnelle', 'Occasionnelle'),
+        ('mensuelle', 'Mensuelle'),
+    ]
+    
+    JOUR_SEMAINE = [
+        ('lundi', 'Lundi'),
+        ('mardi', 'Mardi'),
+        ('mercredi', 'Mercredi'),
+        ('jeudi', 'Jeudi'),
+        ('vendredi', 'Vendredi'),
+        ('samedi', 'Samedi'),
+        ('dimanche', 'Dimanche'),
+        ('tous_jours', 'Tous les jours'),
+    ]
+    
+    nom = models.CharField(max_length=100, verbose_name="Nom de la routine")
+    frequence = models.CharField(
+        max_length=20, 
+        choices=FREQUENCE_CHOICES,
+        verbose_name="Fréquence"
+    )
+    jour_semaine = models.CharField(
+        max_length=20, 
+        choices=JOUR_SEMAINE, 
+        blank=True,
+        verbose_name="Jour de la semaine"
+    )
+    duree = models.IntegerField(
+        help_text="Durée en minutes",
+        verbose_name="Durée"
+    )
+    description = models.TextField(verbose_name="Description")
+    
+    # RELATION AVEC DurabilitéLifestyle
+    durabilite = models.ForeignKey(
+        DurabilitéLifestyle, 
+        on_delete=models.CASCADE,           # Si on supprime la durabilité, ses routines sont supprimées
+        related_name='routines',           # Permet: durabilite.routines.all()
+        verbose_name="Durabilité associée"
+    )
+    
+    actif = models.BooleanField(default=True, verbose_name="Activé")
+    date_creation = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return f"{self.nom} ({self.get_frequence_display()})"
+    
+    class Meta:
+        verbose_name = "Routine Quotidienne"
+        verbose_name_plural = "Routines Quotidiennes"
+        ordering = ['frequence', 'nom']

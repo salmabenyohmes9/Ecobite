@@ -1,278 +1,414 @@
 from django.shortcuts import render
 from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required
-from .models import RDFClass, RDFProperty, RDFIndividual, RDFTriple, OntologieMapping
-from userprofil.models import Individu
-from ActivityExercice.models import ActiviteExercice
-from AlimentationNutrition.models import Aliment, RegimeAlimentaire
-from RecommandationScore.models import RecommandationHybride, ScoreBienEtre
-from rdflib import Graph, URIRef, Literal, Namespace, RDF, RDFS, OWL
-from rdflib.namespace import XSD
-from rdflib.plugins.sparql import prepareUpdate
+from django.views.decorators.csrf import csrf_exempt
+from .models import Individu, Aliment, TypeExercice, RecommandationHybride, rdf_graph, ECOBITE
+from rdflib import Graph, URIRef, Literal, Namespace
+from rdflib.namespace import RDF, RDFS, OWL, XSD
 import json
+import os
 
 @login_required
 def index(request):
     """Vue principale de l'ontologie"""
+    # Count RDF classes and individuals from the graph using the same logic as API
+    classes_count = len(list(rdf_graph.subjects(RDF.type, OWL.Class)))
+    properties_count = len(list(rdf_graph.subjects(RDF.type, OWL.ObjectProperty))) + len(list(rdf_graph.subjects(RDF.type, OWL.DatatypeProperty)))
+
+    # Count only meaningful individuals (same logic as API)
+    main_classes = [
+        'http://example.org/ontologie_vie_durable#Individu',
+        'http://example.org/ontologie_vie_durable#Aliment',
+        'http://example.org/ontologie_vie_durable#TypeExercice'
+    ]
+
+    # Also include wellness-related classes
+    wellness_classes = [
+        'http://example.org/ontologie_vie_durable#ScoreBienÊtre',
+        'http://example.org/ontologie_vie_durable#ScorePhysique',
+        'http://example.org/ontologie_vie_durable#ScoreNutritionnel',
+        'http://example.org/ontologie_vie_durable#RecommandationHybride',
+        'http://example.org/ontologie_vie_durable#PlanExercice',
+        'http://example.org/ontologie_vie_durable#PlanNutritionnel'
+    ]
+
+    # Also include subclasses of main classes
+    all_main_classes = set(main_classes + wellness_classes)
+
+    # Find all subclasses of our main classes
+    for main_class in main_classes + wellness_classes:
+        main_class_uri = URIRef(main_class)
+        # Find direct subclasses
+        for subclass in rdf_graph.subjects(RDFS.subClassOf, main_class_uri):
+            all_main_classes.add(str(subclass))
+        # Find indirect subclasses (subclasses of subclasses)
+        for subclass in rdf_graph.subjects(RDFS.subClassOf, None):
+            for super_class in rdf_graph.objects(subclass, RDFS.subClassOf):
+                if str(super_class) in all_main_classes:
+                    all_main_classes.add(str(subclass))
+
+    individuals_count = 0
+    processed_individuals = set()  # To track and avoid duplicates
+    for individual_uri in rdf_graph.subjects(None, None):
+        types = list(rdf_graph.objects(individual_uri, RDF.type))
+        is_main_individual = False
+
+        for individual_type in types:
+            if str(individual_type) in all_main_classes:
+                is_main_individual = True
+                break
+
+        if is_main_individual:
+            individual_key = str(individual_uri)
+            if individual_key not in processed_individuals:
+                individuals_count += 1
+                processed_individuals.add(individual_key)
+
     context = {
-        'classes_count': RDFClass.objects.count(),
-        'properties_count': RDFProperty.objects.count(),
-        'individuals_count': RDFIndividual.objects.count(),
-        'triples_count': RDFTriple.objects.count(),
+        'classes_count': classes_count,
+        'properties_count': properties_count,
+        'individuals_count': individuals_count,
+        'triples_count': len(rdf_graph),
+        'ontology_uri': 'http://example.org/ontologie_vie_durable',
     }
     return render(request, 'ontologie/index.html', context)
 
 @login_required
 def rdf_export(request):
     """Export des données en RDF/XML"""
-    rdf_content = generate_rdf_xml()
-    return HttpResponse(rdf_content, content_type='application/rdf+xml')
+    return HttpResponse(rdf_graph.serialize(format='xml'), content_type='application/rdf+xml')
 
 @login_required
 def rdf_turtle_export(request):
     """Export des données en Turtle"""
-    turtle_content = generate_turtle()
-    return HttpResponse(turtle_content, content_type='text/turtle')
+    return HttpResponse(rdf_graph.serialize(format='turtle'), content_type='text/turtle')
 
 @login_required
 def rdf_jsonld_export(request):
     """Export des données en JSON-LD"""
-    jsonld_content = generate_jsonld()
-    return JsonResponse(jsonld_content)
+    return JsonResponse(json.loads(rdf_graph.serialize(format='json-ld')), safe=False)
 
-@login_required
-@login_required
-@login_required
-def mapping_view(request):
-    """Vue pour gérer le mapping ontologique"""
-    mappings = OntologieMapping.objects.all()
-    return render(request, 'ontologie/mapping.html', {'mappings': mappings})
-
-@login_required
-@login_required
-@login_required
-def semantic_validation(request):
-    """Validation sémantique des données"""
-    errors = validate_semantic_constraints()
-    return render(request, 'ontologie/validation.html', {'errors': errors})
-
-@login_required
-@login_required
+@csrf_exempt
 def api_classes(request):
     """API pour les classes RDF"""
-    classes = RDFClass.objects.all()
-    data = [{
-        'uri': cls.uri,
-        'label': cls.label,
-        'comment': cls.comment,
-        'parent_class': cls.parent_class.label if cls.parent_class else None,
-    } for cls in classes]
-    return JsonResponse(data, safe=False)
+    classes = []
+    for subject in rdf_graph.subjects(RDF.type, OWL.Class):
+        label = str(list(rdf_graph.objects(subject, RDFS.label))[0]) if list(rdf_graph.objects(subject, RDFS.label)) else str(subject).split('#')[-1]
+        comment = str(list(rdf_graph.objects(subject, RDFS.comment))[0]) if list(rdf_graph.objects(subject, RDFS.comment)) else ""
 
-@login_required
-@login_required
+        # Check for subclasses
+        subclasses = []
+        for obj in rdf_graph.objects(subject, RDFS.subClassOf):
+            if obj != subject:  # Avoid self-references
+                sub_label = str(list(rdf_graph.objects(obj, RDFS.label))[0]) if list(rdf_graph.objects(obj, RDFS.label)) else str(obj).split('#')[-1]
+                subclasses.append(sub_label)
+
+        classes.append({
+            'uri': str(subject),
+            'label': label,
+            'comment': comment,
+            'subclasses': subclasses,
+        })
+    return JsonResponse(classes, safe=False)
+
+@csrf_exempt
 def api_properties(request):
     """API pour les propriétés RDF"""
-    properties = RDFProperty.objects.all()
-    data = [{
-        'uri': prop.uri,
-        'label': prop.label,
-        'comment': prop.comment,
-        'property_type': prop.property_type,
-        'domain': [d.label for d in prop.domain.all()],
-        'range': [r.label for r in prop.range.all()],
-    } for prop in properties]
-    return JsonResponse(data, safe=False)
+    properties = []
 
-@login_required
-@login_required
+    # Object Properties
+    for subject in rdf_graph.subjects(RDF.type, OWL.ObjectProperty):
+        label = str(list(rdf_graph.objects(subject, RDFS.label))[0]) if list(rdf_graph.objects(subject, RDFS.label)) else str(subject).split('#')[-1]
+        comment = str(list(rdf_graph.objects(subject, RDFS.comment))[0]) if list(rdf_graph.objects(subject, RDFS.comment)) else ""
+
+        domains = []
+        for domain in rdf_graph.objects(subject, RDFS.domain):
+            domain_label = str(list(rdf_graph.objects(domain, RDFS.label))[0]) if list(rdf_graph.objects(domain, RDFS.label)) else str(domain).split('#')[-1]
+            domains.append(domain_label)
+
+        ranges = []
+        for range_cls in rdf_graph.objects(subject, RDFS.range):
+            range_label = str(list(rdf_graph.objects(range_cls, RDFS.label))[0]) if list(rdf_graph.objects(range_cls, RDFS.label)) else str(range_cls).split('#')[-1]
+            ranges.append(range_label)
+
+        properties.append({
+            'uri': str(subject),
+            'label': label,
+            'comment': comment,
+            'type': 'ObjectProperty',
+            'domain': domains,
+            'range': ranges,
+        })
+
+    # Datatype Properties
+    for subject in rdf_graph.subjects(RDF.type, OWL.DatatypeProperty):
+        label = str(list(rdf_graph.objects(subject, RDFS.label))[0]) if list(rdf_graph.objects(subject, RDFS.label)) else str(subject).split('#')[-1]
+        comment = str(list(rdf_graph.objects(subject, RDFS.comment))[0]) if list(rdf_graph.objects(subject, RDFS.comment)) else ""
+
+        domains = []
+        for domain in rdf_graph.objects(subject, RDFS.domain):
+            domain_label = str(list(rdf_graph.objects(domain, RDFS.label))[0]) if list(rdf_graph.objects(domain, RDFS.label)) else str(domain).split('#')[-1]
+            domains.append(domain_label)
+
+        ranges = []
+        for range_cls in rdf_graph.objects(subject, RDFS.range):
+            range_label = str(list(rdf_graph.objects(range_cls, RDFS.label))[0]) if list(rdf_graph.objects(range_cls, RDFS.label)) else str(range_cls).split('#')[-1]
+            ranges.append(range_label)
+
+        properties.append({
+            'uri': str(subject),
+            'label': label,
+            'comment': comment,
+            'type': 'DatatypeProperty',
+            'domain': domains,
+            'range': ranges,
+        })
+
+    return JsonResponse(properties, safe=False)
+
+@csrf_exempt
 def api_individuals(request):
-    """API pour les individus RDF"""
-    individuals = RDFIndividual.objects.all()
-    data = [{
-        'uri': ind.uri,
-        'label': ind.label,
-        'comment': ind.comment,
-        'rdf_class': ind.rdf_class.label,
-        'related_object_type': ind.related_object_type,
-        'related_object_id': ind.related_object_id,
-    } for ind in individuals]
-    return JsonResponse(data, safe=False)
+    """API pour les individus RDF - inclut les instances spécialisées avec leurs propriétés"""
+    individuals = []
 
-def generate_rdf_xml():
-    """Génère le contenu RDF/XML"""
-    # En-tête RDF
-    rdf = ['<?xml version="1.0" encoding="UTF-8"?>']
-    rdf.append('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"')
-    rdf.append('         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"')
-    rdf.append('         xmlns:owl="http://www.w3.org/2002/07/owl#"')
-    rdf.append('         xmlns:ecobite="http://example.org/ontologie_vie_durable#">')
+    # Define the main ontology classes we want to show individuals for (only core entities)
+    main_classes = [
+        'http://example.org/ontologie_vie_durable#Individu',
+        'http://example.org/ontologie_vie_durable#Aliment',
+        'http://example.org/ontologie_vie_durable#TypeExercice'
+    ]
 
-    # Ajouter l'ontologie
-    rdf.append('  <owl:Ontology rdf:about="http://example.org/ontologie_vie_durable">')
-    rdf.append('    <rdfs:comment>Ontologie modélisant les liens entre l\'alimentation, les habitudes de vie, l\'activité physique et la durabilité environnementale</rdfs:comment>')
-    rdf.append('    <rdfs:label>Ontologie Vie Durable</rdfs:label>')
-    rdf.append('  </owl:Ontology>')
+    # Also include subclasses of main classes
+    all_main_classes = set(main_classes)
 
-    # Ajouter les classes
-    for rdf_class in RDFClass.objects.all():
-        rdf.append(f'  <owl:Class rdf:about="{rdf_class.uri}">')
-        rdf.append(f'    <rdfs:label>{rdf_class.label}</rdfs:label>')
-        if rdf_class.comment:
-            rdf.append(f'    <rdfs:comment>{rdf_class.comment}</rdfs:comment>')
-        if rdf_class.parent_class:
-            rdf.append(f'    <rdfs:subClassOf rdf:resource="{rdf_class.parent_class.uri}"/>')
-        rdf.append('  </owl:Class>')
+    # Find all subclasses of our main classes
+    for main_class in main_classes:
+        main_class_uri = URIRef(main_class)
+        # Find direct subclasses
+        for subclass in rdf_graph.subjects(RDFS.subClassOf, main_class_uri):
+            all_main_classes.add(str(subclass))
+        # Find indirect subclasses (subclasses of subclasses)
+        for subclass in rdf_graph.subjects(RDFS.subClassOf, None):
+            for super_class in rdf_graph.objects(subclass, RDFS.subClassOf):
+                if str(super_class) in all_main_classes:
+                    all_main_classes.add(str(subclass))
 
-    # Ajouter les propriétés
-    for prop in RDFProperty.objects.all():
-        if prop.property_type == 'ObjectProperty':
-            rdf.append(f'  <owl:ObjectProperty rdf:about="{prop.uri}">')
+    # Also include ScoreBienÊtre and other wellness-related classes
+    wellness_classes = [
+        'http://example.org/ontologie_vie_durable#ScoreBienÊtre',
+        'http://example.org/ontologie_vie_durable#ScorePhysique',
+        'http://example.org/ontologie_vie_durable#ScoreNutritionnel',
+        'http://example.org/ontologie_vie_durable#RecommandationHybride',
+        'http://example.org/ontologie_vie_durable#PlanExercice',
+        'http://example.org/ontologie_vie_durable#PlanNutritionnel'
+    ]
+    all_main_classes.update(set(wellness_classes))
+
+    # Get individuals that belong to our main classes or their subclasses
+    processed_individuals = set()  # To track and avoid duplicates
+
+    for individual_uri in rdf_graph.subjects(None, None):
+        # Get all types for this individual
+        types = list(rdf_graph.objects(individual_uri, RDF.type))
+
+        # Check if this individual belongs to one of our main classes or subclasses
+        is_main_individual = False
+        main_type = None
+        most_specific_type = None
+
+        for individual_type in types:
+            if str(individual_type) in all_main_classes:
+                is_main_individual = True
+                # Choose the most specific type (subclass over main class)
+                if most_specific_type is None or str(individual_type) != str(types[0]):
+                    most_specific_type = individual_type
+
+        if not is_main_individual:
+            continue
+
+        # Skip if already processed (avoids duplicates)
+        individual_key = str(individual_uri)
+        if individual_key in processed_individuals:
+            continue
+        processed_individuals.add(individual_key)
+
+        main_type = most_specific_type or types[0]
+
+        # Get individual properties
+        label = str(list(rdf_graph.objects(individual_uri, RDFS.label))[0]) if list(rdf_graph.objects(individual_uri, RDFS.label)) else str(individual_uri).split('#')[-1]
+        comment = str(list(rdf_graph.objects(individual_uri, RDFS.comment))[0]) if list(rdf_graph.objects(individual_uri, RDFS.comment)) else ""
+
+        # Get additional properties based on type using exact URIs
+        properties = {}
+
+        # For Individu (Person) - extract properties from base individual or related instances
+        if 'Individu' in str(main_type) or str(main_type).endswith('#Individu'):
+            # Check for properties on this individual or related instances
+            base_name = label.split('Score')[0].split('Plan')[0].split('Yoga')[0].split('Course')[0].strip()
+
+            # Look for related instances that might have properties
+            related_properties = {}
+
+            # Search for any instance that starts with the base name
+            for related_uri in rdf_graph.subjects(None, None):
+                related_label = str(list(rdf_graph.objects(related_uri, RDFS.label))[0]) if list(rdf_graph.objects(related_uri, RDFS.label)) else ''
+                if base_name in related_label and base_name != related_label:
+                    # Get properties from this related instance
+                    for s, p, o in rdf_graph:
+                        if s == related_uri and 'example.org' in str(p):
+                            prop_name = str(p).split('#')[-1]
+                            related_properties[prop_name] = str(o)
+
+            properties = related_properties
+
+        # For Aliment (Food) - extract properties correctly using exact URIs
+        elif 'Aliment' in str(main_type) or str(main_type).endswith('#Aliment'):
+            # Get all properties for this individual using exact URIs
+            calories_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#caloriesAliment')))
+            proteines_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#protéines')))
+            glucides_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#glucides')))
+            lipides_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#lipides')))
+
+            properties = {
+                'calories': str(calories_values[0]) if calories_values else '',
+                'proteines': str(proteines_values[0]) if proteines_values else '',
+                'glucides': str(glucides_values[0]) if glucides_values else '',
+                'lipides': str(lipides_values[0]) if lipides_values else ''
+            }
+
+        # For TypeExercice (Exercise) - extract properties correctly using exact URIs
+        elif 'TypeExercice' in str(main_type) or str(main_type).endswith('#TypeExercice'):
+            # Get all properties for this individual using exact URIs
+            duree_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#duréeExercice')))
+            calories_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#caloriesBrûlées')))
+            intensite_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#intensitéExercice')))
+
+            properties = {
+                'duree': str(duree_values[0]) if duree_values else '',
+                'calories': str(calories_values[0]) if calories_values else '',
+                'intensite': str(intensite_values[0]) if intensite_values else ''
+            }
+
+        # For wellness scores and plans - extract properties directly
         else:
-            rdf.append(f'  <owl:DatatypeProperty rdf:about="{prop.uri}">')
+            # Get all properties for this individual using exact URIs
+            for s, p, o in rdf_graph:
+                if s == individual_uri and 'example.org' in str(p):
+                    prop_name = str(p).split('#')[-1]
+                    properties[prop_name] = str(o)
 
-        rdf.append(f'    <rdfs:label>{prop.label}</rdfs:label>')
-        if prop.comment:
-            rdf.append(f'    <rdfs:comment>{prop.comment}</rdfs:comment>')
+        individuals.append({
+            'uri': str(individual_uri),
+            'label': label,
+            'comment': comment,
+            'type': str(main_type).split('#')[-1],
+            'rdf_class': str(main_type),
+            'properties': properties
+        })
 
-        for domain in prop.domain.all():
-            rdf.append(f'    <rdfs:domain rdf:resource="{domain.uri}"/>')
-        for range_cls in prop.range.all():
-            rdf.append(f'    <rdfs:range rdf:resource="{range_cls.uri}"/>')
+    return JsonResponse(individuals, safe=False)
 
-        rdf.append('  </owl:ObjectProperty>' if prop.property_type == 'ObjectProperty' else '  </owl:DatatypeProperty>')
 
-    # Ajouter les individus et leurs triples
-    for individual in RDFIndividual.objects.all():
-        rdf.append(f'  <{individual.rdf_class.label.split()[-1]} rdf:about="{individual.uri}">')
-        rdf.append(f'    <rdfs:label>{individual.label}</rdfs:label>')
-        if individual.comment:
-            rdf.append(f'    <rdfs:comment>{individual.comment}</rdfs:comment>')
+@login_required
+def api_classes_view(request):
+    """Vue moderne pour afficher les classes RDF"""
+    classes = []
+    for subject in rdf_graph.subjects(RDF.type, OWL.Class):
+        label = str(list(rdf_graph.objects(subject, RDFS.label))[0]) if list(rdf_graph.objects(subject, RDFS.label)) else str(subject).split('#')[-1]
+        comment = str(list(rdf_graph.objects(subject, RDFS.comment))[0]) if list(rdf_graph.objects(subject, RDFS.comment)) else ""
 
-        # Ajouter les triples
-        for triple in individual.triples_as_subject.all():
-            if triple.predicate.property_type == 'ObjectProperty':
-                rdf.append(f'    <{triple.predicate.label.replace(" ", "_")} rdf:resource="{triple.object}"/>')
-            else:
-                rdf.append(f'    <{triple.predicate.label.replace(" ", "_")} rdf:datatype="http://www.w3.org/2001/XMLSchema#{get_xsd_type(triple.object)}">{triple.object}</{triple.predicate.label.replace(" ", "_")}>')
+        # Check for subclasses
+        subclasses = []
+        for obj in rdf_graph.objects(subject, RDFS.subClassOf):
+            if obj != subject:  # Avoid self-references
+                sub_label = str(list(rdf_graph.objects(obj, RDFS.label))[0]) if list(rdf_graph.objects(obj, RDFS.label)) else str(obj).split('#')[-1]
+                subclasses.append(sub_label)
 
-        rdf.append(f'  </{individual.rdf_class.label.split()[-1]}>')
+        classes.append({
+            'uri': str(subject),
+            'label': label,
+            'comment': comment,
+            'type': 'Class',
+            'subclasses': subclasses,
+        })
 
-    rdf.append('</rdf:RDF>')
-    return '\n'.join(rdf)
+    # Get properties
+    properties = []
 
-def generate_turtle():
-    """Génère le contenu Turtle"""
-    turtle = []
+    # Object Properties
+    for subject in rdf_graph.subjects(RDF.type, OWL.ObjectProperty):
+        label = str(list(rdf_graph.objects(subject, RDFS.label))[0]) if list(rdf_graph.objects(subject, RDFS.label)) else str(subject).split('#')[-1]
+        comment = str(list(rdf_graph.objects(subject, RDFS.comment))[0]) if list(rdf_graph.objects(subject, RDFS.comment)) else ""
 
-    # En-tête
-    turtle.append('@prefix : <http://example.org/ontologie_vie_durable#> .')
-    turtle.append('@prefix owl: <http://www.w3.org/2002/07/owl#> .')
-    turtle.append('@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .')
-    turtle.append('@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .')
-    turtle.append('@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .')
-    turtle.append('')
+        domains = []
+        for domain in rdf_graph.objects(subject, RDFS.domain):
+            domain_label = str(list(rdf_graph.objects(domain, RDFS.label))[0]) if list(rdf_graph.objects(domain, RDFS.label)) else str(domain).split('#')[-1]
+            domains.append(domain_label)
 
-    # Ontologie
-    turtle.append(':ontologie_vie_durable a owl:Ontology ;')
-    turtle.append('    rdfs:comment "Ontologie modélisant les liens entre l\'alimentation, les habitudes de vie, l\'activité physique et la durabilité environnementale" ;')
-    turtle.append('    rdfs:label "Ontologie Vie Durable" .')
-    turtle.append('')
+        ranges = []
+        for range_cls in rdf_graph.objects(subject, RDFS.range):
+            range_label = str(list(rdf_graph.objects(range_cls, RDFS.label))[0]) if list(rdf_graph.objects(range_cls, RDFS.label)) else str(range_cls).split('#')[-1]
+            ranges.append(range_label)
 
-    # Classes
-    for rdf_class in RDFClass.objects.all():
-        turtle.append(f':{rdf_class.label.replace(" ", "_")} a owl:Class ;')
-        turtle.append(f'    rdfs:label "{rdf_class.label}" ;')
-        if rdf_class.comment:
-            turtle.append(f'    rdfs:comment "{rdf_class.comment}" ;')
-        if rdf_class.parent_class:
-            turtle.append(f'    rdfs:subClassOf :{rdf_class.parent_class.label.replace(" ", "_")} ;')
-        turtle.append('    .')
-        turtle.append('')
+        properties.append({
+            'uri': str(subject),
+            'label': label,
+            'comment': comment,
+            'type': 'ObjectProperty',
+            'domain': domains,
+            'range': ranges,
+        })
 
-    # Propriétés
-    for prop in RDFProperty.objects.all():
-        if prop.property_type == 'ObjectProperty':
-            turtle.append(f':{prop.label.replace(" ", "_")} a owl:ObjectProperty ;')
-        else:
-            turtle.append(f':{prop.label.replace(" ", "_")} a owl:DatatypeProperty ;')
+    # Datatype Properties
+    for subject in rdf_graph.subjects(RDF.type, OWL.DatatypeProperty):
+        label = str(list(rdf_graph.objects(subject, RDFS.label))[0]) if list(rdf_graph.objects(subject, RDFS.label)) else str(subject).split('#')[-1]
+        comment = str(list(rdf_graph.objects(subject, RDFS.comment))[0]) if list(rdf_graph.objects(subject, RDFS.comment)) else ""
 
-        turtle.append(f'    rdfs:label "{prop.label}" ;')
-        if prop.comment:
-            turtle.append(f'    rdfs:comment "{prop.comment}" ;')
+        domains = []
+        for domain in rdf_graph.objects(subject, RDFS.domain):
+            domain_label = str(list(rdf_graph.objects(domain, RDFS.label))[0]) if list(rdf_graph.objects(domain, RDFS.label)) else str(domain).split('#')[-1]
+            domains.append(domain_label)
 
-        for domain in prop.domain.all():
-            turtle.append(f'    rdfs:domain :{domain.label.replace(" ", "_")} ;')
-        for range_cls in prop.range.all():
-            turtle.append(f'    rdfs:range :{range_cls.label.replace(" ", "_")} ;')
+        ranges = []
+        for range_cls in rdf_graph.objects(subject, RDFS.range):
+            range_label = str(list(rdf_graph.objects(range_cls, RDFS.label))[0]) if list(rdf_graph.objects(range_cls, RDFS.label)) else str(range_cls).split('#')[-1]
+            ranges.append(range_label)
 
-        turtle.append('    .')
-        turtle.append('')
+        properties.append({
+            'uri': str(subject),
+            'label': label,
+            'comment': comment,
+            'type': 'DatatypeProperty',
+            'domain': domains,
+            'range': ranges,
+        })
 
-    return '\n'.join(turtle)
+    # Combine classes and properties
+    all_items = classes + properties
 
-def generate_jsonld():
-    """Génère le contenu JSON-LD"""
+    # Calculate statistics
+    owl_classes = len(classes)
+    object_properties = len([p for p in properties if p['type'] == 'ObjectProperty'])
+    datatype_properties = len([p for p in properties if p['type'] == 'DatatypeProperty'])
+
     context = {
-        "@context": {
-            "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-            "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-            "owl": "http://www.w3.org/2002/07/owl#",
-            "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "label": "rdfs:label",
-            "comment": "rdfs:comment"
-        },
-        "@type": "owl:Ontology",
-        "@id": "http://example.org/ontologie_vie_durable",
-        "label": "Ontologie Vie Durable",
-        "comment": "Ontologie modélisant les liens entre l'alimentation, les habitudes de vie, l'activité physique et la durabilité environnementale"
+        'classes': all_items,
+        'owl_classes': owl_classes,
+        'object_properties': object_properties,
+        'datatype_properties': datatype_properties,
+        'properties': properties,
     }
 
-    return context
+    return render(request, 'ontologie/api_classes.html', context)
 
-def validate_semantic_constraints():
-    """Valide les contraintes sémantiques"""
-    errors = []
-
-    # Vérifier que chaque individu a au moins une recommandation
-    individus_sans_recommandation = Individu.objects.filter(recommandationhybride__isnull=True)
-    if individus_sans_recommandation.exists():
-        errors.append({
-            'type': 'missing_recommendation',
-            'message': f'{individus_sans_recommandation.count()} individus sans recommandation',
-            'individuals': [ind.nom for ind in individus_sans_recommandation]
-        })
-
-    # Vérifier que chaque aliment a une empreinte carbone
-    from durabiliteImparctEnvironnement.models import EmpreinteCarbone
-    aliments_sans_empreinte = Aliment.objects.filter(empreintecarbone__isnull=True)
-    if aliments_sans_empreinte.exists():
-        errors.append({
-            'type': 'missing_carbon_footprint',
-            'message': f'{aliments_sans_empreinte.count()} aliments sans empreinte carbone',
-            'aliments': [alim.nom for alim in aliments_sans_empreinte]
-        })
-
-    return errors
-
-def get_xsd_type(value):
-    """Détermine le type XSD d'une valeur"""
-    try:
-        int(value)
-        return 'integer'
-    except ValueError:
-        try:
-            float(value)
-            return 'float'
-        except ValueError:
-            return 'string'
 
 @login_required
 def sparql_interface(request):
     """Interface web pour les requêtes SPARQL"""
     return render(request, 'ontologie/sparql.html')
 
-@login_required
+
+@csrf_exempt
 def sparql_query(request):
     """Endpoint pour exécuter des requêtes SPARQL"""
     if request.method == 'POST':
@@ -280,42 +416,65 @@ def sparql_query(request):
         query_format = request.POST.get('format', 'json')
 
         try:
-            # Créer le graphe RDF à partir des données Django
-            graph = create_rdf_graph()
-
-            # Exécuter la requête SPARQL
-            results = graph.query(query)
+            # Execute the query on our RDF graph
+            results = list(rdf_graph.query(query))
 
             if query_format == 'json':
-                # Convertir les résultats en JSON
+                # Convert results to JSON format
                 results_data = []
+                variables = []
+
+                # Get variables from the first result
+                if results:
+                    first_result = results[0]
+                    if hasattr(first_result, 'vars'):
+                        variables = [str(v) for v in first_result.vars]
+                    else:
+                        # If no vars attribute, infer from the result structure
+                        variables = ['result'] if isinstance(first_result, tuple) and len(first_result) == 1 else [f'var{i}' for i in range(len(first_result) if isinstance(first_result, tuple) else 1)]
+
+                # Convert each result
                 for row in results:
                     result_dict = {}
-                    for i, var in enumerate(results.vars):
-                        value = row[i]
-                        if isinstance(value, URIRef):
-                            result_dict[str(var)] = str(value)
-                        else:
-                            result_dict[str(var)] = str(value)
+                    if isinstance(row, tuple):
+                        for i, value in enumerate(row):
+                            var_name = variables[i] if i < len(variables) else f'var{i}'
+                            if isinstance(value, URIRef):
+                                result_dict[var_name] = {
+                                    'type': 'uri',
+                                    'value': str(value)
+                                }
+                            else:
+                                result_dict[var_name] = {
+                                    'type': 'literal',
+                                    'value': str(value)
+                                }
+                    else:
+                        result_dict['result'] = {
+                            'type': 'literal',
+                            'value': str(row)
+                        }
                     results_data.append(result_dict)
-                return JsonResponse({'results': results_data, 'variables': [str(v) for v in results.vars]})
+
+                return JsonResponse({
+                    'results': results_data,
+                    'variables': variables,
+                    'count': len(results)
+                })
             else:
-                # Format XML par défaut - sérialiser le graphe complet
-                xml_output = graph.serialize(format='xml')
+                # Return XML format
+                xml_output = rdf_graph.serialize(format='xml')
                 return HttpResponse(xml_output, content_type='application/rdf+xml')
 
         except Exception as e:
-            # Log détaillé de l'erreur
-            import traceback
-            print(f"Erreur SPARQL: {str(e)}")
-            print(f"Traceback: {traceback.format_exc()}")
-            return JsonResponse({'error': str(e), 'traceback': traceback.format_exc()}, status=400)
+            return JsonResponse({'error': str(e)}, status=400)
 
-    return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
+    return JsonResponse({'error': 'Method not allowed'}, status=405)
 
-@login_required
+
+@csrf_exempt
 def sparql_endpoint(request):
-    """Endpoint SPARQL compatible avec les standards"""
+    """Endpoint SPARQL compatible avec les standards W3C"""
     if request.method == 'GET':
         query = request.GET.get('query', '')
         format_param = request.GET.get('format', 'json')
@@ -323,268 +482,133 @@ def sparql_endpoint(request):
         query = request.POST.get('query', '')
         format_param = request.POST.get('format', 'json')
     else:
-        return JsonResponse({'error': 'Méthode non autorisée'}, status=405)
+        return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+    # Validate query is not empty
+    if not query or query.strip() == '':
+        return JsonResponse({
+            'error': 'Query parameter is required',
+            'usage': 'Send a GET or POST request with query parameter containing a valid SPARQL query',
+            'example': 'SELECT * WHERE { ?s ?p ?o } LIMIT 10'
+        }, status=400)
 
     try:
-        graph = create_rdf_graph()
-        results = graph.query(query)
+        results = list(rdf_graph.query(query))
 
         if format_param == 'json':
-            # Format JSON standard SPARQL
-            results_data = {
-                'head': {'vars': [str(v) for v in results.vars]},
+            # Standard SPARQL JSON format
+            response_data = {
+                'head': {'vars': []},
                 'results': {'bindings': []}
             }
+
+            # Get variables from first result
+            if results and hasattr(results[0], 'vars'):
+                response_data['head']['vars'] = [str(v) for v in results[0].vars]
+            else:
+                # Infer variables
+                if results and isinstance(results[0], tuple):
+                    response_data['head']['vars'] = [f'var{i}' for i in range(len(results[0]))]
+                else:
+                    response_data['head']['vars'] = ['result']
+
+            # Convert results
             for row in results:
                 binding = {}
-                for i, var in enumerate(results.vars):
-                    value = row[i]
-                    binding[str(var)] = {
-                        'type': 'uri' if isinstance(value, URIRef) else 'literal',
-                        'value': str(value)
+                if isinstance(row, tuple):
+                    for i, value in enumerate(row):
+                        var_name = response_data['head']['vars'][i] if i < len(response_data['head']['vars']) else f'var{i}'
+                        if isinstance(value, URIRef):
+                            binding[var_name] = {
+                                'type': 'uri',
+                                'value': str(value)
+                            }
+                        else:
+                            binding[var_name] = {
+                                'type': 'literal',
+                                'value': str(value)
+                            }
+                else:
+                    binding['result'] = {
+                        'type': 'literal',
+                        'value': str(row)
                     }
-                results_data['results']['bindings'].append(binding)
-            return JsonResponse(results_data)
+                response_data['results']['bindings'].append(binding)
+
+            return JsonResponse(response_data)
         else:
-            return JsonResponse({'error': 'Format non supporté'}, status=400)
+            return JsonResponse({'error': 'Format not supported'}, status=400)
 
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=400)
 
-@login_required
-def sparql_results(request):
-    """Vue pour afficher les résultats SPARQL de manière élégante"""
-    query = request.GET.get('query', '')
-    variables = request.GET.getlist('variables')
-    results_data = request.GET.getlist('results')
 
-    # Parser les résultats depuis les paramètres GET
-    results = []
-    if results_data:
-        import ast
-        try:
-            results = ast.literal_eval(results_data[0])
-        except:
-            results = []
-
-    context = {
-        'query': query,
-        'variables': variables,
-        'results': results,
-        'execution_time': request.GET.get('execution_time', '< 1s'),
-    }
-
-    return render(request, 'ontologie/sparql_results.html', context)
-
-@login_required
-@login_required
-@login_required
-def mapping_view(request):
-    """Vue pour gérer le mapping ontologique"""
-    mappings = OntologieMapping.objects.all()
-    return render(request, 'ontologie/mapping.html', {'mappings': mappings})
-
-@login_required
-@login_required
-@login_required
-def semantic_validation(request):
-    """Validation sémantique des données"""
-    errors = validate_semantic_constraints()
-    return render(request, 'ontologie/validation.html', {'errors': errors})
-
-@login_required
-@login_required
-def api_classes(request):
-    """API pour les classes RDF"""
-    classes = RDFClass.objects.all()
-    data = [{
-        'uri': cls.uri,
-        'label': cls.label,
-        'comment': cls.comment,
-        'parent_class': cls.parent_class.label if cls.parent_class else None,
-    } for cls in classes]
-    return JsonResponse(data, safe=False)
-
-@login_required
-@login_required
-def api_properties(request):
-    """API pour les propriétés RDF"""
-    properties = RDFProperty.objects.all()
-    data = [{
-        'uri': prop.uri,
-        'label': prop.label,
-        'comment': prop.comment,
-        'property_type': prop.property_type,
-        'domain': [d.label for d in prop.domain.all()],
-        'range': [r.label for r in prop.range.all()],
-    } for prop in properties]
-    return JsonResponse(data, safe=False)
-
-@login_required
-@login_required
-def api_individuals(request):
-    """API pour les individus RDF"""
-    individuals = RDFIndividual.objects.all()
-    data = [{
-        'uri': ind.uri,
-        'label': ind.label,
-        'comment': ind.comment,
-        'rdf_class': ind.rdf_class.label,
-        'related_object_type': ind.related_object_type,
-        'related_object_id': ind.related_object_id,
-    } for ind in individuals]
-    return JsonResponse(data, safe=False)
-
-def create_rdf_graph():
-    """Crée un graphe RDF à partir des données Django"""
-    graph = Graph()
-
-    # Définir les namespaces
-    ECOBITE = Namespace("http://example.org/ontologie_vie_durable#")
-    graph.bind('ecobite', ECOBITE)
-    graph.bind('rdf', RDF)
-    graph.bind('rdfs', RDFS)
-    graph.bind('owl', OWL)
-    graph.bind('xsd', XSD)
-
-    # Ajouter l'ontologie
-    ontologie_uri = URIRef("http://example.org/ontologie_vie_durable")
-    graph.add((ontologie_uri, RDF.type, OWL.Ontology))
-    graph.add((ontologie_uri, RDFS.comment, Literal("Ontologie modélisant les liens entre l'alimentation, les habitudes de vie, l'activité physique et la durabilité environnementale")))
-    graph.add((ontologie_uri, RDFS.label, Literal("Ontologie Vie Durable")))
-
-    # Ajouter les classes
-    for rdf_class in RDFClass.objects.all():
-        class_uri = URIRef(rdf_class.uri)
-        graph.add((class_uri, RDF.type, OWL.Class))
-        graph.add((class_uri, RDFS.label, Literal(rdf_class.label)))
-        if rdf_class.comment:
-            graph.add((class_uri, RDFS.comment, Literal(rdf_class.comment)))
-        if rdf_class.parent_class:
-            parent_uri = URIRef(rdf_class.parent_class.uri)
-            graph.add((class_uri, RDFS.subClassOf, parent_uri))
-
-    # Ajouter les propriétés
-    for prop in RDFProperty.objects.all():
-        prop_uri = URIRef(prop.uri)
-        if prop.property_type == 'ObjectProperty':
-            graph.add((prop_uri, RDF.type, OWL.ObjectProperty))
-        else:
-            graph.add((prop_uri, RDF.type, OWL.DatatypeProperty))
-
-        graph.add((prop_uri, RDFS.label, Literal(prop.label)))
-        if prop.comment:
-            graph.add((prop_uri, RDFS.comment, Literal(prop.comment)))
-
-        # Ajouter domaines et rangs
-        for domain in prop.domain.all():
-            domain_uri = URIRef(domain.uri)
-            graph.add((prop_uri, RDFS.domain, domain_uri))
-        for range_cls in prop.range.all():
-            range_uri = URIRef(range_cls.uri)
-            graph.add((prop_uri, RDFS.range, range_uri))
-
-    # Ajouter les individus et leurs triples
-    for individual in RDFIndividual.objects.all():
-        individual_uri = URIRef(individual.uri)
-        class_uri = URIRef(individual.rdf_class.uri)
-        graph.add((individual_uri, RDF.type, class_uri))
-        graph.add((individual_uri, RDFS.label, Literal(individual.label)))
-        if individual.comment:
-            graph.add((individual_uri, RDFS.comment, Literal(individual.comment)))
-
-        # Ajouter les triples
-        for triple in individual.triples_as_subject.all():
-            predicate_uri = URIRef(triple.predicate.uri)
-            if triple.predicate.property_type == 'ObjectProperty':
-                object_uri = URIRef(triple.object)
-                graph.add((individual_uri, predicate_uri, object_uri))
-            else:
-                # Datatype property
-                if get_xsd_type(triple.object) == 'integer':
-                    graph.add((individual_uri, predicate_uri, Literal(int(triple.object), datatype=XSD.integer)))
-                elif get_xsd_type(triple.object) == 'float':
-                    graph.add((individual_uri, predicate_uri, Literal(float(triple.object), datatype=XSD.float)))
-                else:
-                    graph.add((individual_uri, predicate_uri, Literal(triple.object, datatype=XSD.string)))
-
-    # Ajouter les données des modèles Django réels
-    # Individus Django
-    for individu in Individu.objects.all():
-        individu_uri = URIRef(f"http://example.org/individu#{individu.id}")
-        graph.add((individu_uri, RDF.type, URIRef("http://example.org/ontologie_vie_durable#Individu")))
-        graph.add((individu_uri, RDFS.label, Literal(individu.nom)))
-        graph.add((individu_uri, URIRef("http://example.org/ontologie_vie_durable#âge"), Literal(individu.age, datatype=XSD.integer)))
-        graph.add((individu_uri, URIRef("http://example.org/ontologie_vie_durable#poids"), Literal(individu.poids, datatype=XSD.float)))
-        graph.add((individu_uri, URIRef("http://example.org/ontologie_vie_durable#taille"), Literal(individu.taille, datatype=XSD.float)))
-        graph.add((individu_uri, URIRef("http://example.org/ontologie_vie_durable#sexe"), Literal(individu.sexe, datatype=XSD.string)))
-        if individu.objectif_sante:
-            graph.add((individu_uri, URIRef("http://example.org/ontologie_vie_durable#objectifSanté"), Literal(individu.objectif_sante, datatype=XSD.string)))
-
-    # Aliments Django
-    for aliment in Aliment.objects.all():
-        aliment_uri = URIRef(f"http://example.org/aliment#{aliment.id}")
-        graph.add((aliment_uri, RDF.type, URIRef("http://example.org/ontologie_vie_durable#Aliment")))
-        graph.add((aliment_uri, RDFS.label, Literal(aliment.nom)))
-        graph.add((aliment_uri, URIRef("http://example.org/ontologie_vie_durable#caloriesAliment"), Literal(aliment.calories_aliment, datatype=XSD.float)))
-        graph.add((aliment_uri, URIRef("http://example.org/ontologie_vie_durable#protéines"), Literal(aliment.proteines, datatype=XSD.float)))
-        graph.add((aliment_uri, URIRef("http://example.org/ontologie_vie_durable#glucides"), Literal(aliment.glucides, datatype=XSD.float)))
-        graph.add((aliment_uri, URIRef("http://example.org/ontologie_vie_durable#lipides"), Literal(aliment.lipides, datatype=XSD.float)))
-
-    # Activités Django
-    for activite in ActiviteExercice.objects.select_related('individu', 'type_exercice').all():
-        activite_uri = URIRef(f"http://example.org/activite#{activite.id}")
-        graph.add((activite_uri, RDF.type, URIRef("http://example.org/ontologie_vie_durable#TypeExercice")))
-        graph.add((activite_uri, RDFS.label, Literal(f"Activité de {activite.individu.nom}")))
-        graph.add((activite_uri, URIRef("http://example.org/ontologie_vie_durable#duréeExercice"), Literal(activite.duree_exercice, datatype=XSD.integer)))
-        graph.add((activite_uri, URIRef("http://example.org/ontologie_vie_durable#caloriesBrûlées"), Literal(activite.calories_brulées, datatype=XSD.float)))
-        graph.add((activite_uri, URIRef("http://example.org/ontologie_vie_durable#intensitéExercice"), Literal(activite.intensite_exercice, datatype=XSD.string)))
-
-        # Lien vers l'individu
-        individu_uri = URIRef(f"http://example.org/individu#{activite.individu.id}")
-        graph.add((activite_uri, URIRef("http://example.org/ontologie_vie_durable#effectue"), individu_uri))
-
-    # Scores de bien-être Django
-    for score in ScoreBienEtre.objects.select_related('individu').all():
-        score_uri = URIRef(f"http://example.org/score#{score.id}")
-        graph.add((score_uri, RDF.type, URIRef("http://example.org/ontologie_vie_durable#ScoreBienÊtre")))
-        graph.add((score_uri, RDFS.label, Literal(f"Score de {score.individu.nom}")))
-        graph.add((score_uri, URIRef("http://example.org/ontologie_vie_durable#scorePhysique"), Literal(score.score_physique, datatype=XSD.float)))
-        graph.add((score_uri, URIRef("http://example.org/ontologie_vie_durable#scoreNutritionnel"), Literal(score.score_nutritionnel, datatype=XSD.float)))
-
-        # Lien vers l'individu
-        individu_uri = URIRef(f"http://example.org/individu#{score.individu.id}")
-        graph.add((score_uri, URIRef("http://example.org/ontologie_vie_durable#individu"), individu_uri))
-
-    return graph
-
-@login_required
+@csrf_exempt
 def predefined_queries(request):
     """Retourne les requêtes SPARQL prédéfinies"""
     queries = {
-        'individus_reels': {
-            'title': 'Individus Django réels',
-            'description': 'Tous les individus des modèles Django avec calcul IMC',
+        'ontology_overview': {
+            'title': 'Vue d\'ensemble de l\'ontologie',
+            'description': 'Classes, propriétés et individus de l\'ontologie',
+            'query': '''
+                PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+                PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+                PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+                SELECT ?type (COUNT(?item) AS ?count)
+                WHERE {
+                    {
+                        ?item rdf:type owl:Class .
+                        BIND ("Classes" AS ?type)
+                    }
+                    UNION
+                    {
+                        ?item rdf:type owl:ObjectProperty .
+                        BIND ("ObjectProperties" AS ?type)
+                    }
+                    UNION
+                    {
+                        ?item rdf:type owl:DatatypeProperty .
+                        BIND ("DatatypeProperties" AS ?type)
+                    }
+                    UNION
+                    {
+                        ?item rdf:type ?class .
+                        ?class rdf:type owl:Class .
+                        FILTER (?item != ?class)
+                        BIND ("Individuals" AS ?type)
+                    }
+                }
+                GROUP BY ?type
+                ORDER BY ?type
+            '''
+        },
+        'individuals_overview': {
+            'title': 'Individus avec caractéristiques',
+            'description': 'Tous les individus avec leurs propriétés principales',
             'query': '''
                 PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
                 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
                 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-                SELECT ?individu ?nom ?age ?poids ?taille ?sexe
+                SELECT ?individu ?nom ?type ?age ?poids ?taille ?sexe ?objectif
                 WHERE {
-                    ?individu rdf:type <http://example.org/ontologie_vie_durable#Individu> .
+                    ?individu rdf:type ?type .
+                    ?type rdfs:subClassOf* ecobite:Individu .
                     ?individu rdfs:label ?nom .
-                    ?individu <http://example.org/ontologie_vie_durable#âge> ?age .
-                    ?individu <http://example.org/ontologie_vie_durable#poids> ?poids .
-                    ?individu <http://example.org/ontologie_vie_durable#taille> ?taille .
-                    ?individu <http://example.org/ontologie_vie_durable#sexe> ?sexe .
+                    OPTIONAL { ?individu ecobite:âge ?age . }
+                    OPTIONAL { ?individu ecobite:poids ?poids . }
+                    OPTIONAL { ?individu ecobite:taille ?taille . }
+                    OPTIONAL { ?individu ecobite:sexe ?sexe . }
+                    OPTIONAL { ?individu ecobite:objectifSanté ?objectif . }
                 }
                 ORDER BY ?nom
             '''
         },
-        'aliments_reels': {
-            'title': 'Aliments Django réels',
-            'description': 'Tous les aliments avec leurs valeurs nutritionnelles',
+        'food_nutrition': {
+            'title': 'Analyse nutritionnelle des aliments',
+            'description': 'Composition nutritionnelle de tous les aliments',
             'query': '''
                 PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
                 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -592,196 +616,351 @@ def predefined_queries(request):
 
                 SELECT ?aliment ?nom ?calories ?proteines ?glucides ?lipides
                 WHERE {
-                    ?aliment rdf:type <http://example.org/ontologie_vie_durable#Aliment> .
+                    ?aliment rdf:type ?type .
+                    ?type rdfs:subClassOf* ecobite:Aliment .
                     ?aliment rdfs:label ?nom .
-                    ?aliment <http://example.org/ontologie_vie_durable#caloriesAliment> ?calories .
-                    ?aliment <http://example.org/ontologie_vie_durable#protéines> ?proteines .
-                    ?aliment <http://example.org/ontologie_vie_durable#glucides> ?glucides .
-                    ?aliment <http://example.org/ontologie_vie_durable#lipides> ?lipides .
-                }
-                ORDER BY ?nom
-            '''
-        },
-        'activites_reelles': {
-            'title': 'Activités physiques réelles',
-            'description': 'Toutes les activités avec leurs métriques',
-            'query': '''
-                PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
-                PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-                SELECT ?activite ?nom ?duree ?calories ?intensite ?individuNom
-                WHERE {
-                    ?activite rdf:type <http://example.org/ontologie_vie_durable#TypeExercice> .
-                    ?activite rdfs:label ?nom .
-                    ?activite <http://example.org/ontologie_vie_durable#duréeExercice> ?duree .
-                    ?activite <http://example.org/ontologie_vie_durable#caloriesBrûlées> ?calories .
-                    ?activite <http://example.org/ontologie_vie_durable#intensitéExercice> ?intensite .
-                    ?activite <http://example.org/ontologie_vie_durable#effectue> ?individu .
-                    ?individu rdfs:label ?individuNom .
+                    OPTIONAL { ?aliment ecobite:caloriesAliment ?calories . }
+                    OPTIONAL { ?aliment ecobite:protéines ?proteines . }
+                    OPTIONAL { ?aliment ecobite:glucides ?glucides . }
+                    OPTIONAL { ?aliment ecobite:lipides ?lipides . }
                 }
                 ORDER BY DESC(?calories)
-                LIMIT 10
             '''
         },
-        'scores_reels': {
-            'title': 'Scores de bien-être réels',
-            'description': 'Tous les scores de bien-être avec leurs valeurs',
+        'exercise_analysis': {
+            'title': 'Analyse des activités physiques',
+            'description': 'Exercices avec calories brûlées et intensité',
             'query': '''
                 PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
                 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
                 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-                SELECT ?score ?individuNom ?scorePhysique ?scoreNutritionnel
+                SELECT ?exercice ?nom ?duree ?calories ?intensite ?individuNom
                 WHERE {
-                    ?score rdf:type <http://example.org/ontologie_vie_durable#ScoreBienÊtre> .
-                    ?score rdfs:label ?nom .
-                    ?score <http://example.org/ontologie_vie_durable#scorePhysique> ?scorePhysique .
-                    ?score <http://example.org/ontologie_vie_durable#scoreNutritionnel> ?scoreNutritionnel .
-                    ?score <http://example.org/ontologie_vie_durable#individu> ?individu .
-                    ?individu rdfs:label ?individuNom .
+                    ?exercice rdf:type ?type .
+                    ?type rdfs:subClassOf* ecobite:TypeExercice .
+                    ?exercice rdfs:label ?nom .
+                    OPTIONAL { ?exercice ecobite:duréeExercice ?duree . }
+                    OPTIONAL { ?exercice ecobite:caloriesBrûlées ?calories . }
+                    OPTIONAL { ?exercice ecobite:intensitéExercice ?intensite . }
+                    OPTIONAL {
+                        ?exercice ecobite:effectue ?individu .
+                        ?individu rdfs:label ?individuNom .
+                    }
                 }
-                ORDER BY DESC(?scorePhysique)
+                ORDER BY DESC(?calories)
             '''
         },
-        'scores_avec_agregations': {
-            'title': 'Analyse des scores avec agrégations',
-            'description': 'Scores moyens par individu (requête complexe avec GROUP BY)',
+        'sustainability_impact': {
+            'title': 'Impact sur la durabilité',
+            'description': 'Empreinte carbone et saisonnalité',
             'query': '''
                 PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
                 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
                 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-                SELECT ?individu ?nom (AVG(?scoreP) AS ?scorePhysiqueMoyen) (AVG(?scoreN) AS ?scoreNutritionnelMoyen)
+                SELECT ?item ?nom ?empreinte ?saisonnalite
                 WHERE {
-                    ?individu rdf:type <http://example.org/ontologie_vie_durable#Individu> .
-                    ?individu rdfs:label ?nom .
-                    ?score rdf:type <http://example.org/ontologie_vie_durable#ScoreBienÊtre> .
-                    ?score <http://example.org/ontologie_vie_durable#individu> ?individu .
-                    ?score <http://example.org/ontologie_vie_durable#scorePhysique> ?scoreP .
-                    ?score <http://example.org/ontologie_vie_durable#scoreNutritionnel> ?scoreN .
-                }
-                GROUP BY ?individu ?nom
-                ORDER BY DESC(?scorePhysiqueMoyen)
-            '''
-        },
-        'individus_imc_calcul': {
-            'title': 'Individus avec IMC calculé',
-            'description': 'Calcul de l\'IMC pour tous les individus (version simplifiée)',
-            'query': '''
-                PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
-                PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-                SELECT ?individu ?nom ?age ?poids ?taille
-                WHERE {
-                    ?individu rdf:type <http://example.org/ontologie_vie_durable#Individu> .
-                    ?individu rdfs:label ?nom .
-                    ?individu <http://example.org/ontologie_vie_durable#âge> ?age .
-                    ?individu <http://example.org/ontologie_vie_durable#poids> ?poids .
-                    ?individu <http://example.org/ontologie_vie_durable#taille> ?taille .
-                }
-                ORDER BY DESC(?poids)
-            '''
-        },
-        'individus_imc_avec_calcul': {
-            'title': 'Analyse des IMC avec catégories',
-            'description': 'Données pour calculer l\'IMC côté client (utilisez les données pour calculer)',
-            'query': '''
-                PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
-                PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-                SELECT ?individu ?nom ?age ?poids ?taille ?sexe
-                WHERE {
-                    ?individu rdf:type <http://example.org/ontologie_vie_durable#Individu> .
-                    ?individu rdfs:label ?nom .
-                    ?individu <http://example.org/ontologie_vie_durable#âge> ?age .
-                    ?individu <http://example.org/ontologie_vie_durable#poids> ?poids .
-                    ?individu <http://example.org/ontologie_vie_durable#taille> ?taille .
-                    ?individu <http://example.org/ontologie_vie_durable#sexe> ?sexe .
+                    {
+                        ?item rdf:type ?type .
+                        ?type rdfs:subClassOf* ecobite:DurabilitéLifestyle .
+                        ?item rdfs:label ?nom .
+                        OPTIONAL { ?item ecobite:empreinteCarbone ?empreinte . }
+                        OPTIONAL { ?item ecobite:saisonnalité ?saisonnalite . }
+                    }
                 }
                 ORDER BY ?nom
             '''
         },
-        'aliments_par_categorie': {
-            'title': 'Aliments par catégorie nutritionnelle',
-            'description': 'Analyse des apports nutritionnels par type d\'aliment',
+        'recommendations_analysis': {
+            'title': 'Analyse des recommandations',
+            'description': 'Recommandations personnalisées et leurs composants',
             'query': '''
                 PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
                 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
                 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-                SELECT ?categorie (COUNT(?aliment) AS ?nombre) (AVG(?calories) AS ?caloriesMoyennes) (AVG(?proteines) AS ?proteinesMoyennes)
+                SELECT ?recommandation ?nom ?type ?individuNom
                 WHERE {
-                    ?aliment rdf:type <http://example.org/ontologie_vie_durable#Aliment> .
-                    ?aliment rdfs:label ?nom .
-                    ?aliment <http://example.org/ontologie_vie_durable#caloriesAliment> ?calories .
-                    ?aliment <http://example.org/ontologie_vie_durable#protéines> ?proteines .
-
-                    # Déduire la catégorie du nom (simplification)
-                    BIND (IF(CONTAINS(LCASE(?nom), "pomme"), "Fruit",
-                           IF(CONTAINS(LCASE(?nom), "banane"), "Fruit",
-                           IF(CONTAINS(LCASE(?nom), "brocoli"), "Légume",
-                           IF(CONTAINS(LCASE(?nom), "carotte"), "Légume",
-                           IF(CONTAINS(LCASE(?nom), "riz"), "Céréale",
-                           IF(CONTAINS(LCASE(?nom), "pain"), "Céréale",
-                           IF(CONTAINS(LCASE(?nom), "poulet"), "Viande",
-                           IF(CONTAINS(LCASE(?nom), "boeuf"), "Viande",
-                           IF(CONTAINS(LCASE(?nom), "yaourt"), "Laitier",
-                           IF(CONTAINS(LCASE(?nom), "fromage"), "Laitier", "Autre"))))))))) AS ?categorie)
+                    ?recommandation rdf:type ?type .
+                    ?type rdfs:subClassOf* ecobite:RecommandationHybride .
+                    ?recommandation rdfs:label ?nom .
+                    OPTIONAL {
+                        ?recommandation ecobite:reçoit ?individu .
+                        ?individu rdfs:label ?individuNom .
+                    }
                 }
-                GROUP BY ?categorie
-                ORDER BY DESC(?nombre)
+                ORDER BY ?nom
             '''
         }
     }
 
     return JsonResponse(queries)
 
+
 @login_required
-def sparql_insert_view(request):
-    """Vue pour insérer des données via SPARQL INSERT (similaire au code Java)"""
+def add_individual(request):
+    """Ajouter un nouvel individu via formulaire"""
     if request.method == 'POST':
-        data_type = request.POST.get('data_type', '')
+        # Create new individual using RDF models
+        individu = Individu()
+        individu.prenom = request.POST.get('prenom', '')
+        individu.nom = request.POST.get('nom', '')
+        individu.age = int(request.POST.get('age', 0))
+        individu.poids = float(request.POST.get('poids', 0))
+        individu.taille = float(request.POST.get('taille', 0))
+        individu.sexe = request.POST.get('sexe', '')
+        individu.objectif_sante = request.POST.get('objectif_sante', '')
 
-        if data_type == 'aliment':
-            result = add_new_aliment_rdf({
-                'id': request.POST.get('id', 0),
-                'nom': request.POST.get('nom', ''),
-                'categorie': request.POST.get('categorie', ''),
-                'calories_aliment': float(request.POST.get('calories_aliment', 0)),
-                'proteines': float(request.POST.get('proteines', 0)),
-                'glucides': float(request.POST.get('glucides', 0)),
-                'lipides': float(request.POST.get('lipides', 0))
-            })
-        elif data_type == 'activity':
-            result = add_new_activity_rdf({
-                'id': request.POST.get('id', 0),
-                'individu_nom': request.POST.get('individu_nom', ''),
-                'individu_id': request.POST.get('individu_id', 0),
-                'duree_exercice': int(request.POST.get('duree_exercice', 0)),
-                'calories_brulées': float(request.POST.get('calories_brulées', 0)),
-                'intensite_exercice': request.POST.get('intensite_exercice', '')
-            })
-        elif data_type == 'score':
-            result = add_new_score_rdf({
-                'id': request.POST.get('id', 0),
-                'individu_nom': request.POST.get('individu_nom', ''),
-                'individu_id': request.POST.get('individu_id', 0),
-                'score_physique': float(request.POST.get('score_physique', 0)),
-                'score_nutritionnel': float(request.POST.get('score_nutritionnel', 0))
-            })
-        elif data_type == 'sync_all':
-            result = sync_django_to_rdf()
-        else:
-            result = {'success': False, 'message': 'Type de données non supporté'}
+        try:
+            individu.save()
+            return JsonResponse({'success': True, 'message': 'Individu ajouté avec succès'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
 
-        return JsonResponse(result)
+    return render(request, 'ontologie/add_individual.html')
 
-    # Affichage du formulaire
+
+@login_required
+def add_food(request):
+    """Ajouter un aliment via formulaire"""
+    if request.method == 'POST':
+        # Create new food item using RDF models
+        aliment = Aliment()
+        aliment.nom = request.POST.get('nom', '')
+        aliment.calories = float(request.POST.get('calories', 0))
+        aliment.proteines = float(request.POST.get('proteines', 0))
+        aliment.glucides = float(request.POST.get('glucides', 0))
+        aliment.lipides = float(request.POST.get('lipides', 0))
+
+        try:
+            aliment.save()
+            return JsonResponse({'success': True, 'message': 'Aliment ajouté avec succès'})
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+
+    return render(request, 'ontologie/add_food.html')
+
+
+@login_required
+@csrf_exempt
+def semantic_results(request):
+    """Semantic query results view with enhanced display"""
+    query = request.GET.get('query', '')
+    error = None
+    results = []
+    variables = []
+    results_count = 0
+    execution_time = '< 1s'
+
+    if query:
+        try:
+            # Execute the query
+            query_results = list(rdf_graph.query(query))
+
+            # Format results for display
+            if query_results:
+                if hasattr(query_results[0], 'vars'):
+                    # SPARQL ResultRow format
+                    variables = [str(v) for v in query_results[0].vars]
+                    results = []
+                    for row in query_results:
+                        result_dict = {}
+                        for var in variables:
+                            value = getattr(row, var)
+                            if isinstance(value, URIRef):
+                                result_dict[var] = {
+                                    'type': 'uri',
+                                    'value': str(value)
+                                }
+                            else:
+                                result_dict[var] = {
+                                    'type': 'literal',
+                                    'value': str(value)
+                                }
+                        results.append(result_dict)
+                else:
+                    # Simple format
+                    results = [{'result': str(r)} for r in query_results]
+                    variables = ['result']
+
+            results_count = len(results)
+
+        except Exception as e:
+            error = str(e)
+
     context = {
-        'individus': Individu.objects.all(),
-        'aliments': Aliment.objects.all(),
+        'query': query,
+        'variables': variables,
+        'results': results,
+        'results_count': results_count,
+        'execution_time': execution_time,
+        'results_json': json.dumps({
+            'head': {'vars': variables},
+            'results': {'bindings': results}
+        }),
+        'variables_json': json.dumps(variables),
+        'error': error
     }
-    return render(request, 'ontologie/sparql_insert.html', context)
+
+    return render(request, 'ontologie/semantic/results.html', context)
+
+
+@login_required
+def api_individuals_view(request):
+    """Vue moderne pour afficher les individus RDF"""
+    individuals = []
+
+    # Define the main ontology classes we want to show individuals for (only core entities)
+    main_classes = [
+        'http://example.org/ontologie_vie_durable#Individu',
+        'http://example.org/ontologie_vie_durable#Aliment',
+        'http://example.org/ontologie_vie_durable#TypeExercice'
+    ]
+
+    # Also include wellness-related classes
+    wellness_classes = [
+        'http://example.org/ontologie_vie_durable#ScoreBienÊtre',
+        'http://example.org/ontologie_vie_durable#ScorePhysique',
+        'http://example.org/ontologie_vie_durable#ScoreNutritionnel',
+        'http://example.org/ontologie_vie_durable#RecommandationHybride',
+        'http://example.org/ontologie_vie_durable#PlanExercice',
+        'http://example.org/ontologie_vie_durable#PlanNutritionnel'
+    ]
+
+    # Also include subclasses of main classes
+    all_main_classes = set(main_classes + wellness_classes)
+
+    # Find all subclasses of our main classes
+    for main_class in main_classes + wellness_classes:
+        main_class_uri = URIRef(main_class)
+        # Find direct subclasses
+        for subclass in rdf_graph.subjects(RDFS.subClassOf, main_class_uri):
+            all_main_classes.add(str(subclass))
+        # Find indirect subclasses (subclasses of subclasses)
+        for subclass in rdf_graph.subjects(RDFS.subClassOf, None):
+            for super_class in rdf_graph.objects(subclass, RDFS.subClassOf):
+                if str(super_class) in all_main_classes:
+                    all_main_classes.add(str(subclass))
+
+    # Get individuals that belong to our main classes or their subclasses
+    processed_individuals = set()  # To track and avoid duplicates
+
+    for individual_uri in rdf_graph.subjects(None, None):
+        # Get all types for this individual
+        types = list(rdf_graph.objects(individual_uri, RDF.type))
+
+        # Check if this individual belongs to one of our main classes or subclasses
+        is_main_individual = False
+        main_type = None
+        most_specific_type = None
+
+        for individual_type in types:
+            if str(individual_type) in all_main_classes:
+                is_main_individual = True
+                # Choose the most specific type (subclass over main class)
+                if most_specific_type is None or str(individual_type) != str(types[0]):
+                    most_specific_type = individual_type
+
+        if not is_main_individual:
+            continue
+
+        # Skip if already processed (avoids duplicates)
+        individual_key = str(individual_uri)
+        if individual_key in processed_individuals:
+            continue
+        processed_individuals.add(individual_key)
+
+        main_type = most_specific_type or types[0]
+
+        # Get individual properties
+        label = str(list(rdf_graph.objects(individual_uri, RDFS.label))[0]) if list(rdf_graph.objects(individual_uri, RDFS.label)) else str(individual_uri).split('#')[-1]
+        comment = str(list(rdf_graph.objects(individual_uri, RDFS.comment))[0]) if list(rdf_graph.objects(individual_uri, RDFS.comment)) else ""
+
+        # Get additional properties based on type using exact URIs
+        properties = {}
+
+        # For Individu (Person) - extract properties correctly using exact URIs
+        if 'Individu' in str(main_type) or str(main_type).endswith('#Individu'):
+            # Get all properties for this individual using exact URIs with Unicode escapes
+            age_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#âge')))
+            poids_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#poids')))
+            taille_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#taille')))
+            sexe_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#sexe')))
+            objectif_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#objectifSanté')))
+
+            properties = {
+                'age': str(age_values[0]) if age_values else '',
+                'poids': str(poids_values[0]) if poids_values else '',
+                'taille': str(taille_values[0]) if taille_values else '',
+                'sexe': str(sexe_values[0]) if sexe_values else '',
+                'objectif': str(objectif_values[0]) if objectif_values else ''
+            }
+
+        # For Aliment (Food) - extract properties correctly using exact URIs
+        elif 'Aliment' in str(main_type) or str(main_type).endswith('#Aliment'):
+            # Get all properties for this individual using exact URIs
+            calories_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#caloriesAliment')))
+            proteines_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#protéines')))
+            glucides_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#glucides')))
+            lipides_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#lipides')))
+
+            properties = {
+                'calories': str(calories_values[0]) if calories_values else '',
+                'proteines': str(proteines_values[0]) if proteines_values else '',
+                'glucides': str(glucides_values[0]) if glucides_values else '',
+                'lipides': str(lipides_values[0]) if lipides_values else ''
+            }
+
+        # For TypeExercice (Exercise) - extract properties correctly using exact URIs
+        elif 'TypeExercice' in str(main_type) or str(main_type).endswith('#TypeExercice'):
+            # Get all properties for this individual using exact URIs
+            duree_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#duréeExercice')))
+            calories_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#caloriesBrûlées')))
+            intensite_values = list(rdf_graph.objects(individual_uri, URIRef('http://example.org/ontologie_vie_durable#intensitéExercice')))
+
+            properties = {
+                'duree': str(duree_values[0]) if duree_values else '',
+                'calories': str(calories_values[0]) if calories_values else '',
+                'intensite': str(intensite_values[0]) if intensite_values else ''
+            }
+
+        # For wellness scores and plans - extract properties directly
+        else:
+            # Get all properties for this individual using exact URIs
+            for s, p, o in rdf_graph:
+                if s == individual_uri and 'example.org' in str(p):
+                    prop_name = str(p).split('#')[-1]
+                    properties[prop_name] = str(o)
+
+        individuals.append({
+            'uri': str(individual_uri),
+            'label': label,
+            'comment': comment,
+            'type': str(main_type).split('#')[-1],
+            'rdf_class': str(main_type),
+            'properties': properties
+        })
+
+    # Calculate statistics
+    type_counts = {}
+    individuals_with_props = 0
+    total_properties = 0
+
+    for ind in individuals:
+        type_counts[ind['type']] = type_counts.get(ind['type'], 0) + 1
+        if ind['properties']:
+            individuals_with_props += 1
+            total_properties += len([p for p in ind['properties'].values() if p])
+
+    context = {
+        'individuals': individuals,
+        'type_counts': type_counts,
+        'individuals_with_props': individuals_with_props,
+        'total_properties': total_properties,
+    }
+
+    return render(request, 'ontologie/api_individuals.html', context)
+
+
+# End of file - all functions are properly defined above

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Routine - EcoBites{% endblock %}
+
+{% block header_title %}Détail de la Routine{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <a href="{% url 'alimentationnutrition:liste_routines' %}" class="btn btn-outline-secondary me-3">
+        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+    </a>
+    <h2 class="h4 mb-0">Détail: {{ routine.nom }}</h2>
+</div>
+
+<!-- Messages Django -->
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt me-2"></i>Informations de la Routine
+                </h5>
+                <div>
+                    <a href="{% url 'alimentationnutrition:modifier_routine' routine.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-edit me-1"></i>Modifier
+                    </a>
+                    <a href="{% url 'alimentationnutrition:supprimer_routine' routine.id %}"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer la routine {{ routine.nom }} ? Cette action est irréversible.')">
+                        <i class="fas fa-trash me-1"></i>Supprimer
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Nom:</th>
+                        <td>{{ routine.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Durabilité associée:</th>
+                        <td>
+                            <span class="badge bg-info">{{ routine.durabilite.nom }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Fréquence:</th>
+                        <td>
+                            <span class="badge bg-secondary">{{ routine.get_frequence_display }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Jour de la semaine:</th>
+                        <td>
+                            {% if routine.jour_semaine %}
+                                <span class="badge bg-light">{{ routine.get_jour_semaine_display }}</span>
+                            {% else %}
+                                <span class="text-muted">Non spécifié</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Durée:</th>
+                        <td>{{ routine.duree }} minutes</td>
+                    </tr>
+                    <tr>
+                        <th>Statut:</th>
+                        <td>
+                            {% if routine.actif %}
+                                <span class="badge bg-success">Actif</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactif</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+
+                {% if routine.description %}
+                <div class="mt-3">
+                    <h6>Description</h6>
+                    <p class="text-muted">{{ routine.description }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Durabilité associée -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-leaf me-2"></i>Durabilité Associée
+                </h6>
+            </div>
+            <div class="card-body">
+                <h6>{{ routine.durabilite.nom }}</h6>
+                <p class="text-muted small">{{ routine.durabilite.get_type_durabilite_display }}</p>
+                <div class="d-flex align-items-center">
+                    <span class="me-2">Empreinte:</span>
+                    <span class="badge bg-{% if routine.durabilite.empreinte_carbone < 1 %}success{% elif routine.durabilite.empreinte_carbone < 5 %}warning{% else %}danger{% endif %}">
+                        {{ routine.durabilite.empreinte_carbone }} kg CO2
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-bolt me-2"></i>Actions
+                </h6>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'alimentationnutrition:liste_routines' %}" class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="fas fa-list me-2"></i>Retour à la liste
+                </a>
+                <a href="{% url 'alimentationnutrition:ajouter_routine' %}" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="fas fa-plus me-2"></i>Nouvelle routine
+                </a>
+                <a href="{% url 'alimentationnutrition:liste_durabilite' %}" class="btn btn-outline-info w-100">
+                    <i class="fas fa-leaf me-2"></i>Voir la durabilité
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

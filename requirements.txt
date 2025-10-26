@@ -1,2 +1,5 @@
 Django==5.2.7
 djangorestframework==3.16.1
+rdflib==7.0.0
+SPARQLWrapper==2.0.0
+requests==2.31.0

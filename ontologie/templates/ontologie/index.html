@@ -72,15 +72,17 @@
                     <a href="{% url 'rdf_export' %}" class="btn btn-primary btn-lg">
                         <i class="fas fa-download me-2"></i>Export RDF/XML Principal
                     </a>
-                    <a href="{% url 'ontologie:rdf_turtle_export' %}" class="btn btn-outline-success">
-                        <i class="fas fa-file-code me-2"></i>Export Turtle
-                    </a>
-                    <a href="{% url 'ontologie:sparql_interface' %}" class="btn btn-primary">
-                        <i class="fas fa-search me-2"></i>Requêtes SPARQL
-                    </a>
-                    <a href="{% url 'ontologie:sparql_insert' %}" class="btn btn-success">
-                        <i class="fas fa-plus me-2"></i>Insertion SPARQL
-                    </a>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'ontologie:sparql_interface' %}" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i>Interface SPARQL
+                        </a>
+                        <a href="{% url 'ontologie:predefined_queries' %}" class="btn btn-info">
+                            <i class="fas fa-list me-2"></i>Requêtes Prédéfinies
+                        </a>
+                        <a href="{% url 'ontologie:semantic_results' %}" class="btn btn-success">
+                            <i class="fas fa-plus me-2"></i>Résultats Sémantiques
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -94,11 +96,11 @@
             <div class="card-body">
                 <p>Gérez l'ontologie et validez la cohérence des données :</p>
                 <div class="d-grid gap-2">
-                    <a href="{% url 'ontologie:mapping' %}" class="btn btn-outline-info">
-                        <i class="fas fa-exchange-alt me-2"></i>Mapping Django-RDF
+                    <a href="{% url 'ontologie:api_classes' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-eye me-2"></i>Explorer les Classes
                     </a>
-                    <a href="{% url 'ontologie:semantic_validation' %}" class="btn btn-outline-info">
-                        <i class="fas fa-check-circle me-2"></i>Validation Sémantique
+                    <a href="{% url 'ontologie:api_individuals' %}" class="btn btn-outline-success">
+                        <i class="fas fa-users me-2"></i>Explorer les Individus
                     </a>
                 </div>
             </div>

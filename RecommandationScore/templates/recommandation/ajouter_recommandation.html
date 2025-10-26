@@ -18,6 +18,7 @@
                         {% if form.individu.errors %}
                             <div class="text-danger">{{ form.individu.errors }}</div>
                         {% endif %}
+                        <small class="form-text text-muted">Sélectionnez l'individu concerné par cette recommandation</small>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -40,6 +41,7 @@
                         {% if form.plan_exercice.errors %}
                             <div class="text-danger">{{ form.plan_exercice.errors }}</div>
                         {% endif %}
+                        <small class="form-text text-muted">Plan d'activité physique recommandé</small>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -49,6 +51,7 @@
                         {% if form.plan_nutritionnel.errors %}
                             <div class="text-danger">{{ form.plan_nutritionnel.errors }}</div>
                         {% endif %}
+                        <small class="form-text text-muted">Régime alimentaire adapté</small>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -58,6 +61,7 @@
                         {% if form.plan_durable.errors %}
                             <div class="text-danger">{{ form.plan_durable.errors }}</div>
                         {% endif %}
+                        <small class="form-text text-muted">Plan de développement durable</small>
                     </div>
                 </div>
             </div>
@@ -70,6 +74,7 @@
                         {% if form.equilibre_nutritif.errors %}
                             <div class="text-danger">{{ form.equilibre_nutritif.errors }}</div>
                         {% endif %}
+                        <small class="form-text text-muted">Équilibre nutritionnel personnalisé</small>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -79,6 +84,7 @@
                         {% if form.durabilite_lifestyle.errors %}
                             <div class="text-danger">{{ form.durabilite_lifestyle.errors }}</div>
                         {% endif %}
+                        <small class="form-text text-muted">Style de vie respectueux de l'environnement</small>
                     </div>
                 </div>
             </div>
@@ -86,8 +92,15 @@
             <div class="alert alert-info">
                 <h6><i class="fas fa-lightbulb me-2"></i>Conseil</h6>
                 <p class="mb-0">
-                    Une recommandation hybride combine exercice, nutrition et durabilité pour offrir 
+                    Une recommandation hybride combine exercice, nutrition et durabilité pour offrir
                     une approche complète du bien-être personnel et environnemental.
+                </p>
+                <p class="mb-0 mt-2">
+                    <small>
+                        <i class="fas fa-balance-scale me-1"></i>
+                        Vous pouvez gérer les <a href="{% url 'alimentationnutrition:liste_equilibres' %}" class="alert-link">équilibres nutritifs</a>
+                        dans la section Alimentation avant de créer une recommandation.
+                    </small>
                 </p>
             </div>
 

@@ -13,7 +13,7 @@
                 <div class="row">
                     <div class="col-8">
                         <h5 class="card-title">Utilisateurs</h5>
-                        <h2 class="mb-0">{{ stats.individus_count }}</h2>
+                        <h2 class="mb-0">{{ stats.individus_count|default:0 }}</h2>
                     </div>
                     <div class="col-4 text-end">
                         <i class="fas fa-users fa-2x text-white-50"></i>
@@ -29,7 +29,7 @@
                 <div class="row">
                     <div class="col-8">
                         <h5 class="card-title">Activités</h5>
-                        <h2 class="mb-0">{{ stats.activites_count }}</h2>
+                        <h2 class="mb-0">{{ stats.activites_count|default:0 }}</h2>
                     </div>
                     <div class="col-4 text-end">
                         <i class="fas fa-running fa-2x text-white-50"></i>
@@ -45,7 +45,7 @@
                 <div class="row">
                     <div class="col-8">
                         <h5 class="card-title">Aliments</h5>
-                        <h2 class="mb-0">{{ stats.aliments_count }}</h2>
+                        <h2 class="mb-0">{{ stats.aliments_count|default:0 }}</h2>
                     </div>
                     <div class="col-4 text-end">
                         <i class="fas fa-utensils fa-2x text-white-50"></i>
@@ -61,7 +61,7 @@
                 <div class="row">
                     <div class="col-8">
                         <h5 class="card-title">Recommandations</h5>
-                        <h2 class="mb-0">{{ stats.recommandations_count }}</h2>
+                        <h2 class="mb-0">{{ stats.recommandations_count|default:0 }}</h2>
                     </div>
                     <div class="col-4 text-end">
                         <i class="fas fa-chart-line fa-2x text-white-50"></i>
@@ -87,7 +87,7 @@
                     <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-outline-success">
                         <i class="fas fa-plus me-2"></i>Nouvelle Activité
                     </a>
-                    <a href="{% url 'alimentation:ajouter_aliment' %}" class="btn btn-outline-info">
+                    <a href="{% url 'alimentationnutrition:ajouter_aliment' %}" class="btn btn-outline-info">
                         <i class="fas fa-utensils me-2"></i>Ajouter un Aliment
                     </a>
                     <a href="{% url 'recommandation:ajouter_recommandation' %}" class="btn btn-outline-warning">
@@ -115,10 +115,10 @@
                     {% for activity in recent_activities %}
                     <div class="d-flex justify-content-between align-items-center border-bottom py-2">
                         <div>
-                            <strong>{{ activity.individu.nom }}</strong>
-                            <small class="text-muted d-block">{{ activity.type_exercice.nom }}</small>
+                            <strong>{{ activity.individu.nom|default:"Utilisateur inconnu" }}</strong>
+                            <small class="text-muted d-block">{{ activity.type_exercice.nom|default:"Type d'exercice inconnu" }}</small>
                         </div>
-                        <span class="badge bg-primary">{{ activity.duree_exercice }}min</span>
+                        <span class="badge bg-primary">{{ activity.duree_exercice|default:0 }}min</span>
                     </div>
                     {% endfor %}
                 {% else %}
@@ -139,28 +139,83 @@
             <div class="card-body">
                 <div class="row text-center">
                     <div class="col-md-3">
-                        <h3 class="text-primary">{{ stats.avg_score_physique|floatformat:1 }}</h3>
+                        <h3 class="text-primary">
+                            {% if stats.avg_score_physique > 0 %}
+                                {{ stats.avg_score_physique|floatformat:1 }}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </h3>
                         <p class="text-muted">Score Physique Moyen</p>
                     </div>
                     <div class="col-md-3">
-                        <h3 class="text-success">{{ stats.avg_score_nutritionnel|floatformat:1 }}</h3>
+                        <h3 class="text-success">
+                            {% if stats.avg_score_nutritionnel > 0 %}
+                                {{ stats.avg_score_nutritionnel|floatformat:1 }}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </h3>
                         <p class="text-muted">Score Nutritionnel Moyen</p>
                     </div>
                     <div class="col-md-2">
-                        <h3 class="text-info">{{ stats.avg_imc|floatformat:1 }}</h3>
+                        <h3 class="text-info">
+                            {% if stats.avg_imc > 0 %}
+                                {{ stats.avg_imc|floatformat:1 }}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </h3>
                         <p class="text-muted">IMC Moyen</p>
                     </div>
                     <div class="col-md-2">
-                        <h3 class="text-warning">{{ stats.avg_score_bien_etre_global|floatformat:1 }}</h3>
+                        <h3 class="text-warning">
+                            {% if stats.avg_score_bien_etre_global > 0 %}
+                                {{ stats.avg_score_bien_etre_global|floatformat:1 }}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </h3>
                         <p class="text-muted">Score Bien-être Global</p>
                     </div>
                     <div class="col-md-2">
-                        <h3 class="text-danger">{{ stats.avg_empreinte_carbone|floatformat:2 }}</h3>
-                        <p class="text-muted">Empreinte Carbone</p>
+                        <h3 class="text-danger">
+                            {% if stats.avg_empreinte_carbone > 0 %}
+                                {{ stats.avg_empreinte_carbone|floatformat:2 }}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </h3>
+                        <p class="text-muted">Empreinte Carbone (kg CO₂)</p>
                     </div>
                 </div>
             </div>
+{% if error %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-warning">
+            <h5><i class="fas fa-exclamation-triangle me-2"></i>Information</h5>
+            <p>Une erreur s'est produite lors du chargement des statistiques : {{ error }}</p>
+            <p>Le système continue de fonctionner normalement.</p>
         </div>
     </div>
 </div>
+{% endif %}
+
+{% if stats.individus_count == 0 and stats.activites_count == 0 and stats.aliments_count == 0 %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5><i class="fas fa-info-circle me-2"></i>Bienvenue sur EcoBites !</h5>
+            <p>Le système est prêt à être utilisé. Utilisez les actions rapides ci-dessus pour commencer à ajouter des données :</p>
+            <ul class="mb-0">
+                <li>Ajouter des utilisateurs via la gestion des individus</li>
+                <li>Enregistrer des activités physiques</li>
+                <li>Créer une base de données d'aliments</li>
+                <li>Générer des recommandations personnalisées</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endif %}
 {% endblock %}

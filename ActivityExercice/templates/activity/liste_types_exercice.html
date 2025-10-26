@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Types d'Exercices - EcoBites{% endblock %}
+
+{% block header_title %}Gestion des Types d'Exercices{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center">
+        <a href="{% url 'activity:liste_activites' %}" class="btn btn-outline-secondary me-3">
+            <i class="fas fa-arrow-left me-2"></i>Retour aux Activités
+        </a>
+        <h2 class="h4 mb-0">Liste des Types d'Exercices</h2>
+    </div>
+    <a href="{% url 'activity:ajouter_type_exercice' %}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Nouveau Type d'Exercice
+    </a>
+</div>
+
+<!-- Formulaire de recherche -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Rechercher par nom, catégorie, description..."
+                           value="{{ search_query }}">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i class="fas fa-search"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <select name="sort" class="form-select">
+                    <option value="nom" {% if sort_by == 'nom' %}selected{% endif %}>Nom</option>
+                    <option value="type" {% if sort_by == 'type' %}selected{% endif %}>Catégorie</option>
+                    <option value="activites" {% if sort_by == 'activites' %}selected{% endif %}>Activités</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="order" class="form-select">
+                    <option value="desc" {% if sort_order == 'desc' %}selected{% endif %}>Décroissant</option>
+                    <option value="asc" {% if sort_order == 'asc' %}selected{% endif %}>Croissant</option>
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Messages Django -->
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-body">
+        {% if types_exercice %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>
+                            <a href="?sort=nom&order={% if sort_by == 'nom' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Nom {% if sort_by == 'nom' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=type&order={% if sort_by == 'type' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Catégorie {% if sort_by == 'type' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>Description</th>
+                        <th>
+                            <a href="?sort=activites&order={% if sort_by == 'activites' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Activités {% if sort_by == 'activites' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for type_exercice in types_exercice %}
+                    <tr>
+                        <td>
+                            <strong>{{ type_exercice.nom }}</strong>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ type_exercice.get_type_exercice_display }}</span>
+                        </td>
+                        <td>
+                            {% if type_exercice.description %}
+                                {{ type_exercice.description|truncatechars:50 }}
+                            {% else %}
+                                <span class="text-muted">Aucune description</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-running me-1"></i>
+                                {{ type_exercice.activiteexercice_set.count }} activité(s)
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'activity:detail_type_exercice' type_exercice.id %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="{% url 'activity:modifier_type_exercice' type_exercice.id %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            {% if type_exercice.activiteexercice_set.count == 0 %}
+                            <a href="{% url 'activity:supprimer_type_exercice' type_exercice.id %}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Êtes-vous sûr de vouloir supprimer le type d\'exercice {{ type_exercice.nom }} ? Cette action est irréversible.')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                            {% else %}
+                            <button class="btn btn-sm btn-outline-danger" disabled title="Impossible de supprimer: des activités utilisent ce type">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Pagination des types d'exercices" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">
+                        <i class="fas fa-chevron-left"></i> Précédent
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">
+                        Suivant <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-dumbbell fa-3x text-muted mb-3"></i>
+            <p class="text-muted">
+                {% if search_query %}
+                Aucun type d'exercice trouvé pour "{{ search_query }}".
+                {% else %}
+                Aucun type d'exercice enregistré pour le moment.
+                {% endif %}
+            </p>
+            <a href="{% url 'activity:ajouter_type_exercice' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Ajouter le premier type d'exercice
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Statistiques -->
+{% if types_exercice %}
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ page_obj.paginator.count }}</h3>
+                <p class="card-text">Types d'exercices</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ total_activites }}</h3>
+                <p class="card-text">Total activités</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ types_with_activites }}</h3>
+                <p class="card-text">Types actifs</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

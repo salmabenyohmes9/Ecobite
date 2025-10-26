@@ -12,6 +12,56 @@
     </a>
 </div>
 
+<!-- Formulaire de recherche -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Rechercher par nom, username, email, sexe, objectifs..."
+                           value="{{ search_query }}">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i class="fas fa-search"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <select name="sort" class="form-select">
+                    <option value="nom" {% if sort_by == 'nom' %}selected{% endif %}>Nom</option>
+                    <option value="username" {% if sort_by == 'username' %}selected{% endif %}>Username</option>
+                    <option value="age" {% if sort_by == 'age' %}selected{% endif %}>Âge</option>
+                    <option value="sexe" {% if sort_by == 'sexe' %}selected{% endif %}>Sexe</option>
+                    <option value="poids" {% if sort_by == 'poids' %}selected{% endif %}>Poids</option>
+                    <option value="taille" {% if sort_by == 'taille' %}selected{% endif %}>Taille</option>
+                    <option value="imc" {% if sort_by == 'imc' %}selected{% endif %}>IMC</option>
+                    <option value="niveau" {% if sort_by == 'niveau' %}selected{% endif %}>Niveau</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="order" class="form-select">
+                    <option value="desc" {% if sort_order == 'desc' %}selected{% endif %}>Décroissant</option>
+                    <option value="asc" {% if sort_order == 'asc' %}selected{% endif %}>Croissant</option>
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Messages Django -->
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
 <div class="card">
     <div class="card-body">
         {% if individus %}
@@ -19,25 +69,66 @@
             <table class="table table-hover">
                 <thead class="table-light">
                     <tr>
-                        <th>ID</th>
-                        <th>Nom</th>
-                        <th>Âge</th>
-                        <th>Sexe</th>
-                        <th>Poids</th>
-                        <th>Taille</th>
-                        <th>Niveau Physique</th>
+                        <th>
+                            <a href="?sort=nom&order={% if sort_by == 'nom' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Nom {% if sort_by == 'nom' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=username&order={% if sort_by == 'username' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Username {% if sort_by == 'username' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=age&order={% if sort_by == 'age' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Âge {% if sort_by == 'age' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=sexe&order={% if sort_by == 'sexe' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Sexe {% if sort_by == 'sexe' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=poids&order={% if sort_by == 'poids' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Poids {% if sort_by == 'poids' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=taille&order={% if sort_by == 'taille' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Taille {% if sort_by == 'taille' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=imc&order={% if sort_by == 'imc' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                IMC {% if sort_by == 'imc' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=niveau&order={% if sort_by == 'niveau' and sort_order == 'asc' %}desc{% else %}asc{% endif %}&search={{ search_query }}"
+                               class="text-decoration-none">
+                                Niveau {% if sort_by == 'niveau' %}<i class="fas fa-sort-{% if sort_order == 'asc' %}up{% else %}down{% endif %}"></i>{% endif %}
+                            </a>
+                        </th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for individu in individus %}
                     <tr>
-                        <td>{{ individu.id }}</td>
                         <td>
                             <strong>{{ individu.nom }}</strong>
                             <br>
-                            <small class="text-muted">{{ individu.user.username }}</small>
+                            <small class="text-muted">{{ individu.user.email }}</small>
                         </td>
+                        <td>{{ individu.user.username }}</td>
                         <td>{{ individu.age }} ans</td>
                         <td>
                             <span class="badge {% if individu.sexe == 'homme' %}bg-primary{% else %}bg-danger{% endif %}">
@@ -47,7 +138,20 @@
                         <td>{{ individu.poids }} kg</td>
                         <td>{{ individu.taille }} cm</td>
                         <td>
+                            <span class="badge
+                                {% if individu.categorie_imc == 'Maigreur' %}bg-warning
+                                {% elif individu.categorie_imc == 'Normal' %}bg-success
+                                {% elif individu.categorie_imc == 'Surpoids' %}bg-warning
+                                {% else %}bg-danger{% endif %}">
+                                {{ individu.imc|floatformat:1 }} ({{ individu.categorie_imc }})
+                            </span>
+                        </td>
+                        <td>
+                            {% if individu.niveau_physique %}
                             <span class="badge bg-info">{{ individu.niveau_physique.get_niveau_display }}</span>
+                            {% else %}
+                            <span class="text-muted">Non défini</span>
+                            {% endif %}
                         </td>
                         <td>
                             <a href="{% url 'userprofil:detail_individu' individu.id %}" class="btn btn-sm btn-outline-primary">
@@ -56,16 +160,63 @@
                             <a href="{% url 'userprofil:modifier_individu' individu.id %}" class="btn btn-sm btn-outline-secondary">
                                 <i class="fas fa-edit"></i>
                             </a>
+                            <a href="{% url 'userprofil:supprimer_individus' individu.id %}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Êtes-vous sûr de vouloir supprimer {{ individu.nom }} ? Cette action est irréversible.')">
+                                <i class="fas fa-trash"></i>
+                            </a>
                         </td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Pagination des individus" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">
+                        <i class="fas fa-chevron-left"></i> Précédent
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&sort={{ sort_by }}&order={{ sort_order }}">
+                        Suivant <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
         {% else %}
         <div class="text-center py-4">
             <i class="fas fa-users fa-3x text-muted mb-3"></i>
-            <p class="text-muted">Aucun individu enregistré pour le moment.</p>
+            <p class="text-muted">
+                {% if search_query %}
+                Aucun individu trouvé pour "{{ search_query }}".
+                {% else %}
+                Aucun individu enregistré pour le moment.
+                {% endif %}
+            </p>
             <a href="{% url 'userprofil:ajouter_individu' %}" class="btn btn-primary">
                 <i class="fas fa-plus me-2"></i>Ajouter le premier individu
             </a>
@@ -73,4 +224,42 @@
         {% endif %}
     </div>
 </div>
+
+<!-- Statistiques -->
+{% if individus %}
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ page_obj.paginator.count }}</h3>
+                <p class="card-text">Individus totaux</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ age_moyen|floatformat:1 }}</h3>
+                <p class="card-text">Âge moyen (ans)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ poids_moyen|floatformat:1 }}</h3>
+                <p class="card-text">Poids moyen (kg)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ imc_moyen|floatformat:1 }}</h3>
+                <p class="card-text">IMC moyen</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
 {% endblock %}

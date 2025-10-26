@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Équilibre Nutritif - EcoBites{% endblock %}
+
+{% block header_title %}Détail de l'Équilibre Nutritif{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">{{ equilibre.alimentation.individu.nom }}</h5>
+        <small>Régime: {{ equilibre.alimentation.regime.nom }} | {{ equilibre.apport_energetique }} kcal/jour</small>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="text-primary mb-3">
+                    <i class="fas fa-utensils me-2"></i>Apport Quotidien Recommandé
+                </h6>
+                <div class="bg-light p-3 rounded mb-3">
+                    {{ equilibre.apport_quotidien_recommandé|linebreaks }}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="text-info mb-3">
+                    <i class="fas fa-microscope me-2"></i>Apport en Micronutriments
+                </h6>
+                <div class="bg-light p-3 rounded mb-3">
+                    {{ equilibre.apport_micro_nutriments|linebreaks }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h6 class="text-warning mb-3">
+                    <i class="fas fa-bolt me-2"></i>Informations Nutritionnelles
+                </h6>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card bg-warning bg-opacity-10">
+                            <div class="card-body text-center">
+                                <h4 class="text-warning">{{ equilibre.apport_energetique }}</h4>
+                                <p class="mb-0">kcal/jour</p>
+                                <small class="text-muted">Apport Énergétique</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-info bg-opacity-10">
+                            <div class="card-body text-center">
+                                <h4 class="text-info">{{ equilibre.alimentation.regime.type_regime|title }}</h4>
+                                <p class="mb-0">Type de Régime</p>
+                                <small class="text-muted">Alimentation</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-success bg-opacity-10">
+                            <div class="card-body text-center">
+                                <h4 class="text-success">
+                                    {% if equilibre.recommandationhybride_set.exists %}
+                                        {{ equilibre.recommandationhybride_set.count }}
+                                    {% else %}
+                                        0
+                                    {% endif %}
+                                </h4>
+                                <p class="mb-0">Recommandations</p>
+                                <small class="text-muted">Utilisations</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'alimentationnutrition:liste_equilibres' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+            </a>
+            <div>
+                <a href="{% url 'alimentationnutrition:modifier_equilibre' equilibre.id %}" class="btn btn-primary me-2">
+                    <i class="fas fa-edit me-2"></i>Modifier
+                </a>
+                <form method="post" action="{% url 'alimentationnutrition:supprimer_equilibre' equilibre.id %}" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet équilibre ? Cette action est irréversible.');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-2"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

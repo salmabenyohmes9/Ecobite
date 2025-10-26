@@ -33,7 +33,7 @@
 
         <!-- Alimentation -->
         <li class="nav-item">
-            <a href="{% url 'alimentation:liste_aliments' %}" class="nav-link {% if 'alimentation' in request.path %}active{% endif %}">
+            <a href="{% url 'alimentationnutrition:liste_aliments' %}" class="nav-link {% if 'alimentation' in request.path %}active{% endif %}">
                 <i class="fas fa-utensils me-2"></i>
                 Alimentation
             </a>
@@ -41,7 +41,7 @@
 
         <!-- Durabilité -->
         <li class="nav-item">
-            <a href="{% url 'durabilite:liste_empreintes' %}" class="nav-link {% if 'durabilite' in request.path %}active{% endif %}">
+            <a href="{% url 'alimentationnutrition:home_durabilite' %}" class="nav-link {% if 'durabilite' in request.path %}active{% endif %}">
                 <i class="fas fa-globe-europe me-2"></i>
                 Durabilité
             </a>

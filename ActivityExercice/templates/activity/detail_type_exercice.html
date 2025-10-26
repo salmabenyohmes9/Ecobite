@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Type d'Exercice - EcoBites{% endblock %}
+
+{% block header_title %}Détail Type d'Exercice{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <a href="{% url 'activity:liste_types_exercice' %}" class="btn btn-outline-secondary me-3">
+        <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+    </a>
+    <h2 class="h4 mb-0">Détail: {{ type_exercice.nom }}</h2>
+</div>
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-dumbbell me-2"></i>{{ type_exercice.nom }}
+                </h5>
+                <div>
+                    <a href="{% url 'activity:modifier_type_exercice' type_exercice.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-edit me-1"></i>Modifier
+                    </a>
+                    {% if activites_count == 0 %}
+                    <a href="{% url 'activity:supprimer_type_exercice' type_exercice.id %}"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer le type d\'exercice {{ type_exercice.nom }} ? Cette action est irréversible.')">
+                        <i class="fas fa-trash me-1"></i>Supprimer
+                    </a>
+                    {% else %}
+                    <button class="btn btn-sm btn-outline-danger" disabled title="Impossible de supprimer: {{ activites_count }} activité(s) utilisent ce type">
+                        <i class="fas fa-trash me-1"></i>Supprimer
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Informations</h6>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>ID:</strong></td>
+                                <td>{{ type_exercice.id }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nom:</strong></td>
+                                <td>{{ type_exercice.nom }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Catégorie:</strong></td>
+                                <td>
+                                    <span class="badge bg-info">{{ type_exercice.get_type_exercice_display }}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Activités utilisant ce type:</strong></td>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        <i class="fas fa-running me-1"></i>
+                                        {{ activites_count }} activité(s)
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Description</h6>
+                        {% if type_exercice.description %}
+                            <p class="text-muted">{{ type_exercice.description }}</p>
+                        {% else %}
+                            <p class="text-muted">Aucune description disponible.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if activites_count > 0 %}
+                <div class="mt-4">
+                    <h6>Activités utilisant ce type d'exercice</h6>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        {{ activites_count }} activité(s) utilisent ce type d'exercice.
+                        La suppression n'est possible que si aucune activité n'utilise ce type.
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Statistiques -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Statistiques
+                </h6>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <h4 class="text-primary">{{ activites_count }}</h4>
+                    <p class="text-muted mb-0">Activités</p>
+                </div>
+
+                {% if activites_count > 0 %}
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" role="progressbar"
+                             style="width: 75%"
+                             aria-valuenow="{{ activites_count }}" aria-valuemin="0" aria-valuemax="164">
+                            {{ activites_count }} / 164
+                        </div>
+                    </div>
+                    <small class="text-muted">sur 164 activités totales</small>
+                {% else %}
+                    <div class="text-muted">
+                        <i class="fas fa-minus-circle fa-2x mb-2"></i>
+                        <p>Aucune activité</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Actions rapides -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-bolt me-2"></i>Actions
+                </h6>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'activity:liste_types_exercice' %}" class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="fas fa-list me-2"></i>Retour à la liste
+                </a>
+                <a href="{% url 'activity:modifier_type_exercice' type_exercice.id %}" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="fas fa-edit me-2"></i>Modifier ce type
+                </a>
+                <a href="{% url 'activity:ajouter_type_exercice' %}" class="btn btn-outline-success w-100 mb-2">
+                    <i class="fas fa-plus me-2"></i>Nouveau type
+                </a>
+                <a href="{% url 'activity:liste_activites' %}" class="btn btn-outline-info w-100">
+                    <i class="fas fa-running me-2"></i>Voir les activités
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
