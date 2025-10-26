@@ -1,0 +1,513 @@
+{% extends 'base.html' %}
+
+{% block title %}Mon Tableau de Bord - EcoBites{% endblock %}
+
+{% block header_title %}Mon Tableau de Bord Personnel{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- En-tête du profil -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card profile-header">
+                <div class="card-body text-center">
+                    <div class="avatar-circle mb-3">
+                        <i class="fas fa-user fa-3x text-primary"></i>
+                    </div>
+                    {% if user_data.individu %}
+                        <h2 class="card-title">{{ user_data.individu.nom }}</h2>
+                        <p class="text-muted">{{ user.get_full_name }}</p>
+                    {% else %}
+                        <h2 class="card-title">{{ user.username }}</h2>
+                        <p class="text-muted">Utilisateur sans profil</p>
+                        <div class="mt-2">
+                            <a href="{% url 'userprofil:ajouter_individu' %}" class="btn btn-sm btn-primary">Créer votre profil</a>
+                        </div>
+                    {% endif %}
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <h4 class="text-primary">{{ user_data.score_bien_etre_global|default:0|floatformat:1 }}%</h4>
+                            <small class="text-muted">Score Bien-être Global</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-success">{{ user_data.imc|default:0|floatformat:1 }}</h4>
+                            <small class="text-muted">IMC ({{ user_data.categorie_imc|default:"-" }})</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-info">{{ user_data.age|default:"-" }} ans</h4>
+                            <small class="text-muted">{{ user_data.sexe|default:"-" }}</small>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-warning">{{ user_data.niveau_physique|default:"Non défini" }}</h4>
+                            <small class="text-muted">Niveau Physique</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if needs_profile %}
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <strong>Bienvenue —</strong> Vous n'avez pas encore de profil utilisateur. Cliquez sur "Créer votre profil" pour compléter vos informations et accéder à votre dashboard personnalisé.
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- GESTION 1: INDIVIDUS & NIVEAUX -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-user-circle me-2"></i>GESTION 1: INDIVIDUS & NIVEAUX</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-info-circle text-primary me-2"></i>Informations Personnelles</h6>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <p><strong>Âge:</strong> {{ user_data.age }} ans</p>
+                                        <p><strong>Sexe:</strong> {{ user_data.sexe }}</p>
+                                        <p><strong>Poids:</strong> {{ user_data.poids }} kg</p>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <p><strong>Taille:</strong> {{ user_data.taille }} cm</p>
+                                        <p><strong>IMC:</strong> {{ user_data.imc|floatformat:1 }} ({{ user_data.categorie_imc }})</p>
+                                        <p><strong>Niveau:</strong> {{ user_data.niveau_physique }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-bullseye text-success me-2"></i>Objectif Santé</h6>
+                                <p>{{ user_data.objectif_sante|default:"Non défini" }}</p>
+
+                                <h6><i class="fas fa-chart-line text-info me-2"></i>Progression & Scores</h6>
+                                <div class="progress-section">
+                                    <div class="mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Score Physique</span>
+                                            <span>{{ user_data.score_physique|floatformat:1 }}%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: {{ user_data.score_physique }}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Score Nutritionnel</span>
+                                            <span>{{ user_data.score_nutritionnel|floatformat:1 }}%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-info" style="width: {{ user_data.score_nutritionnel }}%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Score Bien-être Global</span>
+                                            <span>{{ user_data.score_bien_etre_global|floatformat:1 }}%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-primary" style="width: {{ user_data.score_bien_etre_global }}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GESTION 2: EXERCICES & ACTIVITÉS -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-running me-2"></i>GESTION 2: EXERCICES & ACTIVITÉS</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-clock text-success me-2"></i>Dernières Activités</h6>
+                                {% if activities_data.recent_activities %}
+                                    {% for activity in activities_data.recent_activities %}
+                                    <div class="activity-item d-flex justify-content-between align-items-center py-2 border-bottom">
+                                        <div>
+                                            <strong>{{ activity.type_exercice.nom }}</strong>
+                                            <small class="text-muted d-block">{{ activity.date|date:"d/m/Y" }}</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-primary">{{ activity.duree_exercice }}min</span>
+                                            <small class="text-muted d-block">{{ activity.calories_brulées|floatformat:0 }} cal</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">Aucune activité récente</p>
+                                {% endif %}
+
+                                <h6 class="mt-3"><i class="fas fa-trophy text-warning me-2"></i>Type d'Exercice Préféré</h6>
+                                <p><span class="badge bg-success">{{ activities_data.preferred_exercise_type|default:"Non défini" }}</span></p>
+                                <p class="mb-0"><small class="text-muted">Lieu préféré: {{ activities_data.preferred_exercise_location|default:"Non spécifié" }}</small></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-fire text-danger me-2"></i>Statistiques Hebdomadaires</h6>
+                                <div class="stats-grid">
+                                    <div class="stat-item text-center">
+                                        <h3 class="text-danger">{{ activities_data.weekly_calories|floatformat:0 }}</h3>
+                                        <small class="text-muted">Calories brûlées (semaine)</small>
+                                    </div>
+                                    <div class="stat-item text-center">
+                                        <h3 class="text-info">{{ activities_data.weekly_duration|floatformat:0 }}</h3>
+                                        <small class="text-muted">Minutes d'entraînement</small>
+                                    </div>
+                                </div>
+
+                                <h6 class="mt-3"><i class="fas fa-calendar-plus text-primary me-2"></i>Prochain Entraînement</h6>
+                                <p><span class="badge bg-info">{{ activities_data.next_workout }}</span></p>
+
+                                <h6><i class="fas fa-history text-secondary me-2"></i>Historique des Performances</h6>
+                                {% if activities_data.performance_history %}
+                                    <div class="performance-chart">
+                                        {% for activity in activities_data.performance_history|slice:":3" %}
+                                        <div class="d-flex justify-content-between align-items-center py-1">
+                                            <small>{{ activity.type_exercice.nom|truncatechars:20 }}</small>
+                                            <small class="text-muted">{{ activity.calories_brulées|floatformat:0 }} cal</small>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted">Aucun historique disponible</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GESTION 3: ALIMENTATION & ALIMENTS -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-utensils me-2"></i>GESTION 3: ALIMENTATION & ALIMENTS</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-leaf text-success me-2"></i>Type de Régime</h6>
+                                <p><span class="badge bg-info">{{ nutrition_data.regime_type }}</span></p>
+
+                                <h6><i class="fas fa-chart-pie text-warning me-2"></i>Équilibre Nutritionnel</h6>
+                                <div class="nutrition-balance">
+                                    <div class="mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Protéines</span>
+                                            <span>{{ nutrition_data.avg_proteines|floatformat:1 }}g</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar bg-danger" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Glucides</span>
+                                            <span>{{ nutrition_data.avg_glucides|floatformat:1 }}g</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar bg-warning" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Lipides</span>
+                                            <span>{{ nutrition_data.avg_lipides|floatformat:1 }}g</span>
+                                        </div>
+                                        <div class="progress" style="height: 6px;">
+                                            <div class="progress-bar bg-info" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h6><i class="fas fa-exclamation-triangle text-warning me-2"></i>Alertes Nutritionnelles</h6>
+                                {% if nutrition_data.nutrition_alerts %}
+                                    {% for carence in nutrition_data.nutrition_alerts %}
+                                    <span class="badge bg-warning text-dark me-1">{{ carence }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="badge bg-success">Aucune carence détectée</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-calculator text-primary me-2"></i>Apport Calorique</h6>
+                                <h3 class="text-primary">{{ nutrition_data.apport_calorique|floatformat:0 }} kcal</h3>
+                                <small class="text-muted">Apport quotidien recommandé</small>
+
+                                <h6 class="mt-3"><i class="fas fa-clock text-success me-2"></i>Aliments Récents</h6>
+                                {% if nutrition_data.recent_foods %}
+                                    {% for food in nutrition_data.recent_foods %}
+                                    <div class="food-item d-flex justify-content-between align-items-center py-1 border-bottom">
+                                        <span>{{ food.nom }}</span>
+                                        <small class="text-muted">{{ food.calories_aliment|floatformat:0 }} cal</small>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">Aucun aliment récent</p>
+                                {% endif %}
+
+                                <h6 class="mt-3"><i class="fas fa-star text-warning me-2"></i>Recommandations</h6>
+                                {% if nutrition_data.food_recommendations %}
+                                    {% for food in nutrition_data.food_recommendations|slice:":3" %}
+                                    <div class="d-flex justify-content-between align-items-center py-1">
+                                        <small>{{ food.nom|truncatechars:25 }}</small>
+                                        <small class="badge bg-success">{{ food.score_nutritionnel|floatformat:0 }}%</small>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted">Aucune recommandation</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GESTION 4: DURABILITÉ & ROUTINES -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-leaf me-2"></i>GESTION 4: DURABILITÉ & ROUTINES</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-cloud text-info me-2"></i>Empreinte Carbone</h6>
+                                <div class="carbon-footprint">
+                                    <h3 class="text-info">{{ sustainability_data.personal_carbon_footprint|floatformat:1 }} kg CO₂</h3>
+                                    <small class="text-muted">Empreinte carbone de votre alimentation</small>
+                                </div>
+
+                                <h6 class="mt-3"><i class="fas fa-globe text-success me-2"></i>Impact Environnemental</h6>
+                                <p><span class="badge {% if sustainability_data.environmental_impact == 'Faible' %}bg-success{% else %}bg-warning{% endif %}">{{ sustainability_data.environmental_impact }}</span></p>
+
+                                <h6><i class="fas fa-tasks text-primary me-2"></i>Routines Actives</h6>
+                                {% if sustainability_data.active_routines %}
+                                    <p><strong>{{ sustainability_data.active_routines.get_frequence_display }}</strong></p>
+                                    <small class="text-muted">{{ sustainability_data.active_routines.frequence_habitude }} fois par période</small>
+                                {% else %}
+                                    <p class="text-muted">Aucune routine active</p>
+                                {% endif %}
+                                    <h6><i class="fas fa-tasks text-primary me-2"></i>Routines Actives</h6>
+                                    {% if sustainability_data.user_routine_name %}
+                                        <p><strong>{{ sustainability_data.user_routine_name }}</strong></p>
+                                        <small class="text-muted">Fréquence: {{ sustainability_data.user_routine_freq|default:"-" }}</small>
+                                    {% elif sustainability_data.active_routines %}
+                                        <p><strong>{{ sustainability_data.active_routines.get_frequence_display }}</strong></p>
+                                        <small class="text-muted">{{ sustainability_data.active_routines.frequence_habitude|default:"-" }} fois par période</small>
+                                    {% else %}
+                                        <p class="text-muted">Aucune routine active</p>
+                                    {% endif %}
+
+                                    <h6 class="mt-3"><i class="fas fa-leaf text-success me-2"></i>Type de Durabilité Préféré</h6>
+                                    <p><span class="badge bg-info">{{ sustainability_data.preferred_durabilite_type|default:"Non défini" }}</span></p>
+
+                                    <h6 class="mt-2"><i class="fas fa-clock text-secondary me-2"></i>Minutes hebdomadaires estimées</h6>
+                                    <p><strong>{{ sustainability_data.weekly_routine_minutes|default:0|floatformat:0 }}</strong> <small class="text-muted">min/semaine</small></p>
+
+                                    <h6 class="mt-2"><i class="fas fa-calendar-plus text-primary me-2"></i>Prochaine Routine</h6>
+                                    <p><span class="badge bg-light text-dark">{{ sustainability_data.next_routine|default:"À planifier" }}</span></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-section">
+                                <h6><i class="fas fa-bullseye text-success me-2"></i>Objectifs de Durabilité</h6>
+                                <p>{{ sustainability_data.sustainability_goals }}</p>
+
+                                <h6><i class="fas fa-chart-line text-info me-2"></i>Progrès Écologique</h6>
+                                <div class="progress mb-3" style="height: 10px;">
+                                    <div class="progress-bar bg-success" style="width: {{ sustainability_data.eco_progress }}%"></div>
+                                </div>
+                                <small class="text-muted">{{ sustainability_data.eco_progress|floatformat:1 }}% vers un mode de vie écologique</small>
+
+                                <h6 class="mt-3"><i class="fas fa-lightbulb text-warning me-2"></i>Suggestions d'Amélioration</h6>
+                                {% for suggestion in sustainability_data.improvement_suggestions %}
+                                <div class="suggestion-item py-1">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    <small>{{ suggestion }}</small>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions rapides pour l'utilisateur -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Actions Rapides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            {% if request.user.is_staff %}
+                            <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-outline-success w-100">
+                                <i class="fas fa-plus me-2"></i>Nouvelle Activité
+                            </a>
+                            {% else %}
+                            <a href="{% url 'activity:liste_activites' %}" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-eye me-2"></i>Voir Activités
+                            </a>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="{% url 'alimentationnutrition:ajouter_aliment' %}" class="btn btn-outline-info w-100">
+                                <i class="fas fa-utensils me-2"></i>Ajouter un Aliment
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            {% if user_data.individu %}
+                            <a href="{% url 'userprofil:modifier_individu' user_data.individu.id %}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-edit me-2"></i>Modifier Profil
+                            </a>
+                            {% else %}
+                            <a href="{% url 'userprofil:ajouter_individu' %}" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-user-plus me-2"></i>Créer Profil
+                            </a>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="{% url 'recommandation:liste_recommandations' %}" class="btn btn-outline-warning w-100">
+                                <i class="fas fa-star me-2"></i>Voir Recommandations
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GESTION 4b: Durabilités (quick access) -->
+    <div class="row mt-3">
+        <div class="col-12">
+            <div class="d-flex justify-content-center">
+                {% if request.user.is_staff %}
+                <a href="{% url 'alimentationnutrition:ajouter_durabilite' %}" class="btn btn-outline-success me-2">
+                    <i class="fas fa-plus me-2"></i>Nouvelle Durabilité
+                </a>
+                {% else %}
+                <a href="{% url 'alimentationnutrition:liste_durabilite' %}" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-leaf me-2"></i>Voir Durabilités
+                </a>
+                {% endif %}
+
+                <a href="{% url 'alimentationnutrition:liste_routines' %}" class="btn btn-outline-info">
+                    <i class="fas fa-calendar me-2"></i>Voir Routines
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.info-section {
+    margin-bottom: 20px;
+}
+
+.activity-item:hover {
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.stat-item {
+    flex: 1;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.nutrition-balance .progress {
+    margin-bottom: 10px;
+}
+
+.performance-chart {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+.food-item:hover {
+    background-color: #f8f9fa;
+    border-radius: 3px;
+}
+
+.carbon-footprint {
+    text-align: center;
+    padding: 15px;
+    background: #e3f2fd;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.suggestion-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.progress-section .progress {
+    margin-bottom: 15px;
+}
+</style>
+{% endblock %}

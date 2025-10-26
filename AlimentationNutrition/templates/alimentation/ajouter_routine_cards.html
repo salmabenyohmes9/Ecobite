@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvelle Routine - EcoBites{% endblock %}
+
+{% block header_title %}Créer une Nouvelle Routine{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Nouveau Profil de Routine</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.nom.label_tag }}
+                        {{ form.nom }}
+                        {% if form.nom.errors %}
+                            <div class="text-danger">{{ form.nom.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Nom descriptif de la routine</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.durabilite.label_tag }}
+                        {{ form.durabilite }}
+                        {% if form.durabilite.errors %}
+                            <div class="text-danger">{{ form.durabilite.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Aspect de durabilité associé</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.frequence.label_tag }}
+                        {{ form.frequence }}
+                        {% if form.frequence.errors %}
+                            <div class="text-danger">{{ form.frequence.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Fréquence d'exécution</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.duree.label_tag }}
+                        {{ form.duree }}
+                        {% if form.duree.errors %}
+                            <div class="text-danger">{{ form.duree.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Durée en minutes</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.jour_semaine.label_tag }}
+                        {{ form.jour_semaine }}
+                        {% if form.jour_semaine.errors %}
+                            <div class="text-danger">{{ form.jour_semaine.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Jour spécifique (optionnel)</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <div class="form-check">
+                            {{ form.actif }}
+                            {{ form.actif.label_tag }}
+                        </div>
+                        {% if form.actif.errors %}
+                            <div class="text-danger">{{ form.actif.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Routine active par défaut</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.description.label_tag }}
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="text-danger">{{ form.description.errors }}</div>
+                {% endif %}
+                <small class="form-text text-muted">Description détaillée de la routine</small>
+            </div>
+
+            <div class="alert alert-info">
+                <h6><i class="fas fa-lightbulb me-2"></i>Conseil</h6>
+                <p class="mb-0">
+                    Une routine quotidienne associe des pratiques éco-responsables à des aspects de durabilité
+                    spécifiques. Elle peut être programmée pour différents jours et fréquences.
+                </p>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'alimentationnutrition:liste_routines' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Créer la Routine
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

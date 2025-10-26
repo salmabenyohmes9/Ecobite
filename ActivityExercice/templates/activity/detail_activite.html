@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail Activité - EcoBites{% endblock %}
+
+{% block header_title %}Détail de l'Activité Physique{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Informations de l'Activité
+                </h5>
+                <div>
+                    {% if request.user.is_staff %}
+                    <a href="{% url 'activity:modifier_activite' activite.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-edit me-1"></i>Modifier
+                    </a>
+                    <a href="{% url 'activity:supprimer_activite' activite.id %}"
+                       class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette activité ? Cette action est irréversible.')">
+                        <i class="fas fa-trash me-1"></i>Supprimer
+                    </a>
+                    {% else %}
+                        {% if request.user.individu and activite.individu == request.user.individu %}
+                        <a href="{% url 'activity:modifier_activite' activite.id %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-edit me-1"></i>Modifier
+                        </a>
+                        <a href="{% url 'activity:supprimer_activite' activite.id %}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette activité ? Cette action est irréversible.')">
+                            <i class="fas fa-trash me-1"></i>Supprimer
+                        </a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>Individu:</th>
+                        <td>{{ activite.individu.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Type d'Exercice:</th>
+                        <td>{{ activite.type_exercice.nom }}</td>
+                    </tr>
+                    <tr>
+                        <th>Catégorie:</th>
+                        <td>
+                            <span class="badge bg-info">{{ activite.type_exercice.get_type_exercice_display }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Durée:</th>
+                        <td>{{ activite.duree_exercice }} minutes</td>
+                    </tr>
+                    <tr>
+                        <th>Intensité:</th>
+                        <td>
+                            <span class="badge
+                                {% if activite.intensite_exercice == 'faible' %}bg-success
+                                {% elif activite.intensite_exercice == 'moderee' %}bg-warning
+                                {% else %}bg-danger{% endif %}">
+                                {{ activite.get_intensite_exercice_display }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Calories Brûlées:</th>
+                        <td>
+                            <span class="h5 text-primary">{{ activite.calories_brulées }} kcal</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Date:</th>
+                        <td>{{ activite.date|date:"d/m/Y à H:i" }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Actions rapides -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-bolt me-2"></i>Actions
+                </h6>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'activity:liste_activites' %}" class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="fas fa-list me-2"></i>Retour à la liste
+                </a>
+                {% if request.user.is_staff %}
+                <a href="{% url 'activity:ajouter_activite' %}" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="fas fa-plus me-2"></i>Nouvelle activité
+                </a>
+                {% endif %}
+                {% if request.user.is_staff %}
+                <a href="{% url 'activity:liste_types_exercice' %}" class="btn btn-outline-info w-100">
+                    <i class="fas fa-cog me-2"></i>Gérer les types
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Statistiques individuelles -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="card-title mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Performance
+                </h6>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    <h4 class="text-success">{{ activite.calories_brulées }} kcal</h4>
+                    <p class="text-muted mb-0">Calories brûlées</p>
+                </div>
+
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" role="progressbar"
+                         style="width: 75%"
+                         aria-valuenow="{{ activite.duree_exercice }}" aria-valuemin="0" aria-valuemax="90">
+                        {{ activite.duree_exercice }} min
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between text-sm">
+                    <small class="text-muted">0 min</small>
+                    <small class="text-muted">90+ min</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

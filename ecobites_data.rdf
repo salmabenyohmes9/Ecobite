@@ -1,0 +1,2115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ecobite="http://example.org/ontologie_vie_durable#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/activite#113">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">76</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">500.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#77">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">39</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">246.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#scorePhysique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>score physique</rdfs:label>
+    <rdfs:comment>Score de bien-être physique sur 10</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#65">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">54</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">555.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#78">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">46</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">355.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#105">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">58</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">198.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#50">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">473.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#95">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">270.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#112">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">541.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeVegan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Régime Vegan</rdfs:label>
+    <rdfs:comment>Régime alimentaire vegan</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#135">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">415.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#120">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">68</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">178.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#45">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">397.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#43">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">532.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#117">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">56</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">407.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#empreinteCarbone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>empreinte carbone</rdfs:label>
+    <rdfs:comment>Empreinte carbone en kg CO2 équivalent</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Sophie">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Femme"/>
+    <rdfs:label>Sophie</rdfs:label>
+    <rdfs:comment>Exemple d'individu féminin</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#100">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Plan d'Exercice</rdfs:label>
+    <rdfs:comment>Plan de recommandations d'exercice</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085796249232">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label> </rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.5</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">masculin</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#51">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">369.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#142">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">29</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">496.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#132">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">514.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#99">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">263.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#119">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">77</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">399.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#102">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">76</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">591.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Protéine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Protéine</rdfs:label>
+    <rdfs:comment>Nutriment essentiel de type protéine</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#64">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">493.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#154">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">451.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeÉquilibré">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#RégimeÉquilibré"/>
+    <rdfs:label>Régime Équilibré</rdfs:label>
+    <rdfs:comment>Régime alimentaire équilibré</rdfs:comment>
+    <rdfs:comment>Exemple de régime alimentaire</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#5">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">49</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">394.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#17">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#30">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">114.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#144">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">319.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#155">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">240.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#137">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">74</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">149.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#1">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">76</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">506.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#34">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">85</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">218.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#prend_en_compte">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>prend en compte</rdfs:label>
+    <rdfs:comment>Relation indiquant que la durabilité prend en compte la saisonnalité</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#Saisonnalité"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#70">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">86</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">156.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085796222336">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>David Petit</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">175.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homme</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#9">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Yaourt nature</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">59.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">10.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3.6</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#4">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Épinards</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">23.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2.9</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3.6</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#121">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">61</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">504.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#158">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">296.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#27">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">263.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#125">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">37</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">354.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#48">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">66</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">236.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Aliment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Aliment</rdfs:label>
+    <rdfs:comment>Classe représentant les différents types d'aliments</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RecommandationHybride">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Recommandation Hybride</rdfs:label>
+    <rdfs:comment>Classe représentant les recommandations personnalisées</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#88">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">87</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">254.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#20">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">247.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#contient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>contient</rdfs:label>
+    <rdfs:comment>Relation indiquant qu'un aliment contient des nutriments</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#103">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">537.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#89">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">271.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#68">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">29</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">540.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085795960272">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label> </rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">62.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">féminin</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#20">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#6">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Saumon</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">208.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">20.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">13.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Minéral">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Minéral</rdfs:label>
+    <rdfs:comment>Nutriment essentiel de type minéral</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Extérieur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Extérieur</rdfs:label>
+    <rdfs:comment>Exercice pratiqué en extérieur</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#129">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">340.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#19">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">562.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#71">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">58</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">504.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085796221248">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>mmmm </rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">44.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">150.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">femme</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#149">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">57</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">519.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#54">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">76</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">455.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#150">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">563.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#118">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">233.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#104">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">76</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">223.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#13">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#individu_3085796237520">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">62.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">féminin</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">maintien forme</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#145">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">464.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#109">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">589.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#8">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Pain complet</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">247.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">13.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">41.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.2</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#62">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">56</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">417.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#97">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">469.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#133">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">62</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">569.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#39">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">47</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">483.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#143">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">227.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#87">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">346.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#effectue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>effectue</rdfs:label>
+    <rdfs:comment>Relation indiquant qu'un individu effectue une activité d'exercice</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#134">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">66</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">221.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScoreBienÊtre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Score Bien-Être</rdfs:label>
+    <rdfs:comment>Classe représentant les scores de bien-être d'un individu</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#147">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">47</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">266.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#40">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">277.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#141">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">83</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">221.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#11">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#objectifSanté">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>objectif santé</rdfs:label>
+    <rdfs:comment>Objectif de santé de l'individu</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#152">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">79</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">526.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#appartient_à">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>appartient à</rdfs:label>
+    <rdfs:comment>Relation indiquant qu'un aliment appartient à un type d'alimentation</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#11">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">69</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">158.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#73">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">59</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">182.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#aliment_3085796238480">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Saumon</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">208.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">25.0</ecobite:protéines>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">12.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#55">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">58</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">283.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#17">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">285.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#28">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">471.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanDurable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Plan Durable</rdfs:label>
+    <rdfs:comment>Plan de recommandations durables</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#85">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">188.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#42">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">57</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">157.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#1">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Alice Duponttt</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">284</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">65.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">168.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">femme</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amélioration fitness</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#16">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085795879760">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Alice Duponttt</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">284</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">65.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">168.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">femme</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#84">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">139.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#49">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">66</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">594.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#47">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">489.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#10">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">46</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">401.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#18">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:comment>Ontologie modélisant les liens entre l'alimentation, les habitudes de vie, l'activité physique et la durabilité environnementale</rdfs:comment>
+    <rdfs:label>Ontologie Vie Durable</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#6">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">51</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">509.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#8">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#7">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Riz complet</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">111.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2.6</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">23.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.9</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#59">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">87</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">545.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#15">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">445.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#56">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">206.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#69">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">81</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">356.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#106">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">405.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#aliment_3085796207856">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Brocoli</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">34.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2.8</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">7.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#80">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">479.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#107">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">49</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">495.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#127">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">377.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085796350544">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label> </rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">62.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">féminin</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#101">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">520.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#98">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">71</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">103.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#72">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">59</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">204.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#25">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">74</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">245.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#46">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">549.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#159">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">382.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#DurabilitéLifestyle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Durabilité Lifestyle</rdfs:label>
+    <rdfs:comment>Classe représentant l'impact environnemental des habitudes de vie</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#130">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">53</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">314.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#108">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">29</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">579.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#37">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">79</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">306.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#18">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">574.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#91">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">62</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">457.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#4">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">86</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">207.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085769264272">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Bob Martin</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">80.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homme</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#23">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">82</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">490.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#14">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#60">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">464.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#taille">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>taille</rdfs:label>
+    <rdfs:comment>Taille de l'individu en centimètres</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#111">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">78</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">250.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#153">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">51</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">382.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Lipide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Lipide</rdfs:label>
+    <rdfs:comment>Nutriment essentiel de type lipide</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#saisonnalité">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>saisonnalité</rdfs:label>
+    <rdfs:comment>Saison de disponibilité de l'aliment</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#75">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">89</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">569.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#160">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">51</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">238.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#44">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">43</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">194.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#52">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">67</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">507.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#individu_2371262312000">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.5</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">masculin</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">perte de poids</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#individu_1317038927424">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.5</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">masculin</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">perte de poids</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#12">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#reçoit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>reçoit</rdfs:label>
+    <rdfs:comment>Relation indiquant qu'un individu reçoit des recommandations</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#caloriesAliment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>calories aliment</rdfs:label>
+    <rdfs:comment>Nombre de calories par 100g d'aliment</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScorePhysique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Score Physique</rdfs:label>
+    <rdfs:comment>Score de bien-être physique</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#58">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">185.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeVégétarien">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Régime Végétarien</rdfs:label>
+    <rdfs:comment>Régime alimentaire végétarien</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#67">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">87</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">570.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#26">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">62</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">134.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#162">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de mmmm</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1000.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085796249536">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label> </rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">62.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">féminin</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#protéines">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>protéines</rdfs:label>
+    <rdfs:comment>Teneur en protéines par 100g d'aliment</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/score#3">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:label>Score de Claire Bernard</rdfs:label>
+    <ecobite:scorePhysique rdf:datatype="http://www.w3.org/2001/XMLSchema#float">64.98545623682493</ecobite:scorePhysique>
+    <ecobite:scoreNutritionnel rdf:datatype="http://www.w3.org/2001/XMLSchema#float">69.14154493812543</ecobite:scoreNutritionnel>
+    <ecobite:individu rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#intensitéExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>intensité exercice</rdfs:label>
+    <rdfs:comment>Intensité de l'exercice (faible, modérée, élevée)</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#caloriesBrûlées">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>calories brûlées</rdfs:label>
+    <rdfs:comment>Nombre de calories brûlées pendant l'exercice</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#5">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Poulet</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">31.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">3.6</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#115">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">73</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">246.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#22">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">340.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#10">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Fromage</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">402.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">25.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.3</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">33.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#31">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">448.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/score#4">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:label>Score de David Petit</rdfs:label>
+    <ecobite:scorePhysique rdf:datatype="http://www.w3.org/2001/XMLSchema#float">65.29123667429359</ecobite:scorePhysique>
+    <ecobite:scoreNutritionnel rdf:datatype="http://www.w3.org/2001/XMLSchema#float">57.877385303959024</ecobite:scoreNutritionnel>
+    <ecobite:individu rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#146">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">388.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#5">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>mmmm</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">44.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">150.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">femme</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fffff</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#TypeExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Type Exercice</rdfs:label>
+    <rdfs:comment>Classe représentant les types d'exercices physiques</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanNutritionnel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Plan Nutritionnel</rdfs:label>
+    <rdfs:comment>Plan de recommandations nutritionnelles</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#86">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">58</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">583.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Pomme">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Fruit"/>
+    <rdfs:label>Pomme</rdfs:label>
+    <rdfs:comment>Exemple d'aliment fruit</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Femme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Femme</rdfs:label>
+    <rdfs:comment>Sous-classe d'Individu représentant une femme</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#93">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">335.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#duréeExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>durée exercice</rdfs:label>
+    <rdfs:comment>Durée de l'exercice en minutes</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#AlimentsDeSaison">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Aliments de Saison</rdfs:label>
+    <rdfs:comment>Consommation d'aliments de saison</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#4">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>David Petit</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">31</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">175.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homme</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prise de masse</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#9">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">83</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">408.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#114">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">224.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#NutrimentEssentiel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Nutriment Essentiel</rdfs:label>
+    <rdfs:comment>Classe représentant les nutriments essentiels pour la santé</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#29">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">499.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#24">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">56</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">410.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Claire Bernard</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">55.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.04</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">femme</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maintien santé</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#148">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">119.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#74">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">49</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">403.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#aliment_1317038927088">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Brocoli</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">34.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2.8</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">7.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.4</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#19">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Mustapha">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Homme"/>
+    <rdfs:label>Mustapha</rdfs:label>
+    <rdfs:comment>Exemple d'individu masculin</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ProduitLaitier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Produit Laitier</rdfs:label>
+    <rdfs:comment>Aliment de type produit laitier</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Fruit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Fruit</rdfs:label>
+    <rdfs:comment>Aliment de type fruit</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#6">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Claire Bernard</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">55.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.04</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homme</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">jjjjjjjj</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#suit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>suit</rdfs:label>
+    <rdfs:comment>Relation indiquant qu'un individu suit un type d'alimentation</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#83">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">264.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#individu_2371262324944">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">62.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">féminin</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">maintien forme</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#61">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">89</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#66">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">76</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">356.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#poids">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>poids</rdfs:label>
+    <rdfs:comment>Poids de l'individu en kilogrammes</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#36">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">59</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">144.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#161">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">5.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#aliment_3085796236880">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Pomme</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">52.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.3</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">14.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#aliment_1317038957712">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Saumon</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">208.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">25.0</ecobite:protéines>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">12.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/score#2">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:label>Score de Bob Martin</rdfs:label>
+    <ecobite:scorePhysique rdf:datatype="http://www.w3.org/2001/XMLSchema#float">85.76136384239942</ecobite:scorePhysique>
+    <ecobite:scoreNutritionnel rdf:datatype="http://www.w3.org/2001/XMLSchema#float">86.42606686687711</ecobite:scoreNutritionnel>
+    <ecobite:individu rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#combine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>combine</rdfs:label>
+    <rdfs:comment>Relation indiquant qu'une recommandation combine différents aspects</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#lipides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>lipides</rdfs:label>
+    <rdfs:comment>Teneur en lipides par 100g d'aliment</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#3">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Carotte</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">41.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.9</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">10.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#7">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">69</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">559.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#14">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">261.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#2">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">37</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">207.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Individu">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Individu</rdfs:label>
+    <rdfs:comment>Classe représentant un individu avec ses caractéristiques personnelles et ses habitudes de vie</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#individu_3085796208192">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.5</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">masculin</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">perte de poids</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#glucides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>glucides</rdfs:label>
+    <rdfs:comment>Teneur en glucides par 100g d'aliment</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#131">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">37</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">179.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085795879504">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label> </rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.5</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">masculin</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#163">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2222.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Saisonnalité">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Saisonnalité</rdfs:label>
+    <rdfs:comment>Classe représentant la saisonnalité des aliments</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085796131568">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label> </rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">75.5</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">masculin</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#140">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">78</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">292.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#63">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">41</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">293.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085798278928">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Claire Bernard</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">55.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.04</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homme</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Vitamine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Vitamine</rdfs:label>
+    <rdfs:comment>Nutriment essentiel de type vitamine</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#126">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">63</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">134.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#136">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">83</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">333.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#21">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">158.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#156">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">62</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">307.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#âge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>âge</rdfs:label>
+    <rdfs:comment>Âge de l'individu en années</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#122">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">400.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#92">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">82</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">335.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#38">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">81</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">600.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#3085795960032">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Claire Bernard</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">55.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.04</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">femme</ecobite:sexe>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#76">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">67</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">528.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#sexe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>sexe</rdfs:label>
+    <rdfs:comment>Sexe de l'individu</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#35">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">311.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#151">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">84</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">204.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/score#1">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:label>Score de Alice Duponttt</rdfs:label>
+    <ecobite:scorePhysique rdf:datatype="http://www.w3.org/2001/XMLSchema#float">60.150423852471974</ecobite:scorePhysique>
+    <ecobite:scoreNutritionnel rdf:datatype="http://www.w3.org/2001/XMLSchema#float">57.076696835460815</ecobite:scoreNutritionnel>
+    <ecobite:individu rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#110">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Claire Bernard</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">415.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Céréale">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Céréale</rdfs:label>
+    <rdfs:comment>Aliment de type céréale</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#124">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">446.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#15">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>fruit</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">222.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">200.0</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#2">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Banane</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">89.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1.1</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">23.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.3</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#81">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">579.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScoreNutritionnel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Score Nutritionnel</rdfs:label>
+    <rdfs:comment>Score de bien-être nutritionnel</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#16">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">81</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">355.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#79">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">82</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">303.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/aliment#1">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Pomme</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">52.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.3</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">14.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Brocoli">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Légume"/>
+    <rdfs:label>Brocoli</rdfs:label>
+    <rdfs:comment>Exemple d'aliment légume</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#32">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">552.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intense</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#aliment_1317038956112">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:label>Pomme</rdfs:label>
+    <ecobite:caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#float">52.0</ecobite:caloriesAliment>
+    <ecobite:protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.3</ecobite:protéines>
+    <ecobite:glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">14.0</ecobite:glucides>
+    <ecobite:lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.2</ecobite:lipides>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/individu#2">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:label>Bob Martin</rdfs:label>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">80.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">180.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">homme</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Perte de poids</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#FaibleEmpreinteCarbone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Faible Empreinte Carbone</rdfs:label>
+    <rdfs:comment>Habitudes de vie à empreinte carbone</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ViandePoisson">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Viande et Poisson</rdfs:label>
+    <rdfs:comment>Aliment de type viande ou poisson</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#116">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">558.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#128">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">102.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#CourseÀPied">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Extérieur"/>
+    <rdfs:label>Course à Pied</rdfs:label>
+    <rdfs:comment>Exemple d'exercice extérieur</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#41">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">87</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">472.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#scoreNutritionnel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>score nutritionnel</rdfs:label>
+    <rdfs:comment>Score de bien-être nutritionnel sur 10</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#138">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">405.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#53">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">552.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#3">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">588.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#13">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">251.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#82">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">58</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">504.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#123">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Alice Duponttt</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">47</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">469.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#individu_1317038956752">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <ecobite:âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</ecobite:âge>
+    <ecobite:poids rdf:datatype="http://www.w3.org/2001/XMLSchema#float">62.0</ecobite:poids>
+    <ecobite:taille rdf:datatype="http://www.w3.org/2001/XMLSchema#float">165.0</ecobite:taille>
+    <ecobite:sexe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">féminin</ecobite:sexe>
+    <ecobite:objectifSanté rdf:datatype="http://www.w3.org/2001/XMLSchema#string">maintien forme</ecobite:objectifSanté>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Alimentation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Alimentation</rdfs:label>
+    <rdfs:comment>Classe représentant les différents types de régimes alimentaires</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#157">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">67</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">197.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#33">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de David Petit</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">78</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">331.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#57">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">49</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">217.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Glucide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Glucide</rdfs:label>
+    <rdfs:comment>Nutriment essentiel de type glucide</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Légume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Légume</rdfs:label>
+    <rdfs:comment>Aliment de type légume</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Intérieur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Intérieur</rdfs:label>
+    <rdfs:comment>Exercice pratiqué en intérieur</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#96">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">163.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#139">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">559.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#12">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">137.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeHyperprotéiné">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Régime Hyperprotéiné</rdfs:label>
+    <rdfs:comment>Régime alimentaire riche en protéines</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Homme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Homme</rdfs:label>
+    <rdfs:comment>Sous-classe d'Individu représentant un homme</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#94">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">63</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">297.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moderee</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/activite#90">
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:label>Activité de Bob Martin</rdfs:label>
+    <ecobite:duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">47</ecobite:duréeExercice>
+    <ecobite:caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#float">305.0</ecobite:caloriesBrûlées>
+    <ecobite:intensitéExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#string">faible</ecobite:intensitéExercice>
+    <ecobite:effectue rdf:resource="http://example.org/individu#2"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://example.org/ontologie_vie_durable#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#glucides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Teneur en glucides par 100g d'aliment</rdfs:comment>
+    <rdfs:label>glucides</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#apportQuotidienRecommandé">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#ÉquilibreNutritif"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Apport quotidien recommandé en grammes ou unités</rdfs:comment>
+    <rdfs:label>apport quotidien recommandé</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Femme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:comment>Sous-classe d'Individu représentant une femme</rdfs:comment>
+    <rdfs:label>Femme</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#protéines">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Teneur en protéines par 100g d'aliment</rdfs:comment>
+    <rdfs:label>protéines</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ÉquilibreNutritif">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant l'équilibre nutritionnel</rdfs:comment>
+    <rdfs:label>Équilibre Nutritif</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Saumon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ViandePoisson"/>
+    <appartient_à rdf:resource="http://example.org/ontologie_vie_durable#RégimeÉquilibré"/>
+    <caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">208.0</caloriesAliment>
+    <glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</glucides>
+    <lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</lipides>
+    <protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</protéines>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#TypeExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant le lieu de pratique de l'exercice</rdfs:comment>
+    <rdfs:label>Exercice</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#lipides">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Teneur en lipides par 100g d'aliment</rdfs:comment>
+    <rdfs:label>lipides</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#vitamineC">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Teneur en vitamine C en mg</rdfs:comment>
+    <rdfs:label>vitamine C</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#reçoit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+    <rdfs:comment>Relation indiquant qu'un individu reçoit des recommandations</rdfs:comment>
+    <rdfs:label>reçoit</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Sophie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Femme"/>
+    <effectue rdf:resource="http://example.org/ontologie_vie_durable#YogaSophie"/>
+    <reçoit rdf:resource="http://example.org/ontologie_vie_durable#PlanPersonnaliséSophie"/>
+    <suit rdf:resource="http://example.org/ontologie_vie_durable#RégimeVégétarien"/>
+    <objectifSanté>maintien forme</objectifSanté>
+    <poids rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">62.0</poids>
+    <sexe>féminin</sexe>
+    <taille rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">165.0</taille>
+    <âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</âge>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Saisonnalité">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant la saisonnalité des aliments</rdfs:comment>
+    <rdfs:label>Saisonnalité</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ViandePoisson">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:comment>Aliment de type viande ou poisson</rdfs:comment>
+    <rdfs:label>Viande et Poisson</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:comment>Ontologie modélisant les liens entre l'alimentation, les habitudes de vie, l'activité physique et la durabilité environnementale</rdfs:comment>
+    <rdfs:label>Ontologie Vie Durable</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeVegan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+    <rdfs:comment>Régime alimentaire vegan</rdfs:comment>
+    <rdfs:label>Régime Vegan</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Glucide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+    <rdfs:comment>Nutriment essentiel de type glucide</rdfs:comment>
+    <rdfs:label>Glucide</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanNutritionnel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+    <rdfs:comment>Plan de recommandations nutritionnelles</rdfs:comment>
+    <rdfs:label>Plan Nutritionnel</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#CourseÀPied">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Extérieur"/>
+    <caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">350.0</caloriesBrûlées>
+    <duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</duréeExercice>
+    <intensitéExercice>modérée</intensitéExercice>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#âge">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment>Âge de l'individu en années</rdfs:comment>
+    <rdfs:label>âge</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#FaibleEmpreinteMustapha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#FaibleEmpreinteCarbone"/>
+    <empreinteCarbone rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</empreinteCarbone>
+    <saisonnalité>toute l'année</saisonnalité>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#taille">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Taille de l'individu en centimètres</rdfs:comment>
+    <rdfs:label>taille</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Protéine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+    <rdfs:comment>Nutriment essentiel de type protéine</rdfs:comment>
+    <rdfs:label>Protéine</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ApportMicroNutrimentsSophie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ApportMicroNutriments"/>
+    <apportQuotidienRecommandé rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">800.0</apportQuotidienRecommandé>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Céréale">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:comment>Aliment de type céréale</rdfs:comment>
+    <rdfs:label>Céréale</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#combine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#ÉquilibreNutritif"/>
+    <rdfs:comment>Relation indiquant qu'une recommandation combine la durabilité</rdfs:comment>
+    <rdfs:comment>Relation indiquant qu'une recommandation combine un équilibre nutritif</rdfs:comment>
+    <rdfs:label>combine</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Intérieur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:comment>Exercice pratiqué en intérieur</rdfs:comment>
+    <rdfs:label>Intérieur</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Légume">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:comment>Aliment de type légume</rdfs:comment>
+    <rdfs:label>Légume</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScoreBienÊtre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant les scores de bien-être d'un individu</rdfs:comment>
+    <rdfs:label>Score de Bien-Être</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Homme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:comment>Sous-classe d'Individu représentant un homme</rdfs:comment>
+    <rdfs:label>Homme</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#contient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+    <rdfs:comment>Relation indiquant qu'un aliment contient des nutriments</rdfs:comment>
+    <rdfs:label>contient</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#caloriesBrûlées">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Nombre de calories brûlées pendant l'exercice</rdfs:comment>
+    <rdfs:label>calories brûlées</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#scoreNutritionnel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Score de bien-être nutritionnel sur 10</rdfs:comment>
+    <rdfs:label>score nutritionnel</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+    <rdfs:comment>Plan de recommandations d'exercice</rdfs:comment>
+    <rdfs:label>Plan d'Exercice</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#caloriesAliment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Nombre de calories par 100g d'aliment</rdfs:comment>
+    <rdfs:label>calories aliment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#scorePhysique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Score de bien-être physique sur 10</rdfs:comment>
+    <rdfs:label>score physique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#sexe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Sexe de l'individu</rdfs:comment>
+    <rdfs:label>sexe</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Extérieur">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:comment>Exercice pratiqué en extérieur</rdfs:comment>
+    <rdfs:label>Extérieur</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ApportÉnergétiqueMustapha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ApportÉnergétique"/>
+    <apportQuotidienRecommandé rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2500.0</apportQuotidienRecommandé>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScoreNutritionnelMustapha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScoreNutritionnel"/>
+    <scoreNutritionnel rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.8</scoreNutritionnel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#duréeExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment>Durée de l'exercice en minutes</rdfs:comment>
+    <rdfs:label>durée exercice</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScorePhysiqueMustapha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScorePhysique"/>
+    <scorePhysique rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.5</scorePhysique>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScoreNutritionnel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:comment>Score de bien-être nutritionnel</rdfs:comment>
+    <rdfs:label>Score Nutritionnel</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#AlimentsSaisonSophie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#AlimentsDeSaison"/>
+    <empreinteCarbone rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.8</empreinteCarbone>
+    <saisonnalité>printemps-été</saisonnalité>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#prend_en_compte">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#Saisonnalité"/>
+    <rdfs:comment>Relation indiquant que la durabilité prend en compte l'empreinte carbone</rdfs:comment>
+    <rdfs:comment>Relation indiquant que la durabilité prend en compte la saisonnalité</rdfs:comment>
+    <rdfs:label>prend en compte</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#suit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+    <rdfs:comment>Relation indiquant qu'un individu suit un type d'alimentation</rdfs:comment>
+    <rdfs:label>suit</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#YogaSophie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Intérieur"/>
+    <caloriesBrûlées rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">150.0</caloriesBrûlées>
+    <duréeExercice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</duréeExercice>
+    <intensitéExercice>faible</intensitéExercice>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Vitamine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+    <rdfs:comment>Nutriment essentiel de type vitamine</rdfs:comment>
+    <rdfs:label>Vitamine</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RecommandationHybride">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant les recommandations personnalisées</rdfs:comment>
+    <rdfs:label>Recommandation</rdfs:label>
+    <owl:backwardCompatibleWith>Recommandation</owl:backwardCompatibleWith>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#VitamineCBrocoli">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Vitamine"/>
+    <vitamineC rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">89.2</vitamineC>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Mustapha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Homme"/>
+    <effectue rdf:resource="http://example.org/ontologie_vie_durable#CourseÀPied"/>
+    <reçoit rdf:resource="http://example.org/ontologie_vie_durable#PlanPersonnaliséMustapha"/>
+    <suit rdf:resource="http://example.org/ontologie_vie_durable#RégimeÉquilibré"/>
+    <objectifSanté>perte de poids</objectifSanté>
+    <poids rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">75.5</poids>
+    <sexe>masculin</sexe>
+    <taille rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">180.0</taille>
+    <âge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</âge>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#intensitéExercice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Intensité de l'exercice (faible, modérée, élevée)</rdfs:comment>
+    <rdfs:label>intensité exercice</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanPersonnaliséMustapha">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#PlanNutritionnel"/>
+    <combine rdf:resource="http://example.org/ontologie_vie_durable#ApportÉnergétiqueMustapha"/>
+    <combine rdf:resource="http://example.org/ontologie_vie_durable#FaibleEmpreinteMustapha"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Pomme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Fruit"/>
+    <appartient_à rdf:resource="http://example.org/ontologie_vie_durable#RégimeÉquilibré"/>
+    <contient rdf:resource="http://example.org/ontologie_vie_durable#VitamineCPomme"/>
+    <caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">52.0</caloriesAliment>
+    <glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.0</glucides>
+    <lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.2</lipides>
+    <protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</protéines>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeVégétarien">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#RégimeVégétarien"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+    <rdfs:comment>Régime alimentaire végétarien</rdfs:comment>
+    <rdfs:label>Régime Végétarien</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#effectue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#TypeExercice"/>
+    <rdfs:comment>Relation indiquant qu'un individu effectue une activité d'exercice</rdfs:comment>
+    <rdfs:label>effectue</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ApportÉnergétique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#ÉquilibreNutritif"/>
+    <rdfs:comment>Apport énergétique quotidien</rdfs:comment>
+    <rdfs:label>Apport Énergétique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Fruit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:comment>Aliment de type fruit</rdfs:comment>
+    <rdfs:label>Fruit</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeÉquilibré">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#RégimeÉquilibré"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+    <rdfs:comment>Régime alimentaire équilibré</rdfs:comment>
+    <rdfs:label>Régime Équilibré</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ProduitLaitier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:comment>Aliment de type produit laitier</rdfs:comment>
+    <rdfs:label>Produit Laitier</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#appartient_à">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Aliment"/>
+    <rdfs:range rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+    <rdfs:comment>Relation indiquant qu'un aliment appartient à un type d'alimentation</rdfs:comment>
+    <rdfs:label>appartient à</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#objectifSanté">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Objectif de santé de l'individu</rdfs:comment>
+    <rdfs:label>objectif santé</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#saisonnalité">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment>Saison de disponibilité de l'aliment</rdfs:comment>
+    <rdfs:label>saisonnalité</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Minéral">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+    <rdfs:comment>Nutriment essentiel de type minéral</rdfs:comment>
+    <rdfs:label>Minéral</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanPersonnaliséSophie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#PlanExercice"/>
+    <combine rdf:resource="http://example.org/ontologie_vie_durable#AlimentsSaisonSophie"/>
+    <combine rdf:resource="http://example.org/ontologie_vie_durable#ApportMicroNutrimentsSophie"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScorePhysique">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#ScoreBienÊtre"/>
+    <rdfs:comment>Score de bien-être physique</rdfs:comment>
+    <rdfs:label>Score Physique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Brocoli">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Légume"/>
+    <appartient_à rdf:resource="http://example.org/ontologie_vie_durable#RégimeVégétarien"/>
+    <contient rdf:resource="http://example.org/ontologie_vie_durable#VitamineCBrocoli"/>
+    <caloriesAliment rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">34.0</caloriesAliment>
+    <glucides rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.0</glucides>
+    <lipides rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</lipides>
+    <protéines rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.8</protéines>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Alimentation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant les différents types de régimes alimentaires</rdfs:comment>
+    <rdfs:label>Alimentation</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Aliment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant les différents types d'aliments</rdfs:comment>
+    <rdfs:label>Aliment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#poids">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#Individu"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Poids de l'individu en kilogrammes</rdfs:comment>
+    <rdfs:label>poids</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#empreinteCarbone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    <rdfs:comment>Empreinte carbone en kg CO2 équivalent</rdfs:comment>
+    <rdfs:label>empreinte carbone</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ApportMicroNutriments">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#ÉquilibreNutritif"/>
+    <rdfs:comment>Apport en micro-nutriments</rdfs:comment>
+    <rdfs:label>Apport Micro-Nutriments</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#NutrimentEssentiel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant les nutriments essentiels pour la santé</rdfs:comment>
+    <rdfs:label>Nutriment Essentiel</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#FaibleEmpreinteCarbone">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+    <rdfs:comment>Habitudes de vie à empreinte carbone</rdfs:comment>
+    <rdfs:label>Empreinte Carbone</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#PlanDurable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#RecommandationHybride"/>
+    <rdfs:comment>Plan de recommandations durables</rdfs:comment>
+    <rdfs:label>Plan Durable</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScorePhysiqueSophie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScorePhysique"/>
+    <scorePhysique rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.2</scorePhysique>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#RégimeHyperprotéiné">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#Alimentation"/>
+    <rdfs:comment>Régime alimentaire riche en protéines</rdfs:comment>
+    <rdfs:label>Régime Hyperprotéiné</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Lipide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#NutrimentEssentiel"/>
+    <rdfs:comment>Nutriment essentiel de type lipide</rdfs:comment>
+    <rdfs:label>Lipide</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#Individu">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant un individu avec ses caractéristiques personnelles et ses habitudes de vie</rdfs:comment>
+    <rdfs:label>Individu</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#ScoreNutritionnelSophie">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#ScoreNutritionnel"/>
+    <scoreNutritionnel rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.5</scoreNutritionnel>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#DurabilitéLifestyle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Classe représentant l'impact environnemental des habitudes de vie</rdfs:comment>
+    <rdfs:label>Durabilité Lifestyle</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#VitamineCPomme">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://example.org/ontologie_vie_durable#Vitamine"/>
+    <vitamineC rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.6</vitamineC>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontologie_vie_durable#AlimentsDeSaison">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://example.org/ontologie_vie_durable#DurabilitéLifestyle"/>
+    <rdfs:comment>Consommation d'aliments de saison</rdfs:comment>
+    <rdfs:label>Aliments de Saison</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

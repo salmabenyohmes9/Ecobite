@@ -1,0 +1,120 @@
+<div class="d-flex flex-column p-3">
+    <div class="text-center mb-4">
+        <h4 class="text-white">
+            <i class="fas fa-leaf me-2"></i>
+            EcoBites
+        </h4>
+        <p class="text-light small">Santé & Durabilité</p>
+    </div>
+
+    <ul class="nav nav-pills flex-column">
+        <li class="nav-item">
+            <a href="{% url 'home' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                <i class="fas fa-tachometer-alt me-2"></i>
+                Dashboard
+            </a>
+        </li>
+
+        {% if request.user.is_staff %}
+            <!-- Admin: full management menu -->
+            <li class="nav-item">
+                <a href="{% url 'userprofil:liste_individus' %}" class="nav-link {% if 'userprofil' in request.path %}active{% endif %}">
+                    <i class="fas fa-users me-2"></i>
+                    Profils Utilisateurs
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'activity:liste_activites' %}" class="nav-link {% if 'activity' in request.path %}active{% endif %}">
+                    <i class="fas fa-running me-2"></i>
+                    Activités Physiques
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'alimentationnutrition:liste_aliments' %}" class="nav-link {% if 'alimentation' in request.path %}active{% endif %}">
+                    <i class="fas fa-utensils me-2"></i>
+                    Alimentation
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'alimentationnutrition:home_durabilite' %}" class="nav-link {% if 'durabilite' in request.path %}active{% endif %}">
+                    <i class="fas fa-globe-europe me-2"></i>
+                    Durabilité
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'recommandation:liste_recommandations' %}" class="nav-link {% if 'recommandation' in request.path %}active{% endif %}">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Recommandations
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'ontologie:index' %}" class="nav-link {% if 'ontologie' in request.path %}active{% endif %}">
+                    <i class="fas fa-project-diagram me-2"></i>
+                    Ontologie RDF
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'ontologie:sparql_interface' %}" class="nav-link {% if 'sparql' in request.path %}active{% endif %}">
+                    <i class="fas fa-search me-2"></i>
+                    Requêtes SPARQL
+                </a>
+            </li>
+
+            <li class="nav-item mt-4">
+                <a href="{% url 'admin:index' %}" class="nav-link" target="_blank">
+                    <i class="fas fa-cog me-2"></i>
+                    Administration
+                </a>
+            </li>
+        {% else %}
+            <!-- Regular user: simplified, user-focused menu -->
+            <li class="nav-item">
+                {% if request.user.individu %}
+                    <a href="{% url 'userprofil:detail_individu' request.user.individu.id %}" class="nav-link {% if 'userprofil' in request.path %}active{% endif %}">
+                        <i class="fas fa-user me-2"></i>
+                        Mon Profil
+                    </a>
+                {% else %}
+                    <a href="{% url 'userprofil:ajouter_individu' %}" class="nav-link">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Créer Profil
+                    </a>
+                {% endif %}
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'activity:liste_activites' %}" class="nav-link {% if 'activity' in request.path %}active{% endif %}">
+                    <i class="fas fa-running me-2"></i>
+                    Mes Activités
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'alimentationnutrition:liste_aliments' %}" class="nav-link {% if 'alimentation' in request.path %}active{% endif %}">
+                    <i class="fas fa-utensils me-2"></i>
+                    Alimentation
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'alimentationnutrition:home_durabilite' %}" class="nav-link {% if 'durabilite' in request.path %}active{% endif %}">
+                    <i class="fas fa-globe-europe me-2"></i>
+                    Durabilité
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{% url 'recommandation:liste_recommandations' %}" class="nav-link {% if 'recommandation' in request.path %}active{% endif %}">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Recommandations
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+</div>

@@ -1,0 +1,536 @@
+{% extends 'base.html' %}
+
+{% block title %}Interface SPARQL - EcoBites{% endblock %}
+
+{% block header_title %}Interface SPARQL - Requêtes RDF{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/material.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.css">
+<style>
+.sparql-editor {
+    border: 1px solid #ddd;
+    font-family: 'Courier New', monospace;
+    min-height: 300px;
+}
+.results-container {
+    max-height: 500px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+}
+.query-examples {
+    cursor: pointer;
+}
+.query-examples:hover {
+    background-color: #f8f9fa;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-code me-2"></i>Interface SPARQL - Requêtes sur l'Ontologie RDF</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-info-circle me-2"></i>À propos de SPARQL</h6>
+                    <p class="mb-0">
+                        SPARQL (SPARQL Protocol and RDF Query Language) est le langage standard pour interroger les données RDF.
+                        Utilisez cette interface pour explorer les données de l'application EcoBites selon votre ontologie de vie durable.
+                    </p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6><i class="fas fa-edit me-2"></i>Éditeur de Requêtes SPARQL</h6>
+                        <form id="sparql-form">
+                            {% csrf_token %}
+                            <textarea id="sparql-editor" name="sparql_query" class="form-control sparql-editor">PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Requête simple : Lister les individus avec IMC
+SELECT ?individu ?nom ?poids ?taille
+WHERE {
+    ?individu rdf:type <http://example.org/ontologie_vie_durable#Individu> .
+    ?individu rdfs:label ?nom .
+    ?individu <http://example.org/ontologie_vie_durable#poids> ?poids .
+    ?individu <http://example.org/ontologie_vie_durable#taille> ?taille .
+}
+ORDER BY ?nom</textarea>
+
+                            <div class="mt-3">
+                                <button type="button" class="btn btn-success" onclick="loadDefaultQuery()">
+                                    <i class="fas fa-play me-2"></i>Exécuter la Requête
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="clear-results">
+                                    <i class="fas fa-trash me-2"></i>Effacer les Résultats
+                                </button>
+                                <button type="button" class="btn btn-warning" onclick="loadDefaultQuery()">
+                                    <i class="fas fa-refresh me-2"></i>Recharger Requête Propre
+                                </button>
+                                <div class="btn-group float-end">
+                                    <button type="button" class="btn btn-outline-info dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fas fa-list me-2"></i>Requêtes Prédéfinies
+                                    </button>
+                                    <ul class="dropdown-menu" id="predefined-queries">
+                                        <!-- Les requêtes prédéfinies seront chargées dynamiquement -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-md-4">
+                        <h6><i class="fas fa-book me-2"></i>Guide SPARQL Rapide</h6>
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <div class="alert alert-info small">
+                                    <h6><i class="fas fa-info-circle me-2"></i>Guide SPARQL</h6>
+                                    <p class="mb-2"><strong>Format requis:</strong> Commencez par <code>PREFIX ecobite: &lt;http://example.org/ontologie_vie_durable#&gt;</code></p>
+                                    <p class="mb-1">✅ <strong>Exemples:</strong> Utilisez les "Requêtes Prédéfinies" pour des requêtes correctes.</p>
+                                    <p class="mb-0">📊 L'interface calcule automatiquement l'IMC et les catégories quand les données poids/taille sont présentes.</p>
+                                </div>
+
+                                <h6>Namespaces disponibles :</h6>
+                                <ul class="list-unstyled small">
+                                    <li><code>ecobite:</code> - <code>&lt;http://example.org/ontologie_vie_durable#&gt;</code></li>
+                                    <li><code>rdf:</code> - <code>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</code></li>
+                                    <li><code>rdfs:</code> - <code>&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</code></li>
+                                    <li><code>owl:</code> - <code>&lt;http://www.w3.org/2002/07/owl#&gt;</code></li>
+                                    <li><code>xsd:</code> - <code>&lt;http://www.w3.org/2001/XMLSchema#&gt;</code></li>
+                                </ul>
+
+                                <h6>Classes principales :</h6>
+                                <ul class="list-unstyled small">
+                                    <li><code>ecobite:Individu</code></li>
+                                    <li><code>ecobite:Aliment</code></li>
+                                    <li><code>ecobite:TypeExercice</code></li>
+                                    <li><code>ecobite:ScoreBienÊtre</code></li>
+                                </ul>
+
+                                <h6>📊 Exemples de Requêtes :</h6>
+                                <div class="small">
+                                    <p><strong>IMC côté serveur :</strong></p>
+                                    <pre><code>SELECT ?individu ?nom ?poids ?taille
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    ?individu ecobite:poids ?poids .
+    ?individu ecobite:taille ?taille .
+}</code></pre>
+
+                                    <p><strong>Formule IMC :</strong> poids (kg) / [taille (cm) / 100]²</p>
+                                    <p><strong>Catégories :</strong> &lt;18.5 (Maigreur), 18.5-25 (Normal), 25-30 (Surpoids), &gt;30 (Obésité)</p>
+                                </div>
+
+                                <div class="mt-3">
+                                    <p class="small text-muted mb-2"><strong>💡 Astuce:</strong> Utilisez les "Requêtes Prédéfinies" ci-dessus pour des exemples de requêtes prêtes à l'emploi !</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h6><i class="fas fa-table me-2"></i>Résultats</h6>
+                    <div id="results-container" class="results-container" style="display: none;">
+                        <div id="loading-spinner" class="text-center" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p class="text-muted mt-2">Exécution de la requête SPARQL...</p>
+                        </div>
+                        <div id="results-content"></div>
+                    </div>
+                    <div id="error-container" class="alert alert-danger" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sparql/sparql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/sql-hint.min.js"></script>
+
+<script>
+// Fonctions globales disponibles avant le chargement du DOM
+function loadDefaultQuery() {
+    // Cette fonction sera redéfinie dans DOMContentLoaded
+    console.log('loadDefaultQuery called before DOM ready');
+}
+
+function loadExampleQuery(type) {
+    // Cette fonction sera redéfinie dans DOMContentLoaded
+    console.log('loadExampleQuery called before DOM ready:', type);
+}
+
+function getIMCCategory(imc) {
+    if (imc < 18.5) return { class: 'info', name: 'Maigreur' };
+    if (imc < 25) return { class: 'success', name: 'Normal' };
+    if (imc < 30) return { class: 'warning', name: 'Surpoids' };
+    return { class: 'danger', name: 'Obésité' };
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialiser l'éditeur CodeMirror
+    const editor = CodeMirror.fromTextArea(document.getElementById('sparql-editor'), {
+        lineNumbers: true,
+        mode: 'sparql',
+        theme: 'material',
+        autoCloseBrackets: true,
+        matchBrackets: true,
+        indentUnit: 2,
+        lineWrapping: true,
+        extraKeys: {
+            'Ctrl-Space': 'autocomplete'
+        }
+    });
+
+    // Charger les requêtes prédéfinies
+    loadPredefinedQueries();
+
+    // Gestionnaire du formulaire
+    document.getElementById('sparql-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        executeSparqlQuery();
+    });
+
+    // Boutons d'exécution
+    document.querySelector('button[onclick="loadDefaultQuery()"]').addEventListener('click', function(e) {
+        e.preventDefault();
+        loadDefaultQuery();
+    });
+
+    // Gestionnaire pour effacer les résultats
+    document.getElementById('clear-results').addEventListener('click', function() {
+        document.getElementById('results-container').style.display = 'none';
+        document.getElementById('error-container').style.display = 'none';
+        editor.focus();
+    });
+
+    function loadPredefinedQueries() {
+        fetch('{% url "ontologie:predefined_queries" %}')
+            .then(response => response.json())
+            .then(data => {
+                const dropdown = document.getElementById('predefined-queries');
+                dropdown.innerHTML = '';
+
+                Object.keys(data).forEach(key => {
+                    const query = data[key];
+                    const li = document.createElement('li');
+                    li.innerHTML = `<a class="dropdown-item query-examples" data-query="${encodeURIComponent(query.query)}" data-title="${query.title}">${query.title}</a>`;
+                    dropdown.appendChild(li);
+                });
+
+                // Ajouter les gestionnaires de clic
+                dropdown.querySelectorAll('.query-examples').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const query = decodeURIComponent(this.dataset.query);
+                        const title = this.dataset.title;
+                        editor.setValue(query);
+                        editor.focus();
+
+                        // Fermer le dropdown
+                        const dropdown = bootstrap.Dropdown.getInstance(document.querySelector('.dropdown-toggle'));
+                        if (dropdown) dropdown.hide();
+                    });
+                });
+            })
+            .catch(error => {
+                console.error('Erreur lors du chargement des requêtes prédéfinies:', error);
+            });
+    }
+
+    function executeSparqlQuery() {
+        const query = editor.getValue();
+        if (!query.trim()) {
+            showError('Veuillez saisir une requête SPARQL');
+            return;
+        }
+
+        // Validation basique de la syntaxe
+        if (!validateSparqlSyntax(query)) {
+            return;
+        }
+
+        // Afficher le spinner de chargement
+        document.getElementById('loading-spinner').style.display = 'block';
+        document.getElementById('results-container').style.display = 'block';
+        document.getElementById('error-container').style.display = 'none';
+
+        // Préparer les données du formulaire
+        const formData = new FormData();
+        formData.append('sparql_query', query);
+        formData.append('format', 'json');
+
+        // Envoyer la requête
+        fetch('{% url "ontologie:sparql_query" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': document.querySelector('#sparql-form [name=csrfmiddlewaretoken]').value
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('loading-spinner').style.display = 'none';
+
+            if (data.error) {
+                showError(data.error);
+            } else {
+                displayResults(data);
+            }
+        })
+        .catch(error => {
+            document.getElementById('loading-spinner').style.display = 'none';
+            showError('Erreur lors de l\'exécution de la requête: ' + error.message);
+        });
+    }
+
+    function validateSparqlSyntax(query) {
+        // Validation basique : vérifier les préfixes requis
+        const hasPrefixDeclaration = query.includes('PREFIX ecobite:');
+
+        if (!hasPrefixDeclaration) {
+            showError('ERREUR DE SYNTAXE: La requête doit commencer par "PREFIX ecobite: <http://example.org/ontologie_vie_durable#>"');
+            return false;
+        }
+
+        // Vérifier les caractères spéciaux invisibles
+        const invisibleChars = /[\u2190-\u2199\u219A-\u21FF\u2300-\u23FF]/g;
+        if (invisibleChars.test(query)) {
+            showError('ERREUR: Votre requête contient des caractères spéciaux invisibles.\n\nSOLUTION: Utilisez les boutons "Requêtes Prédéfinies" pour charger des requêtes propres.');
+            return false;
+        }
+
+        // Vérifier les expressions non supportées
+        if (query.toUpperCase().includes('BIND') || query.toUpperCase().includes('FILTER')) {
+            showError('ERREUR: Les expressions BIND et FILTER ne sont pas supportées.\n\nSOLUTION: Utilisez les requêtes prédéfinies pour l\'analyse IMC.');
+            return false;
+        }
+
+        // Vérifier la syntaxe des propriétés
+        if (query.includes('rdf:type :') || query.includes(':Individu') || query.includes(':ScoreBienÊtre') ||
+            query.includes(':Aliment') || query.includes(':poids') || query.includes(':taille')) {
+
+            showError('ERREUR DE SYNTAXE: Utilisez "ecobite:Individu" au lieu de ":Individu", etc.\n\nEXEMPLES CORRECTS:\necobite:Individu, ecobite:poids, ecobite:taille');
+            return false;
+        }
+
+        // Vérifier la clause WHERE
+        if (!query.toUpperCase().includes('WHERE')) {
+            showError('ERREUR DE SYNTAXE: La requête SPARQL doit contenir une clause WHERE');
+            return false;
+        }
+
+        return true;
+    }
+
+    function displayResults(data) {
+        const container = document.getElementById('results-content');
+        container.innerHTML = '';
+
+        if (!data.results || data.results.length === 0) {
+            container.innerHTML = '<div class="alert alert-info">Aucun résultat trouvé.</div>';
+            return;
+        }
+
+        // Créer le tableau des résultats
+        let html = '<div class="table-responsive">';
+        html += '<table class="table table-striped table-sm">';
+
+        // En-tête avec les variables
+        html += '<thead class="table-dark"><tr>';
+        data.variables.forEach(variable => {
+            html += `<th>${variable}</th>`;
+        });
+
+        // Ajouter une colonne IMC si applicable
+        if (data.variables.includes('poids') && data.variables.includes('taille')) {
+            html += '<th>IMC Calculé</th><th>Catégorie</th>';
+        }
+
+        html += '</tr></thead>';
+
+        // Corps du tableau
+        html += '<tbody>';
+
+        // Filtrer et afficher les résultats
+        const filteredResults = data.results.filter(row => {
+            if (data.variables.includes('poids') && data.variables.includes('taille')) {
+                const poids = parseFloat(row['poids']);
+                const taille = parseFloat(row['taille']);
+                if (poids && taille) {
+                    const imc = poids / Math.pow(taille / 100, 2);
+                    return imc > 25; // Filtrer seulement IMC > 25
+                }
+                return false;
+            }
+            return true;
+        });
+
+        filteredResults.forEach(row => {
+            html += '<tr>';
+            data.variables.forEach(variable => {
+                const value = row[variable] || '';
+                html += `<td><code>${value}</code></td>`;
+            });
+
+            // Calculer et afficher l'IMC si applicable
+            if (data.variables.includes('poids') && data.variables.includes('taille')) {
+                const poids = parseFloat(row['poids']);
+                const taille = parseFloat(row['taille']);
+                if (poids && taille) {
+                    const imc = (poids / Math.pow(taille / 100, 2)).toFixed(1);
+                    const category = getIMCCategory(imc);
+                    html += `<td><span class="badge bg-${category.class}">${imc}</span></td>`;
+                    html += `<td><span class="badge bg-${category.class}">${category.name}</span></td>`;
+                } else {
+                    html += '<td>-</td><td>-</td>';
+                }
+            }
+
+            html += '</tr>';
+        });
+        html += '</tbody>';
+        html += '</table>';
+        html += '</div>';
+
+        // Informations sur les résultats
+        html += `<div class="mt-2 text-muted small">${filteredResults.length} résultat(s) trouvé(s)`;
+
+        if (data.variables.includes('poids') && data.variables.includes('taille')) {
+            html += ' (IMC > 25 uniquement)';
+        }
+
+        html += '</div>';
+
+        container.innerHTML = html;
+    }
+
+    // Redéfinir la fonction globale avec l'accès à l'éditeur
+    loadDefaultQuery = function() {
+        const defaultQuery = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Requête simple : Lister les individus avec IMC
+SELECT ?individu ?nom ?poids ?taille
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    ?individu ecobite:poids ?poids .
+    ?individu ecobite:taille ?taille .
+}
+ORDER BY ?nom`;
+
+        editor.setValue(defaultQuery);
+        editor.focus();
+
+        // Fermer les messages d'erreur
+        document.getElementById('error-container').style.display = 'none';
+
+        // Exécuter automatiquement après un court délai
+        setTimeout(() => {
+            executeSparqlQuery();
+        }, 100);
+    };
+
+    // Fonction pour charger des exemples de requêtes
+    loadExampleQuery = function(type) {
+        let query = '';
+
+        switch(type) {
+            case 'individus_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?individu ?nom ?age ?poids ?taille ?sexe
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    OPTIONAL { ?individu ecobite:âge ?age . }
+    OPTIONAL { ?individu ecobite:poids ?poids . }
+    OPTIONAL { ?individu ecobite:taille ?taille . }
+    OPTIONAL { ?individu ecobite:sexe ?sexe . }
+}
+ORDER BY ?nom`;
+                break;
+
+            case 'aliments_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?aliment ?nom ?calories ?proteines ?glucides ?lipides
+WHERE {
+    ?aliment rdf:type ecobite:Aliment .
+    ?aliment rdfs:label ?nom .
+    OPTIONAL { ?aliment ecobite:caloriesAliment ?calories . }
+    OPTIONAL { ?aliment ecobite:protéines ?proteines . }
+    OPTIONAL { ?aliment ecobite:glucides ?glucides . }
+    OPTIONAL { ?aliment ecobite:lipides ?lipides . }
+}
+ORDER BY DESC(?calories)`;
+                break;
+
+            case 'activites_reelles':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exercice ?nom ?duree ?calories ?intensite
+WHERE {
+    ?exercice rdf:type ecobite:TypeExercice .
+    ?exercice rdfs:label ?nom .
+    OPTIONAL { ?exercice ecobite:duréeExercice ?duree . }
+    OPTIONAL { ?exercice ecobite:caloriesBrûlées ?calories . }
+    OPTIONAL { ?exercice ecobite:intensitéExercice ?intensite . }
+}
+ORDER BY DESC(?calories)`;
+                break;
+
+            case 'scores_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?individu ?nom ?scorePhysique ?scoreNutritionnel ?scoreBienEtre
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    OPTIONAL { ?individu ecobite:scorePhysique ?scorePhysique . }
+    OPTIONAL { ?individu ecobite:scoreNutritionnel ?scoreNutritionnel . }
+    OPTIONAL { ?individu ecobite:scoreBienEtre ?scoreBienEtre . }
+}
+ORDER BY ?nom`;
+                break;
+
+            default:
+                query = defaultQuery;
+        }
+
+        editor.setValue(query);
+        editor.focus();
+        document.getElementById('error-container').style.display = 'none';
+    };
+
+    function showError(message) {
+        const container = document.getElementById('error-container');
+        container.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${message}`;
+        container.style.display = 'block';
+        document.getElementById('results-container').style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

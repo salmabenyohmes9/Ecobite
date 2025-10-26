@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier Aliment - EcoBites{% endblock %}
+
+{% block header_title %}Modifier Aliment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex align-items-center mb-4">
+            <a href="{% url 'alimentationnutrition:detail_aliment' aliment.id %}" class="btn btn-outline-secondary me-3">
+                <i class="fas fa-arrow-left me-2"></i>Retour au détail
+            </a>
+            <h2 class="h4 mb-0">Modifier: {{ aliment.nom }}</h2>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-edit me-2"></i>Modifier l'Aliment
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> {{ aliment.regimealimentaire_set.count }} régime(s) utilisent cet aliment.
+                        La modification n'affectera pas les données existantes.
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.nom.label_tag }}
+                            {{ form.nom }}
+                            {% if form.nom.errors %}
+                                <div class="text-danger">
+                                    {{ form.nom.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            {{ form.categorie.label_tag }}
+                            {{ form.categorie }}
+                            {% if form.categorie.errors %}
+                                <div class="text-danger">
+                                    {{ form.categorie.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            {{ form.calories_aliment.label_tag }}
+                            {{ form.calories_aliment }}
+                            {% if form.calories_aliment.errors %}
+                                <div class="text-danger">
+                                    {{ form.calories_aliment.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            {{ form.proteines.label_tag }}
+                            {{ form.proteines }}
+                            {% if form.proteines.errors %}
+                                <div class="text-danger">
+                                    {{ form.proteines.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            {{ form.glucides.label_tag }}
+                            {{ form.glucides }}
+                            {% if form.glucides.errors %}
+                                <div class="text-danger">
+                                    {{ form.glucides.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            {{ form.lipides.label_tag }}
+                            {{ form.lipides }}
+                            {% if form.lipides.errors %}
+                                <div class="text-danger">
+                                    {{ form.lipides.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.nutriments.label_tag }}
+                        {{ form.nutriments }}
+                        {% if form.nutriments.errors %}
+                            <div class="text-danger">
+                                {{ form.nutriments.errors.0 }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Maintenez Ctrl (Cmd sur Mac) pour sélectionner plusieurs nutriments.
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'alimentationnutrition:detail_aliment' aliment.id %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour au détail
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Routines Quotidiennes - EcoBites{% endblock %}
+
+{% block header_title %}Gestion des Routines Quotidiennes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Routines Quotidiennes</h2>
+    <div>
+        {% if request.user.is_staff %}
+        <a href="{% url 'alimentationnutrition:home_ajouter_routine' %}" class="btn btn-primary me-2">
+            <i class="fas fa-plus me-2"></i>Nouvelle Routine
+        </a>
+        {% endif %}
+        <a href="{% url 'alimentationnutrition:home_durabilite' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-leaf me-2"></i>Voir la Durabilité
+        </a>
+    </div>
+</div>
+
+<!-- Messages Django -->
+{% if messages %}
+<div class="messages mb-4">
+    {% for message in messages %}
+    <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-body">
+        {% if routines %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Durabilité</th>
+                        <th>Fréquence</th>
+                        <th>Jour</th>
+                        <th>Durée</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for routine in routines %}
+                    <tr>
+                        <td>{{ routine.id }}</td>
+                        <td>
+                            <strong>{{ routine.nom }}</strong>
+                            {% if routine.description %}
+                            <br>
+                            <small class="text-muted">{{ routine.description|truncatechars:50 }}</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ routine.durabilite.nom }}</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">{{ routine.get_frequence_display }}</span>
+                        </td>
+                        <td>
+                            {% if routine.jour_semaine %}
+                                <span class="badge bg-light">{{ routine.get_jour_semaine_display }}</span>
+                            {% else %}
+                                <span class="text-muted">Non spécifié</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ routine.duree }} min</td>
+                        <td>
+                            {% if routine.actif %}
+                                <span class="badge bg-success">Actif</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactif</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'alimentationnutrition:home_detail_routine' routine.id %}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            {% if request.user.is_staff %}
+                            <a href="{% url 'alimentationnutrition:home_modifier_routine' routine.id %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'alimentationnutrition:home_supprimer_routine' routine.id %}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Êtes-vous sûr de vouloir supprimer la routine {{ routine.nom }} ? Cette action est irréversible.')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="text-center py-4">
+            <i class="fas fa-calendar-alt fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Aucune routine quotidienne enregistrée pour le moment.</p>
+            {% if request.user.is_staff %}
+            <a href="{% url 'alimentationnutrition:home_ajouter_routine' %}" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i>Ajouter la première routine
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

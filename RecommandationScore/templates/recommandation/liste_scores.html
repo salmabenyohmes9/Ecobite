@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+
+{% block title %}Scores de Bien-être - EcoBites{% endblock %}
+
+{% block header_title %}Scores de Bien-être des Utilisateurs{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h4 mb-0">Évaluation du Bien-être</h2>
+    <div>
+        <a href="{% url 'recommandation:ajouter_score' %}" class="btn btn-primary me-2">
+            <i class="fas fa-plus me-2"></i>Nouveau Score
+        </a>
+        <a href="{% url 'recommandation:liste_recommandations' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-star me-2"></i>Voir les Recommandations
+        </a>
+    </div>
+</div>
+
+<!-- Barre de recherche et tri -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <label for="search" class="form-label">
+                    <i class="fas fa-search me-1"></i>Rechercher
+                </label>
+                <input type="text" class="form-control" id="search" name="search"
+                       value="{{ search_query }}" placeholder="Nom d'utilisateur...">
+            </div>
+            <div class="col-md-3">
+                <label for="sort" class="form-label">
+                    <i class="fas fa-sort me-1"></i>Trier par
+                </label>
+                <select class="form-select" id="sort" name="sort">
+                    <option value="individu" {% if sort_by == 'individu' %}selected{% endif %}>Individu</option>
+                    <option value="physique" {% if sort_by == 'physique' %}selected{% endif %}>Score Physique</option>
+                    <option value="nutritionnel" {% if sort_by == 'nutritionnel' %}selected{% endif %}>Score Nutritionnel</option>
+                    <option value="total" {% if sort_by == 'total' %}selected{% endif %}>Score Total</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="order" class="form-label">
+                    <i class="fas fa-sort-amount me-1"></i>Ordre
+                </label>
+                <div class="d-flex">
+                    <select class="form-select me-2" id="order" name="order">
+                        <option value="asc" {% if sort_order == 'asc' %}selected{% endif %}>Croissant</option>
+                        <option value="desc" {% if sort_order == 'desc' %}selected{% endif %}>Décroissant</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-filter me-1"></i>Filtrer
+                    </button>
+                </div>
+            </div>
+        </form>
+        {% if search_query %}
+        <div class="mt-2">
+            <small class="text-muted">
+                <i class="fas fa-info-circle me-1"></i>
+                Recherche: "{{ search_query }}" | {{ page_obj|length }} résultat(s) trouvé(s)
+                <a href="{% url 'recommandation:liste_scores' %}" class="text-decoration-none">
+                    <i class="fas fa-times ms-1"></i>Effacer
+                </a>
+            </small>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if page_obj %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Utilisateur</th>
+                        <th>Score Physique</th>
+                        <th>Score Nutritionnel</th>
+                        <th>Score Total</th>
+                        <th>Niveau</th>
+                        <th>Date d'Évaluation</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for score in page_obj %}
+                    <tr>
+                        <td>
+                            <strong>{{ score.individu.nom }}</strong>
+                            <br>
+                            <small class="text-muted">{{ score.individu.user.username }}</small>
+                        </td>
+                        <td>
+                            <span class="h5 {% if score.score_physique >= 70 %}text-success{% elif score.score_physique >= 50 %}text-warning{% else %}text-danger{% endif %}">
+                                {{ score.score_physique }}/100
+                            </span>
+                        </td>
+                        <td>
+                            <span class="h5 {% if score.score_nutritionnel >= 70 %}text-success{% elif score.score_nutritionnel >= 50 %}text-warning{% else %}text-danger{% endif %}">
+                                {{ score.score_nutritionnel }}/100
+                            </span>
+                        </td>
+                        <td>
+                            <span class="h4 {% if score.score_total >= 70 %}text-success{% elif score.score_total >= 50 %}text-warning{% else %}text-danger{% endif %}">
+                                {{ score.score_total }}/100
+                            </span>
+                        </td>
+                        <td>
+                            {% if score.score_total >= 80 %}
+                                <span class="badge bg-success">Excellent</span>
+                            {% elif score.score_total >= 60 %}
+                                <span class="badge bg-info">Bon</span>
+                            {% elif score.score_total >= 40 %}
+                                <span class="badge bg-warning">Moyen</span>
+                            {% else %}
+                                <span class="badge bg-danger">Faible</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ score.date_calcul|date:"d/m/Y" }}</td>
+                        <td>
+                            <a href="{% url 'admin:RecommandationScore_scorebienetre_change' score.id %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Navigation des pages" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}{% if sort_order %}&order={{ sort_order }}{% endif %}">
+                        <i class="fas fa-chevron-left me-1"></i>Précédent
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}{% if sort_order %}&order={{ sort_order }}{% endif %}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}{% if sort_order %}&order={{ sort_order }}{% endif %}">
+                        Suivant<i class="fas fa-chevron-right ms-1"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+            <p class="text-muted">
+                {% if search_query %}
+                    Aucun score trouvé pour "{{ search_query }}".
+                {% else %}
+                    Aucun score de bien-être enregistré pour le moment.
+                {% endif %}
+            </p>
+            <div class="mt-3">
+                <a href="{% url 'recommandation:ajouter_score' %}" class="btn btn-primary me-2">
+                    <i class="fas fa-plus me-2"></i>Ajouter le premier score
+                </a>
+                <a href="{% url 'recommandation:liste_recommandations' %}" class="btn btn-outline-secondary">
+                    <i class="fas fa-star me-2"></i>Voir les recommandations
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Statistiques moyennes -->
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-center border-primary">
+            <div class="card-body">
+                <h3 class="text-primary">{{ stats.avg_physique|floatformat:1 }}/100</h3>
+                <p class="text-muted mb-0">Score Physique Moyen</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <h3 class="text-success">{{ stats.avg_nutritionnel|floatformat:1 }}/100</h3>
+                <p class="text-muted mb-0">Score Nutritionnel Moyen</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center border-info">
+            <div class="card-body">
+                <h3 class="text-info">{{ stats.avg_total|floatformat:1 }}/100</h3>
+                <p class="text-muted mb-0">Score Total Moyen</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

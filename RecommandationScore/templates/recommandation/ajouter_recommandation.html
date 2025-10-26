@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvelle Recommandation - EcoBites{% endblock %}
+
+{% block header_title %}Créer une Nouvelle Recommandation{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.individu.label_tag }}
+                        {{ form.individu }}
+                        {% if form.individu.errors %}
+                            <div class="text-danger">{{ form.individu.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Sélectionnez l'individu concerné par cette recommandation</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.priorite.label_tag }}
+                        {{ form.priorite }}
+                        {% if form.priorite.errors %}
+                            <div class="text-danger">{{ form.priorite.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Priorité de 1 (faible) à 10 (élevée)</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        {{ form.plan_exercice.label_tag }}
+                        {{ form.plan_exercice }}
+                        {% if form.plan_exercice.errors %}
+                            <div class="text-danger">{{ form.plan_exercice.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Plan d'activité physique recommandé</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        {{ form.plan_nutritionnel.label_tag }}
+                        {{ form.plan_nutritionnel }}
+                        {% if form.plan_nutritionnel.errors %}
+                            <div class="text-danger">{{ form.plan_nutritionnel.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Régime alimentaire adapté</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        {{ form.plan_durable.label_tag }}
+                        {{ form.plan_durable }}
+                        {% if form.plan_durable.errors %}
+                            <div class="text-danger">{{ form.plan_durable.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Plan de développement durable</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.equilibre_nutritif.label_tag }}
+                        {{ form.equilibre_nutritif }}
+                        {% if form.equilibre_nutritif.errors %}
+                            <div class="text-danger">{{ form.equilibre_nutritif.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Équilibre nutritionnel personnalisé</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.durabilite_lifestyle.label_tag }}
+                        {{ form.durabilite_lifestyle }}
+                        {% if form.durabilite_lifestyle.errors %}
+                            <div class="text-danger">{{ form.durabilite_lifestyle.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Style de vie respectueux de l'environnement</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <h6><i class="fas fa-lightbulb me-2"></i>Conseil</h6>
+                <p class="mb-0">
+                    Une recommandation hybride combine exercice, nutrition et durabilité pour offrir
+                    une approche complète du bien-être personnel et environnemental.
+                </p>
+                <p class="mb-0 mt-2">
+                    <small>
+                        <i class="fas fa-balance-scale me-1"></i>
+                        Vous pouvez gérer les <a href="{% url 'alimentationnutrition:liste_equilibres' %}" class="alert-link">équilibres nutritifs</a>
+                        dans la section Alimentation avant de créer une recommandation.
+                    </small>
+                </p>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'recommandation:liste_recommandations' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Créer la Recommandation
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

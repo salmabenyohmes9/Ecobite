@@ -1,0 +1,21 @@
+<header class="bg-white shadow-sm p-3 d-flex justify-content-between align-items-center">
+    <h1 class="h3 mb-0 text-primary">
+        {% block header_title %}EcoBites Dashboard{% endblock %}
+    </h1>
+    
+    <div class="d-flex align-items-center">
+        <span class="me-3 text-muted">
+            <i class="fas fa-user me-1"></i>
+            {{ request.user.username }}
+        </span>
+        
+        <!-- Déconnexion sécurisée avec formulaire POST -->
+        <form method="post" action="{% url 'logout' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger btn-sm">
+                <i class="fas fa-sign-out-alt me-1"></i>
+                Déconnexion
+            </button>
+        </form>
+    </div>
+</header>

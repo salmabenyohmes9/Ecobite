@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Résultats SPARQL - EcoBites{% endblock %}
+
+{% block header_title %}Résultats de la Requête SPARQL{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+            <i class="fas fa-check-circle me-2"></i>
+            Requête SPARQL Exécutée avec Succès
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <h6><i class="fas fa-info-circle me-2"></i>Informations sur la Requête</h6>
+                <ul class="list-unstyled">
+                    <li><strong>Variables:</strong> {{ variables|join:", " }}</li>
+                    <li><strong>Résultats:</strong> {{ results|length }} trouvé(s)</li>
+                    <li><strong>Temps d'exécution:</strong> {{ execution_time|default:"< 1s" }}</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6><i class="fas fa-code me-2"></i>Actions</h6>
+                <div class="btn-group">
+                    <a href="{% url 'ontologie:sparql_interface' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-edit me-2"></i>Nouvelle Requête
+                    </a>
+                    <button class="btn btn-outline-secondary" onclick="window.print()">
+                        <i class="fas fa-print me-2"></i>Imprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {% if results %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            {% for variable in variables %}
+                                <th>{{ variable }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                            <tr>
+                                {% for variable in variables %}
+                                    <td>
+                                        {% if result|get_item:variable %}
+                                            <code class="text-break">{{ result|get_item:variable }}</code>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <h6><i class="fas fa-info-circle me-2"></i>Aucun Résultat</h6>
+                <p>La requête SPARQL n'a retourné aucun résultat. Vérifiez la syntaxe de votre requête ou les données disponibles.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Interprétation des Résultats</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Format des URI :</h6>
+                <ul class="list-unstyled">
+                    <li><code>http://example.org/individu#1</code> → Individu ID 1</li>
+                    <li><code>http://example.org/aliment#5</code> → Aliment ID 5</li>
+                    <li><code>http://example.org/activite#12</code> → Activité ID 12</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6>Namespaces utilisés :</h6>
+                <ul class="list-unstyled">
+                    <li><code>rdf:type</code> → Type de ressource</li>
+                    <li><code>rdfs:label</code> → Nom lisible</li>
+                    <li><code>:poids</code> → Poids en kg</li>
+                    <li><code>:caloriesAliment</code> → Calories par 100g</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Ajouter des tooltips aux cellules du tableau
+    const tableCells = document.querySelectorAll('table td code');
+    tableCells.forEach(cell => {
+        if (cell.textContent.includes('http://')) {
+            cell.style.wordBreak = 'break-all';
+            cell.style.fontSize = '0.8em';
+        }
+    });
+});
+</script>
+{% endblock %}
