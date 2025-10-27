@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvelle Durabilité - EcoBites{% endblock %}
+
+{% block header_title %}Créer un Nouvel Aspect de Durabilité{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Nouveau Profil de Durabilité</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.nom.label_tag }}
+                        {{ form.nom }}
+                        {% if form.nom.errors %}
+                            <div class="text-danger">{{ form.nom.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Nom descriptif de l'aspect de durabilité</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.type_durabilite.label_tag }}
+                        {{ form.type_durabilite }}
+                        {% if form.type_durabilite.errors %}
+                            <div class="text-danger">{{ form.type_durabilite.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Catégorie de durabilité environnementale</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.empreinte_carbone.label_tag }}
+                        {{ form.empreinte_carbone }}
+                        {% if form.empreinte_carbone.errors %}
+                            <div class="text-danger">{{ form.empreinte_carbone.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Empreinte carbone en kg CO2 équivalent</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.saisonnalite.label_tag }}
+                        {{ form.saisonnalite }}
+                        {% if form.saisonnalite.errors %}
+                            <div class="text-danger">{{ form.saisonnalite.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Période de l'année concernée</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.description.label_tag }}
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="text-danger">{{ form.description.errors }}</div>
+                {% endif %}
+                <small class="form-text text-muted">Description optionnelle pour détailler cet aspect de durabilité</small>
+            </div>
+
+            <div class="alert alert-info">
+                <h6><i class="fas fa-lightbulb me-2"></i>Conseil</h6>
+                <p class="mb-0">
+                    Un aspect de durabilité définit les caractéristiques environnementales d'une pratique ou d'un produit.
+                    Il peut être associé à plusieurs routines quotidiennes pour promouvoir des comportements éco-responsables.
+                </p>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'alimentationnutrition:liste_durabilite' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Créer la Durabilité
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}Ontologie RDF - EcoBites{% endblock %}
+
+{% block header_title %}Ontologie RDF - Vie Durable{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-project-diagram me-2"></i>Ontologie RDF - Vue d'ensemble</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Cette section présente l'ontologie RDF qui modélise les concepts de vie durable,
+                    d'alimentation, d'activité physique et de durabilité environnementale.
+                </p>
+
+                <div class="row text-center mt-4">
+                    <div class="col-md-3">
+                        <div class="card border-primary">
+                            <div class="card-body">
+                                <h2 class="text-primary">{{ classes_count }}</h2>
+                                <h6>Classes RDF</h6>
+                                <small class="text-muted">Concepts principaux</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <h2 class="text-success">{{ properties_count }}</h2>
+                                <h6>Propriétés RDF</h6>
+                                <small class="text-muted">Relations et attributs</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-info">
+                            <div class="card-body">
+                                <h2 class="text-info">{{ individuals_count }}</h2>
+                                <h6>Individus RDF</h6>
+                                <small class="text-muted">Instances concrètes</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-warning">
+                            <div class="card-body">
+                                <h2 class="text-warning">{{ triples_count }}</h2>
+                                <h6>Triples RDF</h6>
+                                <small class="text-muted">Relations instanciées</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-download me-2"></i>Exports RDF</h5>
+            </div>
+            <div class="card-body">
+                <p>Exportez les données de l'application dans différents formats RDF :</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'rdf_export' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-download me-2"></i>Export RDF/XML Principal
+                    </a>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'ontologie:sparql_interface' %}" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i>Interface SPARQL
+                        </a>
+                        <a href="{% url 'ontologie:predefined_queries' %}" class="btn btn-info">
+                            <i class="fas fa-list me-2"></i>Requêtes Prédéfinies
+                        </a>
+                        <a href="{% url 'ontologie:semantic_results' %}" class="btn btn-success">
+                            <i class="fas fa-plus me-2"></i>Résultats Sémantiques
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Gestion Ontologique</h5>
+            </div>
+            <div class="card-body">
+                <p>Gérez l'ontologie et validez la cohérence des données :</p>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'ontologie:api_classes_view' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-eye me-2"></i>Explorer les Classes
+                    </a>
+                    <a href="{% url 'ontologie:api_individuals_view' %}" class="btn btn-outline-success">
+                        <i class="fas fa-users me-2"></i>Explorer les Individus
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-project-diagram me-2"></i>Hiérarchie des Classes</h5>
+            </div>
+            <div class="card-body">
+                <div class="treeview">
+                    <ul class="list-unstyled">
+                        <li>
+                            <i class="fas fa-sitemap text-primary"></i> <strong>Individu</strong>
+                            <ul class="list-unstyled ms-3">
+                                <li><i class="fas fa-user text-info"></i> Homme</li>
+                                <li><i class="fas fa-user text-danger"></i> Femme</li>
+                            </ul>
+                        </li>
+                        <li class="mt-2">
+                            <i class="fas fa-utensils text-success"></i> <strong>Aliment</strong>
+                            <ul class="list-unstyled ms-3">
+                                <li><i class="fas fa-apple-alt text-success"></i> Fruit</li>
+                                <li><i class="fas fa-carrot text-warning"></i> Légume</li>
+                                <li><i class="fas fa-bread-slice text-amber"></i> Céréale</li>
+                                <li><i class="fas fa-drumstick-bite text-danger"></i> Viande et Poisson</li>
+                                <li><i class="fas fa-cheese text-warning"></i> Produit Laitier</li>
+                            </ul>
+                        </li>
+                        <li class="mt-2">
+                            <i class="fas fa-running text-primary"></i> <strong>TypeExercice</strong>
+                            <ul class="list-unstyled ms-3">
+                                <li><i class="fas fa-home text-info"></i> Intérieur</li>
+                                <li><i class="fas fa-tree text-success"></i> Extérieur</li>
+                            </ul>
+                        </li>
+                        <li class="mt-2">
+                            <i class="fas fa-leaf text-success"></i> <strong>Alimentation</strong>
+                            <ul class="list-unstyled ms-3">
+                                <li><i class="fas fa-balance-scale text-info"></i> Régime Équilibré</li>
+                                <li><i class="fas fa-seedling text-success"></i> Régime Végétarien</li>
+                                <li><i class="fas fa-leaf text-success"></i> Régime Vegan</li>
+                                <li><i class="fas fa-dumbbell text-warning"></i> Régime Hyperprotéiné</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>À propos de l'Ontologie</h5>
+            </div>
+            <div class="card-body">
+                <h6>Objectif</h6>
+                <p class="small text-muted">
+                    Modéliser sémantiquement les relations entre l'alimentation, l'activité physique,
+                    les habitudes de vie et leur impact sur la durabilité environnementale.
+                </p>
+
+                <h6>Format</h6>
+                <p class="small text-muted">
+                    L'ontologie suit les standards du W3C : RDF, RDFS et OWL pour une
+                    interopérabilité maximale avec d'autres systèmes.
+                </p>
+
+                <h6>Utilisation</h6>
+                <p class="small text-muted">
+                    Permet des requêtes SPARQL complexes, des inférences automatiques
+                    et une meilleure intégration avec le Web sémantique.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

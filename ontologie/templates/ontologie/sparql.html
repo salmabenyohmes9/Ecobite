@@ -1,0 +1,802 @@
+{% extends 'base.html' %}
+
+{% block title %}Interface SPARQL - EcoBites{% endblock %}
+
+{% block header_title %}Interface SPARQL - Requêtes RDF{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/material.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.css">
+<style>
+.sparql-editor {
+    border: 1px solid #ddd;
+    font-family: 'Courier New', monospace;
+    min-height: 350px;
+}
+.results-container {
+    max-height: 600px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.query-examples {
+    cursor: pointer;
+    padding: 8px 16px;
+    border-bottom: 1px solid #eee;
+}
+.query-examples:hover {
+    background-color: #f8f9fa;
+}
+.query-examples:last-child {
+    border-bottom: none;
+}
+.query-category {
+    background-color: #e9ecef;
+    font-weight: bold;
+    padding: 10px 16px;
+    margin: 0;
+    border-bottom: 2px solid #dee2e6;
+}
+.query-description {
+    font-size: 0.85em;
+    color: #6c757d;
+    margin-top: 2px;
+}
+.search-box {
+    border-radius: 20px;
+    border: 2px solid #e9ecef;
+    padding: 8px 16px;
+}
+.search-box:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+.category-filter {
+    margin-bottom: 10px;
+}
+.category-btn {
+    margin: 2px;
+    font-size: 0.85em;
+}
+.category-btn.active {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+.query-count {
+    background-color: #6c757d;
+    color: white;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.75em;
+    margin-left: 8px;
+}
+.quick-actions {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.module-section {
+    border-left: 4px solid #007bff;
+    padding-left: 15px;
+    margin-bottom: 15px;
+}
+.module-title {
+    color: #007bff;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 8px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-code me-2"></i>Interface SPARQL - Requêtes sur l'Ontologie RDF</h5>
+            </div>
+            <div class="card-body">
+                <!-- Actions rapides -->
+                <div class="quick-actions">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h6 class="mb-2"><i class="fas fa-rocket me-2"></i>Actions Rapides</h6>
+                            <div class="btn-group me-2" role="group">
+                                <button type="button" class="btn btn-success btn-sm" onclick="executeSparqlQuery()">
+                                    <i class="fas fa-play me-1"></i>Exécuter
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="clear-results">
+                                    <i class="fas fa-trash me-1"></i>Effacer
+                                </button>
+                                <button type="button" class="btn btn-warning btn-sm" onclick="loadDefaultQuery()">
+                                    <i class="fas fa-refresh me-1"></i>Reset
+                                </button>
+                            </div>
+                            <button type="button" class="btn btn-info btn-sm" id="toggle-queries">
+                                <i class="fas fa-list me-1"></i>Parcourir Requêtes
+                            </button>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <small class="text-muted">
+                                <i class="fas fa-database me-1"></i>
+                                <span id="query-count">0</span> requêtes disponibles
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6><i class="fas fa-edit me-2"></i>Éditeur de Requêtes SPARQL</h6>
+                        <form id="sparql-form">
+                            {% csrf_token %}
+                            <textarea id="sparql-editor" name="sparql_query" class="form-control sparql-editor">PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Requête simple : Lister les individus avec IMC
+SELECT ?individu ?nom ?poids ?taille
+WHERE {
+    ?individu rdf:type ?type .
+    ?type rdfs:subClassOf* ecobite:Individu .
+    OPTIONAL { ?individu rdfs:label ?nom . }
+    ?individu ecobite:poids ?poids .
+    ?individu ecobite:taille ?taille .
+}
+ORDER BY ?nom</textarea>
+                        </form>
+                    </div>
+
+                    <div class="col-md-4">
+                        <!-- Panneau des requêtes -->
+                        <div id="queries-panel" style="display: none;">
+                            <div class="card">
+                                <div class="card-header bg-info text-white">
+                                    <h6 class="mb-0">
+                                        <i class="fas fa-search me-2"></i>Parcourir les Requêtes
+                                        <button type="button" class="btn-close btn-close-white float-end" id="close-queries"></button>
+                                    </h6>
+                                </div>
+                                <div class="card-body p-0">
+                                    <!-- Barre de recherche -->
+                                    <div class="p-3 border-bottom">
+                                        <input type="text" id="search-queries" class="form-control search-box" placeholder="🔍 Rechercher une requête...">
+                                    </div>
+                                    
+                                    <!-- Filtres par catégorie -->
+                                    <div class="p-3 border-bottom category-filter">
+                                        <div class="d-flex flex-wrap">
+                                            <button class="btn btn-outline-primary category-btn active" data-category="all">
+                                                Toutes <span class="query-count" id="count-all">0</span>
+                                            </button>
+                                            <button class="btn btn-outline-success category-btn" data-category="crud">
+                                                CRUD <span class="query-count" id="count-crud">0</span>
+                                            </button>
+                                            <button class="btn btn-outline-warning category-btn" data-category="stats">
+                                                Stats <span class="query-count" id="count-stats">0</span>
+                                            </button>
+                                            <button class="btn btn-outline-info category-btn" data-category="basic">
+                                                Basic <span class="query-count" id="count-basic">0</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Liste des requêtes -->
+                                    <div id="queries-list" style="max-height: 400px; overflow-y: auto;">
+                                        <!-- Les requêtes seront chargées ici -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Guide SPARQL (visible par défaut) -->
+                        <div id="guide-panel">
+                            <h6><i class="fas fa-book me-2"></i>Guide SPARQL Rapide</h6>
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <div class="alert alert-info small">
+                                        <h6><i class="fas fa-info-circle me-2"></i>Modules Disponibles</h6>
+                                        <div class="module-section">
+                                            <div class="module-title">🍎 Alimentation & Nutrition</div>
+                                            <small>Aliments, valeurs nutritionnelles, régimes</small>
+                                        </div>
+                                        <div class="module-section">
+                                            <div class="module-title">🏃 Activité & Exercice</div>
+                                            <small>Types d'exercices, calories brûlées</small>
+                                        </div>
+                                        <div class="module-section">
+                                            <div class="module-title">🌱 Durabilité & Routine</div>
+                                            <small>Empreinte carbone, routines durables</small>
+                                        </div>
+                                        <div class="module-section">
+                                            <div class="module-title">👤 Utilisateur & Bien-être</div>
+                                            <small>Profils, scores, progression</small>
+                                        </div>
+                                    </div>
+
+                                    <h6>Classes principales :</h6>
+                                    <ul class="list-unstyled small">
+                                        <li><code>ecobite:Individu</code> - Utilisateurs</li>
+                                        <li><code>ecobite:Aliment</code> - Aliments</li>
+                                        <li><code>ecobite:TypeExercice</code> - Exercices</li>
+                                        <li><code>ecobite:ScoreBienÊtre</code> - Scores</li>
+                                        <li><code>ecobite:EmpreinteCarbone</code> - Durabilité</li>
+                                    </ul>
+
+                                    <div class="mt-3">
+                                        <p class="small text-muted mb-2">
+                                            <strong>💡 Conseil:</strong> Cliquez sur "Parcourir Requêtes" pour voir toutes les requêtes organisées par module !
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h6><i class="fas fa-table me-2"></i>Résultats</h6>
+                    <div id="results-container" class="results-container" style="display: none;">
+                        <div id="loading-spinner" class="text-center" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p class="text-muted mt-2">Exécution de la requête SPARQL...</p>
+                        </div>
+                        <div id="results-content"></div>
+                    </div>
+                    <div id="error-container" class="alert alert-danger" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/sparql/sparql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/show-hint.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/addon/hint/sql-hint.min.js"></script>
+
+<script>
+// Fonctions globales disponibles avant le chargement du DOM
+function loadDefaultQuery() {
+    // Cette fonction sera redéfinie dans DOMContentLoaded
+    console.log('loadDefaultQuery called before DOM ready');
+}
+
+function loadExampleQuery(type) {
+    // Cette fonction sera redéfinie dans DOMContentLoaded
+    console.log('loadExampleQuery called before DOM ready:', type);
+}
+
+function getIMCCategory(imc) {
+    if (imc < 18.5) return { class: 'info', name: 'Maigreur' };
+    if (imc < 25) return { class: 'success', name: 'Normal' };
+    if (imc < 30) return { class: 'warning', name: 'Surpoids' };
+    return { class: 'danger', name: 'Obésité' };
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialiser l'éditeur CodeMirror
+    const editor = CodeMirror.fromTextArea(document.getElementById('sparql-editor'), {
+        lineNumbers: true,
+        mode: 'sparql',
+        theme: 'material',
+        autoCloseBrackets: true,
+        matchBrackets: true,
+        indentUnit: 2,
+        lineWrapping: true,
+        extraKeys: {
+            'Ctrl-Space': 'autocomplete'
+        }
+    });
+    // Exposer globalement pour les fonctions d'auto-correction
+    window.editor = editor;
+
+    // Charger les requêtes prédéfinies
+    loadPredefinedQueries();
+
+    // Gestionnaire du formulaire
+    document.getElementById('sparql-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        executeSparqlQuery();
+    });
+
+    // Boutons d'exécution
+    document.querySelector('button[onclick="loadDefaultQuery()"]').addEventListener('click', function(e) {
+        e.preventDefault();
+        loadDefaultQuery();
+    });
+
+    // Gestionnaire pour effacer les résultats
+    document.getElementById('clear-results').addEventListener('click', function() {
+        document.getElementById('results-container').style.display = 'none';
+        document.getElementById('error-container').style.display = 'none';
+        editor.focus();
+    });
+
+    // Gestionnaire pour le bouton "Parcourir Requêtes"
+    document.getElementById('toggle-queries').addEventListener('click', function() {
+        toggleQueriesPanel();
+    });
+
+    // Gestionnaire pour fermer le panneau des requêtes
+    document.getElementById('close-queries').addEventListener('click', function() {
+        toggleQueriesPanel(false);
+    });
+
+    // Gestionnaire pour la recherche
+    document.getElementById('search-queries').addEventListener('input', function() {
+        const searchTerm = this.value;
+        const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+        filterQueries(searchTerm, activeCategory);
+    });
+
+    // Gestionnaires pour les filtres de catégorie
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Retirer la classe active des autres boutons
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            // Ajouter la classe active au bouton cliqué
+            this.classList.add('active');
+            
+            const category = this.dataset.category;
+            const searchTerm = document.getElementById('search-queries').value;
+            filterQueries(searchTerm, category);
+        });
+    });
+
+    let allQueries = {};
+    let filteredQueries = {};
+
+    function loadPredefinedQueries() {
+        fetch('{% url "ontologie:predefined_queries" %}')
+            .then(response => response.json())
+            .then(data => {
+                allQueries = data;
+                filteredQueries = data;
+                updateQueryCount();
+                renderQueriesList();
+            })
+            .catch(error => {
+                console.error('Erreur lors du chargement des requêtes prédéfinies:', error);
+            });
+    }
+
+    function categorizeQuery(key, query) {
+        const title = query.title.toLowerCase();
+        const description = query.description.toLowerCase();
+        
+        if (title.includes('create') || title.includes('read') || title.includes('update') || title.includes('delete') || title.includes('crud')) {
+            return 'crud';
+        } else if (title.includes('statistiques') || title.includes('stats') || title.includes('évolution')) {
+            return 'stats';
+        } else {
+            return 'basic';
+        }
+    }
+
+    function updateQueryCount() {
+        const total = Object.keys(allQueries).length;
+        document.getElementById('query-count').textContent = total;
+        
+        // Compter par catégorie
+        let crudCount = 0, statsCount = 0, basicCount = 0;
+        
+        Object.keys(allQueries).forEach(key => {
+            const category = categorizeQuery(key, allQueries[key]);
+            if (category === 'crud') crudCount++;
+            else if (category === 'stats') statsCount++;
+            else basicCount++;
+        });
+        
+        document.getElementById('count-all').textContent = total;
+        document.getElementById('count-crud').textContent = crudCount;
+        document.getElementById('count-stats').textContent = statsCount;
+        document.getElementById('count-basic').textContent = basicCount;
+    }
+
+    function renderQueriesList() {
+        const container = document.getElementById('queries-list');
+        container.innerHTML = '';
+        
+        // Grouper par module
+        const modules = {
+            'Alimentation & Nutrition': [],
+            'Activité & Exercice': [],
+            'Durabilité & Routine': [],
+            'Utilisateur & Bien-être': [],
+            'Autres': []
+        };
+        
+        Object.keys(filteredQueries).forEach(key => {
+            const query = filteredQueries[key];
+            const title = query.title.toLowerCase();
+            
+            if (title.includes('aliment') || title.includes('nutrition')) {
+                modules['Alimentation & Nutrition'].push({key, query});
+            } else if (title.includes('activité') || title.includes('exercice')) {
+                modules['Activité & Exercice'].push({key, query});
+            } else if (title.includes('durabilité') || title.includes('routine') || title.includes('empreinte')) {
+                modules['Durabilité & Routine'].push({key, query});
+            } else if (title.includes('utilisateur') || title.includes('score') || title.includes('bien-être') || title.includes('profil')) {
+                modules['Utilisateur & Bien-être'].push({key, query});
+            } else {
+                modules['Autres'].push({key, query});
+            }
+        });
+        
+        // Afficher par module
+        Object.keys(modules).forEach(moduleName => {
+            const queries = modules[moduleName];
+            if (queries.length > 0) {
+                // En-tête du module
+                const moduleHeader = document.createElement('div');
+                moduleHeader.className = 'query-category';
+                moduleHeader.innerHTML = `${getModuleIcon(moduleName)} ${moduleName} (${queries.length})`;
+                container.appendChild(moduleHeader);
+                
+                // Requêtes du module
+                queries.forEach(({key, query}) => {
+                    const queryItem = document.createElement('div');
+                    queryItem.className = 'query-examples';
+                    queryItem.dataset.query = encodeURIComponent(query.query);
+                    queryItem.dataset.title = query.title;
+                    queryItem.innerHTML = `
+                        <div><strong>${query.title}</strong></div>
+                        <div class="query-description">${query.description}</div>
+                    `;
+                    
+                    queryItem.addEventListener('click', function() {
+                        const queryText = decodeURIComponent(this.dataset.query);
+                        editor.setValue(queryText);
+                        editor.focus();
+                        
+                        // Fermer le panneau des requêtes
+                        toggleQueriesPanel(false);
+                    });
+                    
+                    container.appendChild(queryItem);
+                });
+            }
+        });
+    }
+
+    function getModuleIcon(moduleName) {
+        switch(moduleName) {
+            case 'Alimentation & Nutrition': return '🍎';
+            case 'Activité & Exercice': return '🏃';
+            case 'Durabilité & Routine': return '🌱';
+            case 'Utilisateur & Bien-être': return '👤';
+            default: return '📊';
+        }
+    }
+
+    function filterQueries(searchTerm, category) {
+        filteredQueries = {};
+        
+        Object.keys(allQueries).forEach(key => {
+            const query = allQueries[key];
+            const matchesSearch = !searchTerm || 
+                query.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                query.description.toLowerCase().includes(searchTerm.toLowerCase());
+            
+            const matchesCategory = category === 'all' || categorizeQuery(key, query) === category;
+            
+            if (matchesSearch && matchesCategory) {
+                filteredQueries[key] = query;
+            }
+        });
+        
+        renderQueriesList();
+    }
+
+    function toggleQueriesPanel(show = null) {
+        const queriesPanel = document.getElementById('queries-panel');
+        const guidePanel = document.getElementById('guide-panel');
+        
+        if (show === null) {
+            show = queriesPanel.style.display === 'none';
+        }
+        
+        if (show) {
+            queriesPanel.style.display = 'block';
+            guidePanel.style.display = 'none';
+        } else {
+            queriesPanel.style.display = 'none';
+            guidePanel.style.display = 'block';
+        }
+    }
+
+    // Make executeSparqlQuery globally accessible
+    window.executeSparqlQuery = function() {
+        const query = editor.getValue();
+        if (!query.trim()) {
+            showError('Veuillez saisir une requête SPARQL');
+            return;
+        }
+
+        // Validation basique de la syntaxe
+        if (!validateSparqlSyntax(query)) {
+            return;
+        }
+
+        // Afficher le spinner de chargement
+        document.getElementById('loading-spinner').style.display = 'block';
+        document.getElementById('results-container').style.display = 'block';
+        document.getElementById('error-container').style.display = 'none';
+
+        // Préparer les données du formulaire
+        const formData = new FormData();
+        formData.append('sparql_query', query);
+        formData.append('format', 'json');
+
+        // Envoyer la requête
+        fetch('{% url "ontologie:sparql_query" %}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': document.querySelector('#sparql-form [name=csrfmiddlewaretoken]').value
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('loading-spinner').style.display = 'none';
+
+            if (data.error) {
+                showError(data.error);
+            } else {
+                displayResults(data);
+            }
+        })
+        .catch(error => {
+            document.getElementById('loading-spinner').style.display = 'none';
+            showError('Erreur lors de l\'exécution de la requête: ' + error.message);
+        });
+    };
+
+    // Make validateSparqlSyntax globally accessible
+    window.validateSparqlSyntax = function(query) {
+        // Validation basique : vérifier les préfixes requis
+        const hasPrefixDeclaration = query.includes('PREFIX ecobite:');
+
+        if (!hasPrefixDeclaration) {
+            showError('ERREUR DE SYNTAXE: La requête doit commencer par "PREFIX ecobite: <http://example.org/ontologie_vie_durable#>"');
+            return false;
+        }
+
+        // Vérifier les caractères spéciaux invisibles
+        const invisibleChars = /[\u2190-\u2199\u219A-\u21FF\u2300-\u23FF]/g;
+        if (invisibleChars.test(query)) {
+            showError('ERREUR: Votre requête contient des caractères spéciaux invisibles.\n\nSOLUTION: Utilisez les boutons "Requêtes Prédéfinies" pour charger des requêtes propres.');
+            return false;
+        }
+
+        // Autoriser BIND et FILTER (certains exemples en ont besoin)
+        // Ancienne restriction supprimée.
+
+        // Détecter uniquement les vrais tokens commençant par ':' (ex: ":Individu"),
+        // sans confondre avec "ecobite:Individu".
+        const bareColonTokenRegex = /(^|[^A-Za-z0-9_<>])(:[A-Za-zÀ-ÖØ-öø-ÿ_][\wÀ-ÖØ-öø-ÿ]*)/g;
+        if (bareColonTokenRegex.test(query)) {
+            // Tentative de correction automatique si le préfixe ecobite est présent
+            const fixed = query.replace(bareColonTokenRegex, (m, pre, token) => `${pre}ecobite${token}`);
+            // Vérifier si la correction a supprimé tous les tokens bruts
+            if (!bareColonTokenRegex.test(fixed)) {
+                // Remplacer le contenu de l'éditeur si disponible
+                const ta = document.getElementById('sparql-editor');
+                if (ta && typeof editor !== 'undefined') {
+                    editor.setValue(fixed);
+                }
+                return true;
+            }
+            showError('ERREUR DE SYNTAXE: Des identifiants commençant par ":" ont été détectés. Utilisez "ecobite:..."');
+            return false;
+        }
+
+        // Vérifier la clause WHERE
+        if (!query.toUpperCase().includes('WHERE')) {
+            showError('ERREUR DE SYNTAXE: La requête SPARQL doit contenir une clause WHERE');
+            return false;
+        }
+
+        return true;
+    };
+
+    // Make displayResults globally accessible
+    window.displayResults = function(data) {
+        const container = document.getElementById('results-content');
+        container.innerHTML = '';
+
+        if (!data.results || data.results.length === 0) {
+            container.innerHTML = '<div class="alert alert-info">Aucun résultat trouvé.</div>';
+            return;
+        }
+
+        // Créer le tableau des résultats
+        let html = '<div class="table-responsive">';
+        html += '<table class="table table-striped table-sm">';
+
+        // En-tête avec les variables
+        html += '<thead class="table-dark"><tr>';
+        data.variables.forEach(variable => {
+            html += `<th>${variable}</th>`;
+        });
+
+        // Ajouter une colonne IMC si applicable
+        if (data.variables.includes('poids') && data.variables.includes('taille')) {
+            html += '<th>IMC Calculé</th><th>Catégorie</th>';
+        }
+
+        html += '</tr></thead>';
+
+        // Corps du tableau
+        html += '<tbody>';
+
+        // Afficher tous les résultats (pas de filtre IMC)
+        const filteredResults = data.results;
+
+        filteredResults.forEach(row => {
+            html += '<tr>';
+            data.variables.forEach(variable => {
+                const value = row[variable] || '';
+                html += `<td><code>${value}</code></td>`;
+            });
+
+            // Calculer et afficher l'IMC si applicable
+            if (data.variables.includes('poids') && data.variables.includes('taille')) {
+                const poids = parseFloat(row['poids']);
+                const taille = parseFloat(row['taille']);
+                if (poids && taille) {
+                    const imc = (poids / Math.pow(taille / 100, 2)).toFixed(1);
+                    const category = getIMCCategory(imc);
+                    html += `<td><span class="badge bg-${category.class}">${imc}</span></td>`;
+                    html += `<td><span class="badge bg-${category.class}">${category.name}</span></td>`;
+                } else {
+                    html += '<td>-</td><td>-</td>';
+                }
+            }
+
+            html += '</tr>';
+        });
+        html += '</tbody>';
+        html += '</table>';
+        html += '</div>';
+
+        // Informations sur les résultats
+        html += `<div class="mt-2 text-muted small">${filteredResults.length} résultat(s) trouvé(s)`;
+
+        if (data.variables.includes('poids') && data.variables.includes('taille')) {
+            html += ' (IMC calculé automatiquement)';
+        }
+
+        html += '</div>';
+
+        container.innerHTML = html;
+    };
+
+    // Redéfinir la fonction globale avec l'accès à l'éditeur
+    loadDefaultQuery = function() {
+        const defaultQuery = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Requête simple : Lister les individus avec IMC
+SELECT ?individu ?nom ?poids ?taille
+WHERE {
+    ?individu rdf:type ?type .
+    ?type rdfs:subClassOf* ecobite:Individu .
+    OPTIONAL { ?individu rdfs:label ?nom . }
+    ?individu ecobite:poids ?poids .
+    ?individu ecobite:taille ?taille .
+}
+ORDER BY ?nom`;
+
+        editor.setValue(defaultQuery);
+        editor.focus();
+
+        // Fermer les messages d'erreur
+        document.getElementById('error-container').style.display = 'none';
+
+        // Exécuter automatiquement après un court délai
+        setTimeout(() => {
+            executeSparqlQuery();
+        }, 100);
+    };
+
+    // Fonction pour charger des exemples de requêtes
+    loadExampleQuery = function(type) {
+        let query = '';
+
+        switch(type) {
+            case 'individus_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?individu ?nom ?age ?poids ?taille ?sexe
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    OPTIONAL { ?individu ecobite:âge ?age . }
+    OPTIONAL { ?individu ecobite:poids ?poids . }
+    OPTIONAL { ?individu ecobite:taille ?taille . }
+    OPTIONAL { ?individu ecobite:sexe ?sexe . }
+}
+ORDER BY ?nom`;
+                break;
+
+            case 'aliments_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?aliment ?nom ?calories ?proteines ?glucides ?lipides
+WHERE {
+    ?aliment rdf:type ecobite:Aliment .
+    ?aliment rdfs:label ?nom .
+    OPTIONAL { ?aliment ecobite:caloriesAliment ?calories . }
+    OPTIONAL { ?aliment ecobite:protéines ?proteines . }
+    OPTIONAL { ?aliment ecobite:glucides ?glucides . }
+    OPTIONAL { ?aliment ecobite:lipides ?lipides . }
+}
+ORDER BY DESC(?calories)`;
+                break;
+
+            case 'activites_reelles':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exercice ?nom ?duree ?calories ?intensite
+WHERE {
+    ?exercice rdf:type ecobite:TypeExercice .
+    ?exercice rdfs:label ?nom .
+    OPTIONAL { ?exercice ecobite:duréeExercice ?duree . }
+    OPTIONAL { ?exercice ecobite:caloriesBrûlées ?calories . }
+    OPTIONAL { ?exercice ecobite:intensitéExercice ?intensite . }
+}
+ORDER BY DESC(?calories)`;
+                break;
+
+            case 'scores_reels':
+                query = `PREFIX ecobite: <http://example.org/ontologie_vie_durable#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?individu ?nom ?scorePhysique ?scoreNutritionnel ?scoreBienEtre
+WHERE {
+    ?individu rdf:type ecobite:Individu .
+    ?individu rdfs:label ?nom .
+    OPTIONAL { ?individu ecobite:scorePhysique ?scorePhysique . }
+    OPTIONAL { ?individu ecobite:scoreNutritionnel ?scoreNutritionnel . }
+    OPTIONAL { ?individu ecobite:scoreBienEtre ?scoreBienEtre . }
+}
+ORDER BY ?nom`;
+                break;
+
+            default:
+                query = defaultQuery;
+        }
+
+        editor.setValue(query);
+        editor.focus();
+        document.getElementById('error-container').style.display = 'none';
+    };
+
+    // Make showError globally accessible
+    window.showError = function(message) {
+        const container = document.getElementById('error-container');
+        container.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${message}`;
+        container.style.display = 'block';
+        document.getElementById('results-container').style.display = 'none';
+    };
+});
+</script>
+{% endblock %}

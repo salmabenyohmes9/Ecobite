@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvelle Activité - EcoBites{% endblock %}
+
+{% block header_title %}Ajouter une Nouvelle Activité{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.individu.label_tag }}
+                        {{ form.individu }}
+                        {% if form.individu.errors %}
+                            <div class="text-danger">{{ form.individu.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.type_exercice.label_tag }}
+                        {{ form.type_exercice }}
+                        {% if form.type_exercice.errors %}
+                            <div class="text-danger">{{ form.type_exercice.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        {{ form.duree_exercice.label_tag }}
+                        {{ form.duree_exercice }}
+                        {% if form.duree_exercice.errors %}
+                            <div class="text-danger">{{ form.duree_exercice.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        {{ form.intensite_exercice.label_tag }}
+                        {{ form.intensite_exercice }}
+                        {% if form.intensite_exercice.errors %}
+                            <div class="text-danger">{{ form.intensite_exercice.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        {{ form.calories_brulées.label_tag }}
+                        {{ form.calories_brulées }}
+                        {% if form.calories_brulées.errors %}
+                            <div class="text-danger">{{ form.calories_brulées.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'activity:liste_activites' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Enregistrer l'Activité
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Validation Sémantique - EcoBites{% endblock %}
+
+{% block header_title %}Validation Sémantique{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-warning text-white">
+        <h5 class="mb-0"><i class="fas fa-check-circle me-2"></i>Validation des Contraintes Sémantiques</h5>
+    </div>
+    <div class="card-body">
+        {% if errors %}
+            <div class="alert alert-danger">
+                <h6><i class="fas fa-exclamation-triangle me-2"></i>Erreurs de Validation Détectées</h6>
+                {% for error in errors %}
+                    <div class="border rounded p-3 mb-3">
+                        <h6>{{ error.type|title }}</h6>
+                        <p class="mb-2">{{ error.message }}</p>
+                        {% if error.individuals %}
+                            <small class="text-muted">Individus concernés: {{ error.individuals|join:", " }}</small>
+                        {% endif %}
+                        {% if error.aliments %}
+                            <small class="text-muted">Aliments concernés: {{ error.aliments|join:", " }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <h6><i class="fas fa-check me-2"></i>Aucune Erreur Détectée</h6>
+                <p>Toutes les contraintes sémantiques sont respectées dans la base de données.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Règles de Validation</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Contraintes Appliquées:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Chaque individu doit avoir au moins une recommandation</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Chaque aliment doit avoir une empreinte carbone définie</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Les scores de bien-être doivent être cohérents</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6>Validation Sémantique:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-project-diagram text-info me-2"></i>Hiérarchie des classes respectée</li>
+                    <li><i class="fas fa-link text-info me-2"></i>Relations object properties valides</li>
+                    <li><i class="fas fa-tag text-info me-2"></i>Domaines et rangs des propriétés cohérents</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

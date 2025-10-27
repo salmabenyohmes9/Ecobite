@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestion Fuseki - EcoBites{% endblock %}
+
+{% block header_title %}Gestion Apache Jena Fuseki{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h6><i class="fas fa-info-circle me-2"></i>Apache Jena Fuseki</h6>
+            <p class="mb-0">
+                Fuseki est un serveur SPARQL qui permet d'interroger et de mettre à jour des données RDF via HTTP.
+                Cette interface vous permet de synchroniser vos données RDF entre Django et Fuseki.
+            </p>
+        </div>
+
+        <!-- État de la connexion -->
+        <div class="card mb-4">
+            <div class="card-header {% if fuseki_available %}bg-success{% else %}bg-warning{% endif %} text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-server me-2"></i>État du Serveur Fuseki
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Configuration</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>URL:</strong> <code>{{ fuseki_url }}</code></li>
+                            <li><strong>Dataset:</strong> <code>{{ fuseki_dataset }}</code></li>
+                            <li><strong>Statut:</strong> 
+                                {% if fuseki_available %}
+                                    <span class="badge bg-success"><i class="fas fa-check-circle"></i> Connecté</span>
+                                {% else %}
+                                    <span class="badge bg-danger"><i class="fas fa-times-circle"></i> Déconnecté</span>
+                                {% endif %}
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Statistiques</h6>
+                        <ul class="list-unstyled">
+                            <li><strong>Triplets locaux (Django):</strong> <span class="badge bg-info">{{ local_triples }}</span></li>
+                            {% if fuseki_info %}
+                                <li><strong>Triplets sur Fuseki:</strong> <span class="badge bg-success">{{ fuseki_info.triples_count }}</span></li>
+                                {% if local_triples != fuseki_info.triples_count %}
+                                    <li><strong>Différence:</strong> 
+                                        <span class="badge bg-warning">
+                                            {{ fuseki_info.triples_count|add:"-"|add:local_triples|stringformat:"d" }}  triplets
+                                        </span>
+                                    </li>
+                                {% else %}
+                                    <li><strong>Synchronisation:</strong> <span class="badge bg-success"><i class="fas fa-check"></i> À jour</span></li>
+                                {% endif %}
+                            {% else %}
+                                <li><strong>Triplets sur Fuseki:</strong> <span class="badge bg-secondary">Non disponible</span></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+
+                {% if not fuseki_available %}
+                <div class="alert alert-warning mt-3">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Fuseki n'est pas accessible</h6>
+                    <p class="mb-2">Pour démarrer Fuseki:</p>
+                    <ol class="mb-0">
+                        <li>Téléchargez Apache Jena Fuseki depuis <a href="https://jena.apache.org/download/" target="_blank">jena.apache.org</a></li>
+                        <li>Extrayez l'archive</li>
+                        <li>Exécutez: <code>./fuseki-server --update --mem /ecobites</code></li>
+                        <li>Vérifiez que Fuseki est accessible sur <a href="http://localhost:3030" target="_blank">http://localhost:3030</a></li>
+                    </ol>
+                </div>
+                {% endif %}
+
+                <div class="mt-3">
+                    <button class="btn btn-primary" onclick="testConnection()">
+                        <i class="fas fa-plug me-2"></i>Tester la Connexion
+                    </button>
+                    <button class="btn btn-info" onclick="refreshInfo()">
+                        <i class="fas fa-sync me-2"></i>Actualiser
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions de synchronisation -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-sync-alt me-2"></i>Actions de Synchronisation
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 border-success">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-upload me-2 text-success"></i>Téléverser vers Fuseki</h6>
+                                <p class="card-text small">
+                                    Envoie les données RDF locales (Django) vers le serveur Fuseki.
+                                    Utiliser quand vos données locales sont plus récentes.
+                                </p>
+                                <button class="btn btn-success w-100" onclick="uploadToFuseki()" {% if not fuseki_available %}disabled{% endif %}>
+                                    <i class="fas fa-cloud-upload-alt me-2"></i>
+                                    Téléverser ({{ local_triples }} triplets)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 border-info">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-download me-2 text-info"></i>Télécharger depuis Fuseki</h6>
+                                <p class="card-text small">
+                                    Récupère les données RDF depuis Fuseki vers Django.
+                                    ⚠️ Remplace les données locales existantes!
+                                </p>
+                                <button class="btn btn-info w-100" onclick="downloadFromFuseki()" {% if not fuseki_available %}disabled{% endif %}>
+                                    <i class="fas fa-cloud-download-alt me-2"></i>
+                                    Télécharger {% if fuseki_info %}({{ fuseki_info.triples_count }} triplets){% endif %}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 border-warning">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-broom me-2 text-warning"></i>Effacer le Dataset Fuseki</h6>
+                                <p class="card-text small">
+                                    Supprime toutes les données du dataset Fuseki.
+                                    ⚠️ Action irréversible!
+                                </p>
+                                <button class="btn btn-warning w-100" onclick="clearFuseki()" {% if not fuseki_available %}disabled{% endif %}>
+                                    <i class="fas fa-trash-alt me-2"></i>
+                                    Effacer le Dataset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 border-secondary">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-terminal me-2 text-secondary"></i>Ligne de Commande</h6>
+                                <p class="card-text small">
+                                    Utiliser les commandes Django pour la synchronisation.
+                                </p>
+                                <div class="bg-dark text-light p-2 rounded small">
+                                    <code># Téléverser<br>python manage.py sync_fuseki --action=upload<br><br># Télécharger<br>python manage.py sync_fuseki --action=download</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone de messages -->
+        <div id="message-container" class="mt-3" style="display: none;">
+            <div id="message-content"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function getCsrfToken() {
+    return document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+}
+
+function showMessage(message, type = 'info') {
+    const container = document.getElementById('message-container');
+    const content = document.getElementById('message-content');
+    
+    const alertClass = {
+        'success': 'alert-success',
+        'error': 'alert-danger',
+        'warning': 'alert-warning',
+        'info': 'alert-info'
+    }[type] || 'alert-info';
+    
+    content.innerHTML = `<div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>`;
+    
+    container.style.display = 'block';
+    
+    // Auto-scroll to message
+    container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function testConnection() {
+    showMessage('<i class="fas fa-spinner fa-spin"></i> Test de connexion...', 'info');
+    
+    fetch('{% url "ontologie:fuseki_sync_action" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: 'action=test'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMessage(`<i class="fas fa-check-circle"></i> ${data.message}<br>
+                Triplets sur Fuseki: ${data.data.triples_count || 0}`, 'success');
+        } else {
+            showMessage(`<i class="fas fa-times-circle"></i> ${data.message}<br>
+                Erreur: ${data.error || 'Connexion échouée'}`, 'error');
+        }
+    })
+    .catch(error => {
+        showMessage(`<i class="fas fa-times-circle"></i> Erreur: ${error.message}`, 'error');
+    });
+}
+
+function uploadToFuseki() {
+    if (!confirm('Téléverser les données locales vers Fuseki?\n\n{{ local_triples }} triplets seront envoyés.')) {
+        return;
+    }
+    
+    showMessage('<i class="fas fa-spinner fa-spin"></i> Téléversement en cours...', 'info');
+    
+    fetch('{% url "ontologie:fuseki_sync_action" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: 'action=upload'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMessage(`<i class="fas fa-check-circle"></i> ${data.message}`, 'success');
+            setTimeout(() => location.reload(), 2000);
+        } else {
+            showMessage(`<i class="fas fa-times-circle"></i> Erreur: ${data.error}`, 'error');
+        }
+    })
+    .catch(error => {
+        showMessage(`<i class="fas fa-times-circle"></i> Erreur: ${error.message}`, 'error');
+    });
+}
+
+function downloadFromFuseki() {
+    if (!confirm('Télécharger les données depuis Fuseki?\n\n⚠️ ATTENTION: Cela va remplacer vos données locales!')) {
+        return;
+    }
+    
+    showMessage('<i class="fas fa-spinner fa-spin"></i> Téléchargement en cours...', 'info');
+    
+    fetch('{% url "ontologie:fuseki_sync_action" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: 'action=download'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMessage(`<i class="fas fa-check-circle"></i> ${data.message}`, 'success');
+            setTimeout(() => location.reload(), 2000);
+        } else {
+            showMessage(`<i class="fas fa-times-circle"></i> Erreur: ${data.error}`, 'error');
+        }
+    })
+    .catch(error => {
+        showMessage(`<i class="fas fa-times-circle"></i> Erreur: ${error.message}`, 'error');
+    });
+}
+
+function clearFuseki() {
+    if (!confirm('⚠️ ATTENTION: Effacer TOUTES les données du dataset Fuseki?\n\nCette action est IRRÉVERSIBLE!')) {
+        return;
+    }
+    
+    const confirmation = prompt('Tapez "EFFACER" pour confirmer:');
+    if (confirmation !== 'EFFACER') {
+        showMessage('Annulé', 'warning');
+        return;
+    }
+    
+    showMessage('<i class="fas fa-spinner fa-spin"></i> Effacement en cours...', 'info');
+    
+    fetch('{% url "ontologie:fuseki_sync_action" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: 'action=clear'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMessage(`<i class="fas fa-check-circle"></i> ${data.message}`, 'success');
+            setTimeout(() => location.reload(), 2000);
+        } else {
+            showMessage(`<i class="fas fa-times-circle"></i> Erreur: ${data.error}`, 'error');
+        }
+    })
+    .catch(error => {
+        showMessage(`<i class="fas fa-times-circle"></i> Erreur: ${error.message}`, 'error');
+    });
+}
+
+function refreshInfo() {
+    location.reload();
+}
+</script>
+
+{% endblock %}

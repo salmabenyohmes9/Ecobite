@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouveau Score - EcoBites{% endblock %}
+
+{% block header_title %}Ajouter un Score de Bien-être{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.individu.label_tag }}
+                        {{ form.individu }}
+                        {% if form.individu.errors %}
+                            <div class="text-danger">{{ form.individu.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label>Date d'Évaluation:</label>
+                        <input type="text" class="form-control" value="{% now 'd/m/Y' %}" disabled>
+                        <small class="form-text text-muted">La date est automatiquement enregistrée</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.score_physique.label_tag }}
+                        <div class="input-group">
+                            {{ form.score_physique }}
+                            <span class="input-group-text">/100</span>
+                        </div>
+                        {% if form.score_physique.errors %}
+                            <div class="text-danger">{{ form.score_physique.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Score basé sur l'activité physique, l'endurance, etc.
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        {{ form.score_nutritionnel.label_tag }}
+                        <div class="input-group">
+                            {{ form.score_nutritionnel }}
+                            <span class="input-group-text">/100</span>
+                        </div>
+                        {% if form.score_nutritionnel.errors %}
+                            <div class="text-danger">{{ form.score_nutritionnel.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">
+                            Score basé sur l'équilibre nutritionnel et les habitudes alimentaires
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <h6><i class="fas fa-info-circle me-2"></i>Score Total Calculé Automatiquement</h6>
+                <p class="mb-0">Le score total sera calculé comme la moyenne des scores physique et nutritionnel.</p>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'recommandation:liste_scores' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save me-2"></i>Enregistrer le Score
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+    });
+</script>
+{% endblock %}

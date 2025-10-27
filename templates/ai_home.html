@@ -1,0 +1,425 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.ai-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+    border-radius: 0 0 50px 50px;
+}
+
+.ai-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 30px;
+    border: none;
+}
+
+.ai-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.ai-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    color: white;
+}
+
+.chat-interface {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 400px;
+    position: relative;
+}
+
+.chat-messages {
+    height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+}
+
+.message.user {
+    background: #667eea;
+    color: white;
+    margin-left: auto;
+}
+
+.message.ai {
+    background: white;
+    border: 1px solid #e0e0e0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.recommendation-card {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.ai-features {
+    background: #f8f9fa;
+    padding: 50px 0;
+    margin: 50px 0;
+    border-radius: 30px;
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: #667eea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.btn-ai {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-ai:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.health-score {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.status-excellent { color: #28a745; }
+.status-good { color: #ffc107; }
+.status-improve { color: #dc3545; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="ai-hero">
+    <div class="container">
+        <h1 class="display-4 mb-4">🤖 EcoBites AI</h1>
+        <p class="lead">Votre Assistant Santé Intelligent Personnalisé</p>
+        {% if has_profile %}
+        <p class="mb-4">Bonjour {{ user.first_name|default:user.username }} ! Votre score de bien-être : 
+            <span class="health-score">{{ ai_data.user_score|floatformat:0 }}/100</span>
+        </p>
+        {% else %}
+        <p class="mb-4">Créez votre profil pour une expérience personnalisée !</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container mt-5">
+    <!-- Statistiques Personnelles -->
+    {% if has_profile %}
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ ai_data.user_score|floatformat:0 }}</div>
+            <div>Score Bien-être</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ ai_data.bmi|floatformat:1 }}</div>
+            <div>IMC</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ ai_data.recent_activities_count }}</div>
+            <div>Activités Récentes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number status-{{ ai_data.health_status|lower }}">{{ ai_data.health_status }}</div>
+            <div>État de Santé</div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Services IA Principaux -->
+    <div class="row mt-5">
+        <!-- Chat IA -->
+        <div class="col-lg-6">
+            <div class="ai-card">
+                <div class="ai-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3 class="text-center mb-4">Chat IA Santé</h3>
+                <div class="chat-interface">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai">
+                            <strong>🤖 EcoBites AI:</strong> Bonjour ! Je suis votre assistant santé. Comment puis-je vous aider aujourd'hui ?
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="chatInput" placeholder="Posez votre question santé...">
+                        <button class="btn btn-ai" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommandations IA -->
+        <div class="col-lg-6">
+            <div class="ai-card">
+                <div class="ai-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3 class="text-center mb-4">Recommandations IA</h3>
+                <div id="recommendations">
+                    {% if has_profile %}
+                    <div class="recommendation-card mb-3">
+                        <h5>🏃 Activité Physique</h5>
+                        <p>Basé sur votre niveau {{ ai_data.fitness_level }}, je recommande 30 min de marche rapide.</p>
+                    </div>
+                    {% if ai_data.has_nutrition_plan %}
+                    <div class="recommendation-card mb-3">
+                        <h5>🍎 Nutrition</h5>
+                        <p>Votre régime {{ ai_data.nutrition_plan }} est adapté. Ajoutez plus de légumes verts.</p>
+                    </div>
+                    {% endif %}
+                    {% else %}
+                    <div class="text-center text-muted">
+                        <p>Créez votre profil pour recevoir des recommandations personnalisées !</p>
+                        <a href="{% url 'userprofil:ajouter_individu' %}" class="btn btn-ai">Créer mon profil</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fonctionnalités IA -->
+    <div class="ai-features">
+        <div class="container">
+            <h2 class="text-center mb-5">🚀 Fonctionnalités IA Avancées</h2>
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h5>Analyse Prédictive</h5>
+                    <p>Prédiction de vos besoins santé futurs</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5>Suivi Intelligent</h5>
+                    <p>Analyse automatique de vos progrès</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h5>Nutrition IA</h5>
+                    <p>Plans alimentaires personnalisés</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h5>Écologie IA</h5>
+                    <p>Conseils durabilité personnalisés</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions Rapides -->
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <h3 class="mb-4">Actions Rapides</h3>
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <button class="btn btn-ai" onclick="analyzeHealth()">
+                    <i class="fas fa-stethoscope me-2"></i>Analyser ma Santé
+                </button>
+                <button class="btn btn-ai" onclick="generateMealPlan()">
+                    <i class="fas fa-utensils me-2"></i>Plan Repas IA
+                </button>
+                <button class="btn btn-ai" onclick="workoutRecommendation()">
+                    <i class="fas fa-dumbbell me-2"></i>Entraînement IA
+                </button>
+                <button class="btn btn-ai" onclick="ecoTips()">
+                    <i class="fas fa-leaf me-2"></i>Conseils Éco
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Variables globales
+let chatHistory = [];
+
+// Fonction d'envoi de message
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    // Ajouter le message utilisateur
+    addMessage(message, 'user');
+    input.value = '';
+    
+    // Simuler une réponse IA (remplacer par vraie API)
+    setTimeout(() => {
+        const aiResponse = generateAIResponse(message);
+        addMessage(aiResponse, 'ai');
+    }, 1000);
+}
+
+// Ajouter un message au chat
+function addMessage(text, sender) {
+    const messagesDiv = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}`;
+    
+    if (sender === 'ai') {
+        messageDiv.innerHTML = `<strong>🤖 EcoBites AI:</strong> ${text}`;
+    } else {
+        messageDiv.innerHTML = `<strong>Vous:</strong> ${text}`;
+    }
+    
+    messagesDiv.appendChild(messageDiv);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    
+    chatHistory.push({sender, text});
+}
+
+// Générer une réponse IA (simulation)
+function generateAIResponse(message) {
+    const responses = {
+        'santé': 'Votre santé globale semble {{ ai_data.health_status|lower }}. Je recommande de maintenir une activité physique régulière.',
+        'nutrition': 'Pour une nutrition optimale, privilégiez les aliments riches en nutriments et variez votre alimentation.',
+        'exercice': 'Basé sur votre profil, 30 minutes d\'exercice modéré par jour seraient idéales.',
+        'poids': 'Votre IMC est de {{ ai_data.bmi|floatformat:1 }}. Consultez un professionnel pour un suivi personnalisé.',
+        'default': 'Je comprends votre question. Pouvez-vous être plus spécifique sur votre besoin santé ?'
+    };
+    
+    const lowerMessage = message.toLowerCase();
+    for (const [key, response] of Object.entries(responses)) {
+        if (lowerMessage.includes(key)) {
+            return response;
+        }
+    }
+    
+    return responses.default;
+}
+
+// Fonctions d'actions rapides
+function analyzeHealth() {
+    {% if has_profile %}
+    addMessage('Analyse de santé demandée', 'user');
+    setTimeout(() => {
+        addMessage(`Analyse complète : Score {{ ai_data.user_score|floatformat:0 }}/100, État {{ ai_data.health_status }}, IMC {{ ai_data.bmi|floatformat:1 }}. Continuez vos efforts !`, 'ai');
+    }, 1000);
+    {% else %}
+    alert('Créez votre profil pour accéder à l\'analyse de santé !');
+    {% endif %}
+}
+
+function generateMealPlan() {
+    addMessage('Plan repas personnalisé demandé', 'user');
+    setTimeout(() => {
+        addMessage('Plan repas généré : Petit-déjeuner équilibré, déjeuner riche en protéines, dîner léger avec légumes. Consultez la section nutrition pour plus de détails.', 'ai');
+    }, 1500);
+}
+
+function workoutRecommendation() {
+    addMessage('Recommandation d\'entraînement demandée', 'user');
+    setTimeout(() => {
+        {% if has_profile %}
+        addMessage('Entraînement recommandé pour niveau {{ ai_data.fitness_level }} : 3x/semaine, 45 min, mélange cardio/renforcement.', 'ai');
+        {% else %}
+        addMessage('Créez votre profil pour des recommandations d\'entraînement personnalisées !', 'ai');
+        {% endif %}
+    }, 1200);
+}
+
+function ecoTips() {
+    addMessage('Conseils écologiques demandés', 'user');
+    setTimeout(() => {
+        addMessage('Conseils éco : Privilégiez les aliments locaux, réduisez le gaspillage, choisissez des transports verts pour vos activités sportives.', 'ai');
+    }, 1000);
+}
+
+// Permettre l'envoi avec Entrée
+document.getElementById('chatInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        sendMessage();
+    }
+});
+
+// Message de bienvenue personnalisé
+document.addEventListener('DOMContentLoaded', function() {
+    {% if has_profile %}
+    setTimeout(() => {
+        addMessage('Bienvenue {{ user.first_name|default:user.username }} ! Votre score actuel est {{ ai_data.user_score|floatformat:0 }}/100. Comment puis-je vous aider à l\'améliorer ?', 'ai');
+    }, 2000);
+    {% endif %}
+});
+</script>
+{% endblock %}

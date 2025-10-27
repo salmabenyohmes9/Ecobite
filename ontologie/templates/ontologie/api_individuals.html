@@ -1,0 +1,426 @@
+{% extends 'base.html' %}
+
+{% block title %}API Individus RDF - EcoBites{% endblock %}
+
+{% block header_title %}API Individus RDF - Données Ontologiques{% endblock %}
+
+{% block extra_css %}
+<style>
+.individual-card {
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.individual-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.individual-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px 10px 0 0;
+    padding: 15px;
+}
+
+.property-badge {
+    font-size: 0.8em;
+    margin: 2px;
+}
+
+.stats-card {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    border-radius: 25px;
+    border: 2px solid #e0e0e0;
+    padding: 10px 20px 10px 45px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.filter-buttons {
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    border-radius: 20px;
+    border: none;
+    padding: 8px 20px;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+.type-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+.person-icon { background: linear-gradient(135deg, #667eea, #764ba2); }
+.food-icon { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.exercise-icon { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.score-icon { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.plan-icon { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+.properties-list {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.property-item {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.property-item:last-child {
+    border-bottom: none;
+}
+
+.property-name {
+    font-weight: 600;
+    color: #495057;
+    min-width: 120px;
+}
+
+.property-value {
+    background: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-family: monospace;
+    font-size: 0.9em;
+    color: #667eea;
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: #6c757d;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.individual-details {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="stats-card">
+                <h2 class="mb-2">
+                    <i class="fas fa-users me-3"></i>
+                    Explorer les Individus - EcoBites
+                </h2>
+                <p class="mb-0">Découvrez les utilisateurs, aliments et données de votre application</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Barre de recherche -->
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher un individu...">
+            </div>
+
+            <!-- Filtres par catégorie -->
+            <div class="filter-buttons">
+                <button class="btn btn-outline-primary filter-btn active" data-type="all">
+                    <i class="fas fa-globe me-1"></i>Tout Voir
+                </button>
+                <button class="btn btn-outline-info filter-btn" data-type="utilisateur">
+                    <i class="fas fa-users me-1"></i>Utilisateurs
+                </button>
+                <button class="btn btn-outline-success filter-btn" data-type="aliment">
+                    <i class="fas fa-apple-alt me-1"></i>Aliments
+                </button>
+                <button class="btn btn-outline-warning filter-btn" data-type="exercice">
+                    <i class="fas fa-running me-1"></i>Exercices
+                </button>
+                <button class="btn btn-outline-secondary filter-btn" data-type="score">
+                    <i class="fas fa-chart-line me-1"></i>Scores
+                </button>
+            </div>
+
+            <!-- Données EcoBites -->
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h6 class="mb-0"><i class="fas fa-database me-2"></i>Données EcoBites</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span><i class="fas fa-users text-info me-1"></i>Utilisateurs:</span>
+                        <strong class="text-info">17 personnes</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span><i class="fas fa-apple-alt text-success me-1"></i>Aliments:</span>
+                        <strong class="text-success">25 produits</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span><i class="fas fa-running text-warning me-1"></i>Exercices:</span>
+                        <strong class="text-warning">15 activités</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span><i class="fas fa-chart-line text-secondary me-1"></i>Scores:</span>
+                        <strong class="text-secondary">5 évaluations</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exemples Populaires -->
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0"><i class="fas fa-star me-2"></i>Exemples Populaires</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="type-icon person-icon">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Marie Dupont</div>
+                            <small class="text-muted">Utilisatrice active, 25 ans</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="type-icon food-icon">
+                            <i class="fas fa-apple-alt text-white"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Pomme</div>
+                            <small class="text-muted">Fruit, 0.3 kg CO2/kg</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="type-icon exercise-icon">
+                            <i class="fas fa-running text-white"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Course à pied</div>
+                            <small class="text-muted">Exercice extérieur, 300 cal/h</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="type-icon score-icon">
+                            <i class="fas fa-heart text-white"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold">Score Bien-être</div>
+                            <small class="text-muted">Évaluation santé globale</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="row" id="individualsContainer">
+                {% for individual in individuals %}
+                <div class="col-md-6 individual-item" data-type="{{ individual.type|lower }}" data-label="{{ individual.label|lower }}">
+                    <div class="card individual-card">
+                        <div class="individual-header">
+                            <div class="d-flex align-items-center">
+                                <div class="type-icon
+                                    {% if 'Homme' in individual.type or 'Femme' in individual.type %}person-icon
+                                    {% elif 'Fruit' in individual.type or 'Légume' in individual.type or 'Viande' in individual.type %}food-icon
+                                    {% elif 'Exercice' in individual.type or 'Extérieur' in individual.type or 'Intérieur' in individual.type %}exercise-icon
+                                    {% elif 'Score' in individual.type %}score-icon
+                                    {% elif 'Plan' in individual.type %}plan-icon
+                                    {% else %}person-icon{% endif %}">
+                                    <i class="fas fa-{% if 'Homme' in individual.type or 'Femme' in individual.type %}user
+                                        {% elif 'Fruit' in individual.type %}apple-alt
+                                        {% elif 'Légume' in individual.type %}carrot
+                                        {% elif 'Viande' in individual.type %}drumstick-bite
+                                        {% elif 'Exercice' in individual.type %}running
+                                        {% elif 'Score' in individual.type %}chart-line
+                                        {% elif 'Plan' in individual.type %}clipboard-list
+                                        {% else %}tag{% endif %}"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">{{ individual.label }}</h6>
+                                    <small class="opacity-75">{{ individual.type }}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body individual-details">
+                            {% if individual.properties %}
+                            <div class="properties-list">
+                                {% for key, value in individual.properties.items %}
+                                {% if value and value != 'http' and key != 'uri' %}
+                                <div class="property-item">
+                                    <span class="property-name">
+                                        {% if key == 'âge' %}<i class="fas fa-birthday-cake me-1"></i>Âge
+                                        {% elif key == 'poids' %}<i class="fas fa-weight me-1"></i>Poids
+                                        {% elif key == 'taille' %}<i class="fas fa-ruler-vertical me-1"></i>Taille
+                                        {% elif key == 'sexe' %}<i class="fas fa-user me-1"></i>Sexe
+                                        {% elif key == 'calories' %}<i class="fas fa-fire me-1"></i>Calories
+                                        {% elif key == 'duree' %}<i class="fas fa-clock me-1"></i>Durée
+                                        {% elif key == 'score' %}<i class="fas fa-star me-1"></i>Score
+                                        {% else %}<i class="fas fa-tag me-1"></i>{{ key|title }}
+                                        {% endif %}:
+                                    </span>
+                                    <span class="property-value">
+                                        {% if key == 'âge' %}{{ value }} ans
+                                        {% elif key == 'poids' %}{{ value }} kg
+                                        {% elif key == 'taille' %}{{ value }} cm
+                                        {% elif key == 'calories' %}{{ value }} cal
+                                        {% elif key == 'duree' %}{{ value }} min
+                                        {% else %}{{ value }}
+                                        {% endif %}
+                                    </span>
+                                </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <div class="text-center text-muted">
+                                <i class="fas fa-info-circle mb-2"></i>
+                                <br>Informations en cours de chargement...
+                            </div>
+                            {% endif %}
+
+                            <div class="mt-3 text-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-tag me-1"></i>
+                                    Catégorie: {{ individual.type }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if not individuals %}
+            <div class="no-data">
+                <i class="fas fa-search fa-3x mb-3 text-muted"></i>
+                <h5>Aucun individu trouvé</h5>
+                <p class="text-muted">Aucun individu ne correspond aux critères de recherche.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const individualItems = document.querySelectorAll('.individual-item');
+
+    // Recherche en temps réel
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+
+        individualItems.forEach(item => {
+            const label = item.dataset.label;
+            const type = item.dataset.type;
+
+            if (label.includes(searchTerm) || type.includes(searchTerm)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        updateFilterCounts();
+    });
+
+    // Filtres par catégorie
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Toggle active state
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+
+            const filterType = this.dataset.type;
+
+            individualItems.forEach(item => {
+                const label = item.dataset.label.toLowerCase();
+                const type = item.dataset.type.toLowerCase();
+                let shouldShow = false;
+
+                if (filterType === 'all') {
+                    shouldShow = true;
+                } else if (filterType === 'utilisateur') {
+                    shouldShow = type.includes('homme') || type.includes('femme') || 
+                               label.includes('user') || label.includes('admin') || 
+                               label.includes('marie') || label.includes('pierre');
+                } else if (filterType === 'aliment') {
+                    shouldShow = type.includes('fruit') || type.includes('légume') || 
+                               type.includes('viande') || type.includes('céréale') ||
+                               label.includes('pomme') || label.includes('carotte');
+                } else if (filterType === 'exercice') {
+                    shouldShow = type.includes('exercice') || type.includes('extérieur') || 
+                               type.includes('intérieur') || label.includes('course');
+                } else if (filterType === 'score') {
+                    shouldShow = type.includes('score') || label.includes('bien-être');
+                }
+
+                item.style.display = shouldShow ? 'block' : 'none';
+            });
+        });
+    });
+
+    function updateFilterCounts() {
+        const visibleItems = Array.from(individualItems).filter(item => item.style.display !== 'none');
+        const allButton = document.querySelector('[data-type="all"]');
+        if (allButton) {
+            allButton.textContent = `Tous (${visibleItems.length})`;
+        }
+    }
+});
+</script>
+{% endblock %}
